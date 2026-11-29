@@ -21,6 +21,7 @@ window.CONFIG = {
                 "homepageUrl": "https://maguro29info.netlify.app/",
                 "color": "#2bff00",
                 "avatarImg": "avatars/maguro29.png",
+                "id2": "UCMJsF7fGuFUybKLjk7HqhfA",
                 "order": 101,
                 "group": "鯖主"
         },
