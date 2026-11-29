@@ -17,9 +17,14 @@
 //     twitch : Twitch のログイン名（カンマ区切り）。その中で今 Twitch で配信している人を twitchLive として返す。
 //              YouTube と同じ保存期間で一緒に保存する。省略時は twitchLive なし
 //
-//   返す内容：{ timestamp, chInfoMap, vItems, newsItems, twitchLive, twitchArchives }
-//     twitchLive    ：[{ login, name, title, game, startedAt, thumb, viewers, streamId }]（Twitch で配信中の人だけ）
-//     twitchArchives：[{ login, id, title, url, thumb, createdAt, duration }]（配信開始から24時間以内の録画。1人1本まで）
+//   返す内容：{ timestamp, chInfoMap, vItems, newsItems, twitchLive }
+//     twitchLive：[{ login, name, title, game, startedAt, thumb, viewers, streamId }]（Twitch で配信中の人だけ）
+//
+// ■ /twitch-archives（Twitch の録画。YouTube API は使わない）
+//   例：/twitch-archives?logins=aaa,bbb&ttl=600
+//   配信開始から24時間以内の録画を1人1本まで返す。/portal と同じく保存期間の間はみんなで同じ結果を使う。
+//   （Worker は1回の呼び出しで外への問い合わせが50回まで。録画は1人1回ずつ聞くので、/portal とは分けている）
+//   返す内容：{ timestamp, archives: [{ login, id, title, url, thumb, createdAt, duration }] }
 //   ※ news を付けた時は、見つけた回（公開済みのもの）を KV に記録していく（下の /news で一覧を返すため）
 //
 // ■ /pv/ページ名（各ページが開かれた時の知らせ。js/pageview.js が送る。YouTube API は使わない）
@@ -409,14 +414,12 @@ async function handlePortal(request, env, ctx, url) {
     }
 
     try {
-        // Twitch が失敗しても YouTube の結果は返す（twitchLive・twitchArchives を空にするだけ）
-        const twitchTask = (async () => {
-            const live = await getTwitchLive(env, twitchLogins, now).catch((e) => { console.error('getTwitchLive failed:', e); return []; });
-            const archives = await getTwitchArchives(env, twitchLogins, now, live).catch((e) => { console.error('getTwitchArchives failed:', e); return []; });
-            return { live, archives };
-        })();
-        const [chInfoMap, { vItems, newsItems }, twitch] = await Promise.all([getIcons(env, ids, now), getVideos(env, [...ids, ...subs], newsTag), twitchTask]);
-        const fresh = { timestamp: now, chInfoMap, vItems, newsItems, twitchLive: twitch.live, twitchArchives: twitch.archives };
+        // Twitch が失敗しても YouTube の結果は返す（twitchLive を空にするだけ）。
+        // 録画（1人1回ずつ問い合わせる）はここでは取らない：Worker は1回の呼び出しで外への問い合わせが50回までなので、
+        // YouTube（メンバー数＋α）と合わせると足りなくなる。録画は別の窓口 /twitch-archives で取る
+        const twitchTask = getTwitchLive(env, twitchLogins, now).catch((e) => { console.error('getTwitchLive failed:', e); return []; });
+        const [chInfoMap, { vItems, newsItems }, twitchLive] = await Promise.all([getIcons(env, ids, now), getVideos(env, [...ids, ...subs], newsTag), twitchTask]);
+        const fresh = { timestamp: now, chInfoMap, vItems, newsItems, twitchLive };
         ctx.waitUntil(storePut(env, key, fresh));
         if (newsTag) ctx.waitUntil(recordNewsEpisodes(env, newsTag, newsItems).catch((e) => console.error('recordNewsEpisodes failed:', e)));
         return json(request, env, fresh, 200, { 'X-Portal-Cache': 'miss' });
@@ -425,6 +428,31 @@ async function handlePortal(request, env, ctx, url) {
         if (saved) {
             return json(request, env, saved, 200, { 'X-Portal-Cache': 'stale', 'X-Portal-Age': String(age) });
         }
+        return json(request, env, { error: String(e.message || e) }, 502);
+    }
+}
+
+// /twitch-archives：Twitch の録画（配信開始から24時間以内・1人1本）。/portal と同じく、保存期間の間はみんなで同じ結果を使う。
+// いま配信中の分（続いている録画）は入れないので、配信中かどうかもここで調べる（1回）
+async function handleTwitchArchives(request, env, url) {
+    const logins = parseTwitchLogins(url.searchParams.get('logins'));
+    if (!logins.length) return json(request, env, { error: 'logins の指定がありません' }, 400);
+    if (!twitchReady(env)) return json(request, env, { timestamp: Date.now(), archives: [] });
+    const ttlParam = Number(url.searchParams.get('ttl')) || PORTAL_TTL_DEFAULT;
+    const ttl = Math.min(PORTAL_TTL_MAX, Math.max(PORTAL_TTL_MIN, ttlParam));
+    const now = Date.now();
+    const key = await hashKey('twitch-archives', logins.join(','));
+    const saved = await storeGet(env, key);
+    const age = saved ? Math.floor((now - saved.timestamp) / 1000) : null;
+    if (saved && age < ttl) return json(request, env, saved, 200, { 'X-Portal-Cache': 'hit', 'X-Portal-Age': String(age) });
+    try {
+        const live = await getTwitchLive(env, logins, now);
+        const archives = await getTwitchArchives(env, logins, now, live);
+        const fresh = { timestamp: now, archives };
+        await storePut(env, key, fresh);
+        return json(request, env, fresh, 200, { 'X-Portal-Cache': 'miss' });
+    } catch (e) {
+        if (saved) return json(request, env, saved, 200, { 'X-Portal-Cache': 'stale', 'X-Portal-Age': String(age) });
         return json(request, env, { error: String(e.message || e) }, 502);
     }
 }
@@ -468,11 +496,13 @@ export default {
         if (path.startsWith('pv/')) {
             return new Response(null, { status: 204, headers: { ...corsHeaders(request, env), 'Cache-Control': 'no-store' } });
         }
-        if (path !== 'portal' && path !== 'news' && !ALLOWED_PARAMS[path]) {
+        if (path !== 'portal' && path !== 'news' && path !== 'twitch-archives' && !ALLOWED_PARAMS[path]) {
             return json(request, env, { error: 'Unknown endpoint' }, 404);
         }
         // /news は記録した一覧を返すだけで YouTube API を使わない
         if (path === 'news') return handleNews(request, env, url);
+        // /twitch-archives は Twitch だけを使う（YouTube API は使わない）
+        if (path === 'twitch-archives') return handleTwitchArchives(request, env, url);
         if (!getApiKey(env)) {
             return json(request, env, { error: 'Server not configured (missing YOUTUBE_API_KEY secret)' }, 500);
         }
