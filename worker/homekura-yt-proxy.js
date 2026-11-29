@@ -17,8 +17,9 @@
 //     twitch : Twitch のログイン名（カンマ区切り）。その中で今 Twitch で配信している人を twitchLive として返す。
 //              YouTube と同じ保存期間で一緒に保存する。省略時は twitchLive なし
 //
-//   返す内容：{ timestamp, chInfoMap, vItems, newsItems, twitchLive }
-//     twitchLive：[{ login, name, title, game, startedAt, thumb, viewers }]（Twitch で配信中の人だけ）
+//   返す内容：{ timestamp, chInfoMap, vItems, newsItems, twitchLive, twitchArchives }
+//     twitchLive    ：[{ login, name, title, game, startedAt, thumb, viewers, streamId }]（Twitch で配信中の人だけ）
+//     twitchArchives：[{ login, id, title, url, thumb, createdAt, duration }]（配信開始から24時間以内の録画。1人1本まで）
 //   ※ news を付けた時は、見つけた回（公開済みのもの）を KV に記録していく（下の /news で一覧を返すため）
 //
 // ■ /pv/ページ名（各ページが開かれた時の知らせ。js/pageview.js が送る。YouTube API は使わない）
@@ -66,6 +67,7 @@ const NEWS_TAG_MAX = 40;           // news（タイトルで探す言葉）の�
 const NEWS_ARCHIVE_MAX = 500;      // /news に記録しておく回の上限（週1回なら約10年分）
 const TWITCH_LOGIN_RE = /^[a-z0-9_]{3,25}$/;
 const TWITCH_MAX = 100;            // Twitch の streams は1回で100人まで調べられる
+const TWITCH_ARCHIVE_WINDOW = 24 * 60 * 60 * 1000;  // 録画は配信開始から24時間以内のものだけ返す（サイトの「配信アーカイブ」と同じ）
 
 // タイトル比較用：全角・半角と大文字・小文字の違いをなくす（サイト側の比較と同じ）
 function normTitle(s) {
@@ -241,17 +243,26 @@ async function getTwitchToken(env, now, forceNew = false) {
     return data.access_token;
 }
 
-async function getTwitchLive(env, logins, now) {
-    if (!logins.length || !env.TWITCH_CLIENT_ID || !env.TWITCH_CLIENT_SECRET) return [];
-    const url = new URL('https://api.twitch.tv/helix/streams');
-    logins.forEach((l) => url.searchParams.append('user_login', l));
-    url.searchParams.set('first', String(TWITCH_MAX));
+// Twitch API（helix）を呼ぶ。params の値が配列なら同じ名前で複数付ける
+async function twitchGet(env, now, path, params) {
+    const url = new URL(`https://api.twitch.tv/helix/${path}`);
+    Object.entries(params).forEach(([k, v]) => (Array.isArray(v) ? v : [v]).forEach((x) => url.searchParams.append(k, x)));
     const call = async (token) => fetch(url.toString(), { headers: { 'Client-Id': env.TWITCH_CLIENT_ID, Authorization: `Bearer ${token}` } });
     let res = await call(await getTwitchToken(env, now));
     // トークンが取り消された・期限切れの時は、1回だけ取り直す
     if (res.status === 401) res = await call(await getTwitchToken(env, now, true));
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(`Twitch streams: ${res.status} ${data.message || ''}`);
+    if (!res.ok) throw new Error(`Twitch ${path}: ${res.status} ${data.message || ''}`);
+    return data;
+}
+
+function twitchReady(env) {
+    return Boolean(env.TWITCH_CLIENT_ID && env.TWITCH_CLIENT_SECRET);
+}
+
+async function getTwitchLive(env, logins, now) {
+    if (!logins.length || !twitchReady(env)) return [];
+    const data = await twitchGet(env, now, 'streams', { user_login: logins, first: String(TWITCH_MAX) });
     return (data.data || []).filter((s) => s.type === 'live').map((s) => ({
         login: (s.user_login || '').toLowerCase(),
         name: s.user_name || '',
@@ -259,8 +270,50 @@ async function getTwitchLive(env, logins, now) {
         game: s.game_name || '',
         startedAt: s.started_at || '',
         thumb: (s.thumbnail_url || '').replace('{width}', '640').replace('{height}', '360'),
-        viewers: s.viewer_count || 0
+        viewers: s.viewer_count || 0,
+        streamId: s.id || ''
     }));
+}
+
+// ログイン名 → Twitch のユーザーID（録画の一覧を取るのに必要）。変わることはまずないので7日保存し、足りない人だけ聞く
+async function getTwitchUserIds(env, logins, now) {
+    const key = 'twitch-user-ids';
+    const saved = (await storeGet(env, key)) || { map: {} };
+    const map = saved.map || {};
+    const missing = logins.filter((l) => !(l in map));
+    if (missing.length) {
+        const data = await twitchGet(env, now, 'users', { login: missing });
+        // 見つからなかったログイン名も ''（なし）として覚えておき、毎回聞き直さないようにする（7日で消える）
+        missing.forEach((l) => { map[l] = ''; });
+        (data.data || []).forEach((u) => { map[(u.login || '').toLowerCase()] = u.id; });
+        await storePut(env, key, { map });
+    }
+    return map;
+}
+
+// 配信が終わった録画（アーカイブ）のうち、配信開始から TWITCH_ARCHIVE_WINDOW 以内の最新1本ずつ。
+// いま配信中の録画（配信が続いている分）は入れない。録画を残さない設定の人は出てこない
+async function getTwitchArchives(env, logins, now, liveStreams) {
+    if (!logins.length || !twitchReady(env)) return [];
+    const liveIds = new Set((liveStreams || []).map((s) => s.streamId).filter(Boolean));
+    const ids = await getTwitchUserIds(env, logins, now);
+    const results = await Promise.all(logins.filter((l) => ids[l]).map((login) =>
+        twitchGet(env, now, 'videos', { user_id: ids[login], type: 'archive', first: '3' })
+            .then((data) => {
+                const v = (data.data || []).find((x) => !liveIds.has(x.stream_id) && now - new Date(x.created_at).getTime() < TWITCH_ARCHIVE_WINDOW);
+                return v ? {
+                    login,
+                    id: v.id,
+                    title: v.title || '',
+                    url: v.url || `https://www.twitch.tv/videos/${v.id}`,
+                    thumb: (v.thumbnail_url || '').replace('%{width}', '640').replace('%{height}', '360'),
+                    createdAt: v.created_at || '',
+                    duration: v.duration || ''
+                } : null;
+            })
+            .catch((e) => { console.error(`Twitch videos (${login}) failed:`, e); return null; })
+    ));
+    return results.filter(Boolean);
 }
 
 function parseIds(value) {
@@ -356,10 +409,14 @@ async function handlePortal(request, env, ctx, url) {
     }
 
     try {
-        // Twitch が失敗しても YouTube の結果は返す（twitchLive を空にするだけ）
-        const twitchTask = getTwitchLive(env, twitchLogins, now).catch((e) => { console.error('getTwitchLive failed:', e); return []; });
-        const [chInfoMap, { vItems, newsItems }, twitchLive] = await Promise.all([getIcons(env, ids, now), getVideos(env, [...ids, ...subs], newsTag), twitchTask]);
-        const fresh = { timestamp: now, chInfoMap, vItems, newsItems, twitchLive };
+        // Twitch が失敗しても YouTube の結果は返す（twitchLive・twitchArchives を空にするだけ）
+        const twitchTask = (async () => {
+            const live = await getTwitchLive(env, twitchLogins, now).catch((e) => { console.error('getTwitchLive failed:', e); return []; });
+            const archives = await getTwitchArchives(env, twitchLogins, now, live).catch((e) => { console.error('getTwitchArchives failed:', e); return []; });
+            return { live, archives };
+        })();
+        const [chInfoMap, { vItems, newsItems }, twitch] = await Promise.all([getIcons(env, ids, now), getVideos(env, [...ids, ...subs], newsTag), twitchTask]);
+        const fresh = { timestamp: now, chInfoMap, vItems, newsItems, twitchLive: twitch.live, twitchArchives: twitch.archives };
         ctx.waitUntil(storePut(env, key, fresh));
         if (newsTag) ctx.waitUntil(recordNewsEpisodes(env, newsTag, newsItems).catch((e) => console.error('recordNewsEpisodes failed:', e)));
         return json(request, env, fresh, 200, { 'X-Portal-Cache': 'miss' });
