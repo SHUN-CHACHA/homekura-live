@@ -10,8 +10,8 @@
     <link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="homeクラ合衆国Season3">
 
-    <link rel="stylesheet" href="shared/theme.css?v=575jj1">
-    <script src="shared/theme-preview.js?v=575jj1"></script>
+    <link rel="stylesheet" href="shared/theme.css?v=bvx0ra">
+    <script src="shared/theme-preview.js?v=bvx0ra"></script>
 
     <style>
         body {
@@ -390,7 +390,22 @@
         .thumb-profile { width: 40%; height: auto; border-radius: 50%; position: relative; z-index: 2; border: 3px solid var(--container-bg); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
 
         .badge-new { position: absolute; top: 6px; left: 6px; background: var(--accent-blue); color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; z-index: 10; }
-        .badge-live { position: absolute; top: 6px; left: 6px; background: var(--accent-green); color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; z-index: 10; }
+        /* LIVE の印：YouTube は赤、Twitch は紫（どちらで配信しているか一目で分かるように、テーマの色ではなく各サービスの色にする） */
+        .badge-live { position: absolute; top: 6px; left: 6px; background: #ff0033; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; z-index: 10; display: inline-flex; align-items: center; gap: 3px; line-height: 1.3; }
+        .badge-live svg { width: 11px; height: 11px; fill: currentColor; flex: none; }
+        .badge-live.twitch { background: #9146ff; }
+        /* YouTube と Twitch で同時に配信している時、YouTube のカードの右上に付ける Twitch の印（押すと Twitch が開く） */
+        .badge-tw-also {
+            position: absolute; top: 6px; right: 6px; z-index: 11; display: inline-flex; align-items: center; gap: 3px;
+            background: #9146ff; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; line-height: 1.3; text-decoration: none;
+        }
+        .badge-tw-also svg { width: 11px; height: 11px; fill: currentColor; flex: none; }
+        .badge-tw-also:hover { background: #772ce8; }
+        /* スマホ（3列の小さいカード）では文字を省いてマークだけにし、押せる場所を少し広げる */
+        @media (max-width: 599px) {
+            .badge-tw-also { padding: 4px 6px; }
+            .badge-tw-also .tw-also-text { display: none; }
+        }
 
         .info { padding: 8px; flex-grow: 1; background: rgba(255,255,255,0.4); }
         .name { font-weight: 800; font-size: 12px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -706,8 +721,8 @@
 
 <div class="banner-container">
     <div class="header-logo-wrap">
-        <img src="img/logo.png?v=575jj1" alt="homeクラ" class="header-logo">
-        <img src="img/season3-text.png?v=575jj1" alt="Season３" class="header-season">
+        <img src="img/logo.png?v=bvx0ra" alt="homeクラ" class="header-logo">
+        <img src="img/season3-text.png?v=bvx0ra" alt="Season３" class="header-season">
     </div>
 </div>
 
@@ -717,13 +732,13 @@
 
 <div class="top-buttons-wrapper">
     <a href="https://charagp.full-comi.jp/event/lp/84?chara_event_id=7" class="yurugp-btn" target="_blank" title="世界ご当地キャラ グランプリ">
-        <img src="img/charagp-icon.jpg?v=575jj1" alt="世界ご当地キャラ グランプリ">
+        <img src="img/charagp-icon.jpg?v=bvx0ra" alt="世界ご当地キャラ グランプリ">
     </a>
     <a href="https://github.com/SHUN-CHACHA/minecraft-tools/tree/main" class="yurugp-btn github-btn" target="_blank" title="旬茶オリジナルMInecraft Tools">
-        <img src="img/github-icon.png?v=575jj1" alt="旬茶オリジナルMInecraft Tools">
+        <img src="img/github-icon.png?v=bvx0ra" alt="旬茶オリジナルMInecraft Tools">
     </a>
     <a href="https://modrinth.com/user/SHUNCHA" class="yurugp-btn modrinth-btn" target="_blank" title="Modrinth">
-        <img src="img/modrinth-icon.png?v=575jj1" alt="Modrinth">
+        <img src="img/modrinth-icon.png?v=bvx0ra" alt="Modrinth">
     </a>
     <div class="top-buttons-stack">
         <div class="external-links-container">
@@ -760,8 +775,8 @@
 </div>
 
 <div class="map-link-container">
-    <a href="minecraft_map.html?v=575jj1" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
-    <a href="season2/index.html?v=575jj1" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
+    <a href="minecraft_map.html?v=bvx0ra" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
+    <a href="season2/index.html?v=bvx0ra" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
 </div>
 
 <div class="main-wrapper">
@@ -797,10 +812,10 @@
     <div class="news-past">
         <div class="news-past-head">📚 これまでの回</div>
         <div id="newsPastList" class="news-past-list"></div>
-        <a class="news-past-all" href="news.html?v=575jj1">過去の回一覧 →</a>
+        <a class="news-past-all" href="news.html?v=bvx0ra">過去の回一覧 →</a>
     </div>
     </div>
-    <div class="news-list-link"><a href="news.html?v=575jj1">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
+    <div class="news-list-link"><a href="news.html?v=bvx0ra">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
     </div>
     </div>
 
@@ -831,16 +846,16 @@
 
     <div class="section-box" id="member">
         <div class="section-title">👥 メンバー一覧
-            <a href="members.pdf?v=575jj1" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
+            <a href="members.pdf?v=bvx0ra" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
         </div>
         <div id="allList" class="list-container"></div>
     </div>
 </div>
 
-<script src="js/data/config.js?v=575jj1"></script>
-<script src="js/data/news.js?v=575jj1"></script>
-<script src="js/news-list.js?v=575jj1"></script>
-<script src="js/stats-owner.js?v=575jj1"></script>
+<script src="js/data/config.js?v=bvx0ra"></script>
+<script src="js/data/news.js?v=bvx0ra"></script>
+<script src="js/news-list.js?v=bvx0ra"></script>
+<script src="js/stats-owner.js?v=bvx0ra"></script>
 
 <!-- 🧊 3Dスキンビューアー用ライブラリ（ESM配信のみのためmoduleで読み込みwindowに公開） -->
 <script type="module">
@@ -856,7 +871,7 @@ const PROXY_URL = (window.CONFIG?.YOUTUBE_PROXY_URL || '').replace(/\/$/, '');
 const CACHE_DURATION_MS         = window.CONFIG?.CACHE_DURATION_MS          ?? (5  * 60 * 1000);
 const CHANNEL_ICON_CACHE_DURATION_MS = window.CONFIG?.CHANNEL_ICON_CACHE_DURATION_MS ?? (24 * 60 * 60 * 1000);
 // 画像のキャッシュ対策用バージョン番号（コミット時に scripts/bump-asset-version.ps1 が自動更新する）
-const ASSET_VERSION = '575jj1';
+const ASSET_VERSION = 'bvx0ra';
 let channels = [];
 let reservedVideos = JSON.parse(localStorage.getItem('reserved_videos') || '[]');
 let timeLeft = 600;
@@ -966,7 +981,7 @@ async function loadPortal(forceRefresh = false, src = 'load') {
             const cached = JSON.parse(localStorage.getItem('portal_cache') || 'null');
             if (cached && (now - cached.timestamp) < CACHE_DURATION_MS) {
                 console.log(`[homeクラ] キャッシュ使用（残り ${Math.ceil((CACHE_DURATION_MS - (now - cached.timestamp)) / 1000)} 秒）`);
-                renderGrids(cached.chInfoMap, cached.vItems, cached.newsItems);
+                renderGrids(cached.chInfoMap, cached.vItems, cached.newsItems, cached.twitchLive);
                 return;
             }
         } catch (_) { /* キャッシュ破損時は無視してAPI取得へ */ }
@@ -979,10 +994,14 @@ async function loadPortal(forceRefresh = false, src = 'load') {
         const subs = channels.filter(c => c.id2).map(c => c.id2).join(',');
         // news：「だいたい週刊homeクラNEWS」バナー用に、タイトルにこの言葉が入った最新動画も返してもらう（js/data/news.js）
         const newsTag = (window.HOMEKURA_NEWS?.enabled && window.HOMEKURA_NEWS.titleTag) ? `&news=${encodeURIComponent(window.HOMEKURA_NEWS.titleTag)}` : '';
-        const { shared, cacheState } = await fetchPortal(`${PROXY_URL}/portal?ids=${ids}&subs=${subs}&ttl=600${newsTag}&${statsQuery(src)}`);
-        localStorage.setItem('portal_cache', JSON.stringify({ timestamp: now, chInfoMap: shared.chInfoMap || {}, vItems: shared.vItems, newsItems: shared.newsItems || [] }));
+        // twitch：Twitch の ID があるメンバー。Worker がこの中で今 Twitch で配信している人を twitchLive として返す
+        const twitchLogins = [...new Set(channels.map(c => (c.twitchId || '').trim().toLowerCase()).filter(Boolean))].join(',');
+        const twitchParam = twitchLogins ? `&twitch=${encodeURIComponent(twitchLogins)}` : '';
+        const { shared, cacheState } = await fetchPortal(`${PROXY_URL}/portal?ids=${ids}&subs=${subs}&ttl=600${newsTag}${twitchParam}&${statsQuery(src)}`);
+        const twitchLive = Array.isArray(shared.twitchLive) ? shared.twitchLive : [];
+        localStorage.setItem('portal_cache', JSON.stringify({ timestamp: now, chInfoMap: shared.chInfoMap || {}, vItems: shared.vItems, newsItems: shared.newsItems || [], twitchLive }));
         console.log(`[homeクラ] ポータル: まとめて取得（Worker の保存: ${cacheState || '不明'}）`);
-        renderGrids(shared.chInfoMap || {}, shared.vItems, shared.newsItems || []);
+        renderGrids(shared.chInfoMap || {}, shared.vItems, shared.newsItems || [], twitchLive);
         return;
     } catch (e) {
         console.warn('[homeクラ] まとめて取得できなかったので、チャンネルごとに取得します:', e);
@@ -1183,8 +1202,15 @@ function renderNewsBanner(vItems) {
     banner.style.display = '';
 }
 
-function renderGrids(chInfoMap, vItems, newsItems = []) {
+// 画面に出す前に、Twitch の配信タイトルなどの記号を文字として扱う（< や " が HTML として読まれないように）
+function escapeHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// twitchLive：Worker が返す「今 Twitch で配信している人」[{ login, name, title, game, startedAt, thumb, viewers }]
+function renderGrids(chInfoMap, vItems, newsItems = [], twitchLive = []) {
     renderNewsBanner([...(vItems || []), ...(newsItems || [])]);
+    const twitchByLogin = new Map((twitchLive || []).map(s => [String(s.login || '').toLowerCase(), s]));
     let htmls = { homekuraLive: "", live: "", newArchive: "", newVideo: "", upcoming: "", all: "" };
     let counts = { homekuraLive: 0, live: 0, newArchive: 0, newVideo: 0, upcoming: 0 };
     // newVideo（新着動画）・newArchive（配信アーカイブ）は最後に時刻の新しい順へ並べ替えるため、
@@ -1231,6 +1257,19 @@ function renderGrids(chInfoMap, vItems, newsItems = []) {
         const safeUuidAttr = rawUuid.replace(/'/g, "&#39;");
         const safeNameAttr = ch.name.replace(/'/g, "&#39;");
 
+        // Twitch で配信中か（config.js の twitchId で照らし合わせる）。
+        // YouTube でも配信中なら YouTube のカードに「Twitch」の印を付けて1枠にまとめ、Twitch だけの時は Twitch のカードを作る
+        const twStream = ch.twitchId ? twitchByLogin.get(ch.twitchId.trim().toLowerCase()) : null;
+        const twUrl = twStream ? `https://twitch.tv/${encodeURIComponent(twStream.login)}` : '';
+        let twShownOnYouTube = false;
+        const btnAreaHtml = (extra = '') => `
+                <div class="btn-area">
+                    <button class="btn btn-detail" onclick='openSnsModal(${chJson})'>🔗 詳細</button>
+                    <a href="#member" class="btn btn-member">👥 一覧</a>
+                    ${canShow3D ? `<button class="btn btn-detail" onclick="openSkin3DModal('${safeUuidAttr}', '${safeNameAttr}')">🧊 3Dスキン</button>` : ''}
+                    ${extra}
+                </div>`;
+
         videoTargets.forEach(lastV => {
             const status = lastV?.snippet.liveBroadcastContent || 'none';
             const isLive = status === 'live';
@@ -1260,11 +1299,19 @@ function renderGrids(chInfoMap, vItems, newsItems = []) {
 
             const isReserved = reservedVideos.some(rv => rv.id === lastV?.id);
 
+            // 同時配信：YouTube の配信中カード（最初の1枚）の右上に Twitch の印。カードの中のリンクと入れ子にならないよう、リンクの外に置く
+            let twAlsoHtml = '';
+            if (isLive && twStream && !twShownOnYouTube) {
+                twShownOnYouTube = true;
+                twAlsoHtml = `<a class="badge-tw-also" href="${twUrl}" target="_blank" rel="noopener" title="Twitch でも配信中">${SVG_ICONS.twitch}<span class="tw-also-text">Twitch でも配信中</span></a>`;
+            }
+
             const card = `
             <div class="card ${isLive?'is-live':''} ${isNew?'is-new':''}">
+                ${twAlsoHtml}
                 <a href="https://youtube.com/watch?v=${lastV?.id || ''}" target="_blank" style="text-decoration:none; color:inherit;">
                     <div class="thumb-wrap">
-                        ${isLive ? '<div class="badge-live">LIVE</div>' : isNew ? '<div class="badge-new">NEW</div>' : ''}
+                        ${isLive ? `<div class="badge-live">${SVG_ICONS.youtube}LIVE</div>` : isNew ? '<div class="badge-new">NEW</div>' : ''}
                         ${(isLive || isUpcoming || isNew)
                             ? `<img class="thumb" src="${lastV.snippet.thumbnails.maxres?.url || lastV.snippet.thumbnails.medium.url}">`
                             : `<div class="thumb-bg" style="background:${ch.color}"></div>${chInfo.icon ? `<img class="thumb-profile" src="${chInfo.icon}">` : ''}`}
@@ -1289,6 +1336,30 @@ function renderGrids(chInfoMap, vItems, newsItems = []) {
             else if (isNewArchive) { newArchiveBuffer.push({ sortTime: archiveSortTime, card }); counts.newArchive++; }
             else if (isNewVideo) { newVideoBuffer.push({ pubDate, card }); counts.newVideo++; }
         });
+
+        // Twitch だけで配信中：Twitch のサムネイル・タイトルでカードを作る（タイトルに「homeクラ」があれば homeクラ LIVE中へ）
+        if (twStream && !twShownOnYouTube) {
+            // Twitch の配信画像は同じ URL のまま中身が変わるので、10分ごとに URL を変えて古い画像が残らないようにする
+            const twThumb = twStream.thumb ? `${twStream.thumb}${twStream.thumb.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 600000)}` : '';
+            const twCard = `
+            <div class="card is-live">
+                <a href="${twUrl}" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;">
+                    <div class="thumb-wrap">
+                        <div class="badge-live twitch">${SVG_ICONS.twitch}LIVE</div>
+                        ${twThumb
+                            ? `<img class="thumb" src="${escapeHtml(twThumb)}" alt="">`
+                            : `<div class="thumb-bg" style="background:${ch.color}"></div>${chInfo.icon ? `<img class="thumb-profile" src="${chInfo.icon}">` : ''}`}
+                    </div>
+                    <div class="info">
+                        <div class="name" style="color:${safeTextColor}"><ruby>${ch.name}<rt>${ch.kana || '&nbsp;'}</rt></ruby></div>
+                        <div class="title">${escapeHtml(twStream.title)}</div>
+                    </div>
+                </a>
+                ${btnAreaHtml()}
+            </div>`;
+            if (isHomekuraVideo({ snippet: { title: twStream.title } })) { htmls.homekuraLive += twCard; counts.homekuraLive++; }
+            else { htmls.live += twCard; counts.live++; }
+        }
 
         let listBtnsHtml = `<a href="https://youtube.com/channel/${ch.id}" target="_blank" class="btn-square-mini btn-yt" title="YouTube">${SVG_ICONS.youtube}</a>`;
         if (ch.id2) listBtnsHtml += `<a href="https://youtube.com/channel/${ch.id2}" target="_blank" class="btn-square-mini btn-yt" title="YouTube（サブ）">${SVG_ICONS.youtube}</a>`;

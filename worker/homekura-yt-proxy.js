@@ -14,7 +14,11 @@
 //            （トップページの「だいたい週刊homeクラNEWS」バナー用。配信中・配信予定の枠がある間や、
 //             後から別の動画が出た後でも見つけられるようにするため）。省略時は newsItems なし
 //
-//   返す内容：{ timestamp, chInfoMap, vItems, newsItems }
+//     twitch : Twitch のログイン名（カンマ区切り）。その中で今 Twitch で配信している人を twitchLive として返す。
+//              YouTube と同じ保存期間で一緒に保存する。省略時は twitchLive なし
+//
+//   返す内容：{ timestamp, chInfoMap, vItems, newsItems, twitchLive }
+//     twitchLive：[{ login, name, title, game, startedAt, thumb, viewers }]（Twitch で配信中の人だけ）
 //   ※ news を付けた時は、見つけた回（公開済みのもの）を KV に記録していく（下の /news で一覧を返すため）
 //
 // ■ /pv/ページ名（各ページが開かれた時の知らせ。js/pageview.js が送る。YouTube API は使わない）
@@ -34,6 +38,8 @@
 //   ・変数 ALLOWED_ORIGIN（https://shun-chacha.github.io）以外のサイトのページからの呼び出しは断る
 //   ・呼ばれるたびに、アクセス元の国・地域・都市などをログと Analytics Engine（バインディング YT_STATS）に記録する
 //   ・APIキーは Secret の YOUTUBE_API_KEY
+//   ・Twitch は Secret の TWITCH_CLIENT_ID・TWITCH_CLIENT_SECRET（dev.twitch.tv で登録したアプリ）。
+//     ない時や Twitch がエラーの時は twitchLive を空にするだけで、YouTube の結果はそのまま返す
 //
 // ■ Cloudflare での設定（ダッシュボードで1回だけ）
 //   1. Workers KV で名前空間を作る（例：homekura-portal-cache）
@@ -58,6 +64,8 @@ const MAX_CHANNELS = 80;           // 1回に指定できるチャンネル数�
 const CHANNEL_ID_RE = /^UC[\w-]{22}$/;
 const NEWS_TAG_MAX = 40;           // news（タイトルで探す言葉）の最大文字数
 const NEWS_ARCHIVE_MAX = 500;      // /news に記録しておく回の上限（週1回なら約10年分）
+const TWITCH_LOGIN_RE = /^[a-z0-9_]{3,25}$/;
+const TWITCH_MAX = 100;            // Twitch の streams は1回で100人まで調べられる
 
 // タイトル比較用：全角・半角と大文字・小文字の違いをなくす（サイト側の比較と同じ）
 function normTitle(s) {
@@ -210,6 +218,51 @@ async function handleNews(request, env, url) {
     return json(request, env, { episodes: archive.episodes || [] });
 }
 
+// ---------- Twitch（今配信している人） ----------
+function parseTwitchLogins(value) {
+    return [...new Set((value || '').split(',').map((s) => s.trim().toLowerCase()).filter((s) => TWITCH_LOGIN_RE.test(s)))].slice(0, TWITCH_MAX);
+}
+
+// アプリ用のアクセストークン（約60日使える）。保存しておき、期限の1日前になったら取り直す
+async function getTwitchToken(env, now, forceNew = false) {
+    const key = 'twitch-app-token';
+    if (!forceNew) {
+        const saved = await storeGet(env, key);
+        if (saved && saved.token && saved.expiresAt - 86400000 > now) return saved.token;
+    }
+    const url = new URL('https://id.twitch.tv/oauth2/token');
+    url.searchParams.set('client_id', env.TWITCH_CLIENT_ID);
+    url.searchParams.set('client_secret', env.TWITCH_CLIENT_SECRET);
+    url.searchParams.set('grant_type', 'client_credentials');
+    const res = await fetch(url.toString(), { method: 'POST' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.access_token) throw new Error(`Twitch token: ${res.status} ${data.message || ''}`);
+    await storePut(env, key, { token: data.access_token, expiresAt: now + (data.expires_in || 0) * 1000 });
+    return data.access_token;
+}
+
+async function getTwitchLive(env, logins, now) {
+    if (!logins.length || !env.TWITCH_CLIENT_ID || !env.TWITCH_CLIENT_SECRET) return [];
+    const url = new URL('https://api.twitch.tv/helix/streams');
+    logins.forEach((l) => url.searchParams.append('user_login', l));
+    url.searchParams.set('first', String(TWITCH_MAX));
+    const call = async (token) => fetch(url.toString(), { headers: { 'Client-Id': env.TWITCH_CLIENT_ID, Authorization: `Bearer ${token}` } });
+    let res = await call(await getTwitchToken(env, now));
+    // トークンが取り消された・期限切れの時は、1回だけ取り直す
+    if (res.status === 401) res = await call(await getTwitchToken(env, now, true));
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(`Twitch streams: ${res.status} ${data.message || ''}`);
+    return (data.data || []).filter((s) => s.type === 'live').map((s) => ({
+        login: (s.user_login || '').toLowerCase(),
+        name: s.user_name || '',
+        title: s.title || '',
+        game: s.game_name || '',
+        startedAt: s.started_at || '',
+        thumb: (s.thumbnail_url || '').replace('{width}', '640').replace('{height}', '360'),
+        viewers: s.viewer_count || 0
+    }));
+}
+
 function parseIds(value) {
     return (value || '').split(',').map((s) => s.trim()).filter((s) => CHANNEL_ID_RE.test(s));
 }
@@ -290,10 +343,11 @@ async function handlePortal(request, env, ctx, url) {
     const ttlParam = Number(url.searchParams.get('ttl')) || PORTAL_TTL_DEFAULT;
     const ttl = Math.min(PORTAL_TTL_MAX, Math.max(PORTAL_TTL_MIN, ttlParam));
     const newsTag = (url.searchParams.get('news') || '').trim().slice(0, NEWS_TAG_MAX);
+    const twitchLogins = parseTwitchLogins(url.searchParams.get('twitch'));
 
     const now = Date.now();
     // news の有無・中身で返す内容が変わるので、保存場所も分ける（news なしの時は以前と同じ保存場所）
-    const key = await hashKey('portal', `${ids.join(',')}|${subs.join(',')}${newsTag ? `|news:${newsTag}` : ''}`);
+    const key = await hashKey('portal', `${ids.join(',')}|${subs.join(',')}${newsTag ? `|news:${newsTag}` : ''}${twitchLogins.length ? `|twitch:${twitchLogins.join(',')}` : ''}`);
     const saved = await storeGet(env, key);
     const age = saved ? Math.floor((now - saved.timestamp) / 1000) : null;
 
@@ -302,8 +356,10 @@ async function handlePortal(request, env, ctx, url) {
     }
 
     try {
-        const [chInfoMap, { vItems, newsItems }] = await Promise.all([getIcons(env, ids, now), getVideos(env, [...ids, ...subs], newsTag)]);
-        const fresh = { timestamp: now, chInfoMap, vItems, newsItems };
+        // Twitch が失敗しても YouTube の結果は返す（twitchLive を空にするだけ）
+        const twitchTask = getTwitchLive(env, twitchLogins, now).catch((e) => { console.error('getTwitchLive failed:', e); return []; });
+        const [chInfoMap, { vItems, newsItems }, twitchLive] = await Promise.all([getIcons(env, ids, now), getVideos(env, [...ids, ...subs], newsTag), twitchTask]);
+        const fresh = { timestamp: now, chInfoMap, vItems, newsItems, twitchLive };
         ctx.waitUntil(storePut(env, key, fresh));
         if (newsTag) ctx.waitUntil(recordNewsEpisodes(env, newsTag, newsItems).catch((e) => console.error('recordNewsEpisodes failed:', e)));
         return json(request, env, fresh, 200, { 'X-Portal-Cache': 'miss' });
