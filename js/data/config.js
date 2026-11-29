@@ -38,6 +38,7 @@ window.CONFIG = {
                 "homepageUrl": "https://lit.link/jajakiku",
                 "color": "#ffa200",
                 "avatarImg": "avatars/jajaankikuchi.png",
+                "id2": "UCOdoM-YEOvUnCco1avExS2Q",
                 "order": 102
         },
         {
@@ -60,7 +61,7 @@ window.CONFIG = {
                 "id": "UCGK0iFuXhfA5VnL64xiKEmQ",
                 "minecraftId": "MrMsan",
                 "uuid": "fe91adf4-7131-4da5-bcbf-b4a675d4ceef",
-                "twitterId": "maikura_souti",
+                "twitterId": "MrMsanx",
                 "twitchId": "msan_no_nitizyou",
                 "tiktokId": "msan_official",
                 "instaId": "",
@@ -81,7 +82,7 @@ window.CONFIG = {
                 "tiktokId": "",
                 "instaId": "",
                 "discordUrl": "",
-                "homepageUrl": "",
+                "homepageUrl": "https://dannaman.wixsite.com/official",
                 "color": "#080808",
                 "avatarImg": "avatars/shyutan.png",
                 "order": 11,
@@ -123,7 +124,7 @@ window.CONFIG = {
                 "minecraftId": "jingujich",
                 "uuid": "9944cd57-19b4-4516-a232-48a6b6ec9f25",
                 "twitterId": "jinguji777ch",
-                "twitchId": "",
+                "twitchId": "jingujich777",
                 "tiktokId": "",
                 "instaId": "",
                 "discordUrl": "",
@@ -175,6 +176,7 @@ window.CONFIG = {
                 "homepageUrl": "",
                 "color": "#ffffff",
                 "avatarImg": "avatars/messu009.png",
+                "id2": "UC_HoUXVj1GF7A-ZRb_hAdIg",
                 "order": 118
         },
         {
@@ -375,7 +377,7 @@ window.CONFIG = {
                 "twitterId": "UDON130",
                 "twitchId": "",
                 "tiktokId": "",
-                "instaId": "",
+                "instaId": "udon_130",
                 "discordUrl": "",
                 "homepageUrl": "",
                 "color": "#ffea00",
