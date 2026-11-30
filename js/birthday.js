@@ -63,7 +63,10 @@
     function renderSection() {
         const box = document.getElementById('birthdaySection');
         if (!box) return [];
-        const groups = [today.month, nextMonth].map(month => ({
+        // data-mode="year"（birthday.html）なら1月〜12月の全部、そうでなければ今月と来月だけ
+        const year = box.dataset.mode === 'year';
+        const months = year ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [today.month, nextMonth];
+        const groups = months.map(month => ({
             month,
             list: members.filter(b => b.month === month).sort((a, b) => a.day - b.day)
         })).filter(g => g.list.length);
@@ -71,8 +74,8 @@
 
         const todays = [];
         box.querySelector('.bday-groups').innerHTML = groups.map(g => `
-            <div class="bday-group">
-                <div class="bday-month">${g.month}月</div>
+            <div class="bday-group${year && g.month === today.month ? ' current' : ''}" data-month="${g.month}">
+                <div class="bday-month">${g.month}月${year && g.month === today.month ? '<span class="bday-this-month">今月</span>' : ''}</div>
                 <div class="bday-list">${g.list.map(b => {
                     const s = status(b);
                     if (s === 'today') todays.push(b);
@@ -90,7 +93,7 @@
         const msg = box.querySelector('.bday-message');
         if (todays.length) {
             msg.innerHTML = `🎉 今日は ${todays.map(b =>
-                `<a href="https://youtube.com/channel/${esc(b.ch.id)}" target="_blank" rel="noopener">${esc(b.ch.name)}</a>`
+                `<a href="https://youtube.com/channel/${esc(b.ch.id)}" target="_blank" rel="noopener">${esc(withSan(b.ch.name))}</a>`
             ).join('・')} の誕生日！ おめでとうございます！`;
             msg.style.display = '';
             box.classList.add('has-today');
@@ -98,7 +101,37 @@
         box.style.display = '';
         box.querySelectorAll('[data-bday-replay]').forEach(btn =>
             btn.addEventListener('click', () => floatIcons(todays, 1)));
+        // 年間の一覧では、今月（今月に誰もいなければ次に誕生日がある月）が先頭に来るまでスクロールする
+        if (year) {
+            const order = m => (m - today.month + 12) % 12;
+            const target = groups.slice().sort((a, b) => order(a.month) - order(b.month))[0];
+            const el = target && box.querySelector(`[data-month="${target.month}"]`);
+            if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+        }
         return todays;
+    }
+
+    // 「〇〇さん」。名前が「さん」「先生」などで終わる人には付けない
+    function withSan(name) {
+        return /(さん|先生|くん|ちゃん|様)$/.test(name) ? name : `${name}さん`;
+    }
+
+    // スマホだけに出す帯（index.html のロゴの下）：当日の「〇〇さん HAPPY BIRTHDAY」と、一覧ページへのリンク
+    function renderStrip(todays) {
+        const strip = document.getElementById('birthdayStrip');
+        if (!strip) return;
+        const hasSoon = members.some(b => b.month === today.month || b.month === nextMonth);
+        if (!hasSoon) return;
+        const testParam = /[?&]bday=\d{2}-\d{2}/.test(location.search)
+            ? `?bday=${/[?&]bday=(\d{2}-\d{2})/.exec(location.search)[1]}` : '';
+        strip.innerHTML =
+            (todays.length
+                ? `<button type="button" class="bday-strip-hb" title="タップするともう一度お祝い">🎉 ${todays.map(b => esc(withSan(b.ch.name))).join('・')} <span class="hb">HAPPY BIRTHDAY</span> 🎉</button>`
+                : '') +
+            `<a class="bday-strip-link" href="birthday.html${testParam}">🎂 メンバー誕生日 <span class="arrow">›</span></a>`;
+        strip.style.display = 'flex';
+        const hb = strip.querySelector('.bday-strip-hb');
+        if (hb) hb.addEventListener('click', () => floatIcons(todays, 1));
     }
 
     // 誕生日の人のアイコンを、画面の下から上へ風船のように浮かべる
@@ -136,6 +169,7 @@
 
     function start() {
         const todays = renderSection();
+        renderStrip(todays);
         floatIcons(todays, FLOAT_ROUNDS);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
