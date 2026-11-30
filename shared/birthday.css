@@ -15,7 +15,9 @@
     background: var(--input-bg); border: 1px solid var(--border-color);
     font-size: 13px; color: var(--text-color); font-family: inherit; line-height: 1.2;
 }
-.bday-item.past { opacity: 0.45; }
+/* 今月の誕生日の人は背景に色を付けて目立たせる（当日の人は下の .today でさらに光らせる） */
+.bday-item.this-month { background: #fff1c7; border-color: #f5b400; color: #7a3b00; }
+.bday-item.this-month .bday-date { opacity: 0.85; }
 .bday-item.today {
     cursor: pointer; border: 2px solid #f5b400;
     background: linear-gradient(90deg, #fff4c2, #ffe0ef); color: #7a3b00; font-weight: bold;
@@ -79,3 +81,11 @@
 .bday-group.current { background: rgba(245, 180, 0, 0.12); border-radius: 10px; padding: 8px; margin: 0 -8px; }
 .bday-this-month { display: inline-block; margin-left: 4px; font-size: 10px; background: #f5b400; color: #fff; border-radius: 999px; padding: 0 6px; vertical-align: middle; }
 @media (max-width: 599px) { .bday-this-month { margin-left: 6px; } }
+
+/* PC の「今月と来月の誕生日」の欄の右上に出す、年間リスト（birthday.html）へのリンク */
+.bday-year-link {
+    margin-left: auto; padding: 4px 12px; border-radius: 999px;
+    border: 1px solid var(--accent-yellow); background: rgba(202, 138, 4, 0.08);
+    color: var(--text-color); font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap;
+}
+.bday-year-link:hover { background: rgba(202, 138, 4, 0.18); }

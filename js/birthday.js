@@ -30,6 +30,9 @@
     }
 
     const today = todayJst();
+    // ?bday= で試しているときは、年間リストへのリンクにも同じ日付を引き継ぐ
+    const testMatch = /[?&]bday=(\d{2}-\d{2})/.exec(location.search);
+    const testParam = testMatch ? `?bday=${testMatch[1]}` : '';
     const nextMonth = today.month % 12 + 1;
     const members = ((window.CONFIG && window.CONFIG.DEFAULT_CHANNELS) || [])
         .filter(ch => !ch.hidden && /^\d{2}-\d{2}$/.test(ch.birthday || ''))
@@ -86,7 +89,7 @@
                         <span class="bday-cake" aria-hidden="true">${s === 'today' ? '🎉' : '🎂'}</span>`;
                     return s === 'today'
                         ? `<button type="button" class="bday-item today" data-bday-replay title="タップするともう一度お祝い">${inner}<span class="bday-today">今日！</span></button>`
-                        : `<span class="bday-item ${s}">${inner}</span>`;
+                        : `<span class="bday-item${b.month === today.month ? ' this-month' : ''}">${inner}</span>`;
                 }).join('')}</div>
             </div>`).join('');
 
@@ -99,6 +102,7 @@
             box.classList.add('has-today');
         }
         box.style.display = '';
+        box.querySelectorAll('a[data-bday-year]').forEach(a => { a.href = `birthday.html${testParam}`; });
         box.querySelectorAll('[data-bday-replay]').forEach(btn =>
             btn.addEventListener('click', () => floatIcons(todays, 1)));
         // 年間の一覧では、今月（今月に誰もいなければ次に誕生日がある月）が先頭に来るまでスクロールする
@@ -120,10 +124,7 @@
     function renderStrip(todays) {
         const strip = document.getElementById('birthdayStrip');
         if (!strip) return;
-        const hasSoon = members.some(b => b.month === today.month || b.month === nextMonth);
-        if (!hasSoon) return;
-        const testParam = /[?&]bday=\d{2}-\d{2}/.test(location.search)
-            ? `?bday=${/[?&]bday=(\d{2}-\d{2})/.exec(location.search)[1]}` : '';
+        if (!members.length) return;
         strip.innerHTML =
             (todays.length
                 ? `<button type="button" class="bday-strip-hb" title="タップするともう一度お祝い">🎉 ${todays.map(b => esc(withSan(b.ch.name))).join('・')} <span class="hb">HAPPY BIRTHDAY</span> 🎉</button>`
