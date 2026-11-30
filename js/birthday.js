@@ -2,6 +2,8 @@
 //   ・トップページに「今月と来月の誕生日」を出す（名前の横にケーキの印）
 //   ・誕生日の当日は、その人のアイコンが画面いっぱいにふわふわ浮かぶ（タップでもう一度）
 //   ・メンバー一覧の名前の横にも印を付ける（index.html の renderGrids から birthdayMark(ch) を呼ぶ）
+//   ・ページを開いたまま日付が変わったら（0時を過ぎたら）表示を作り直す。裏のタブ・スリープ中はタイマーが
+//     止まるので、タブに戻った時・画面が点いた時にも日付を確かめ直す
 // 誕生日は js/data/config.js の各メンバーの "birthday": "MM-DD"（年は入れない）。
 // 日付は日本時間で判定する。試すときは URL の末尾に ?bday=12-01 のように付けると、その日として表示する。
 (function () {
@@ -29,11 +31,11 @@
         return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    const today = todayJst();
+    let today = todayJst();
     // ?bday= で試しているときは、年間リストへのリンクにも同じ日付を引き継ぐ
     const testMatch = /[?&]bday=(\d{2}-\d{2})/.exec(location.search);
     const testParam = testMatch ? `?bday=${testMatch[1]}` : '';
-    const nextMonth = today.month % 12 + 1;
+    let nextMonth = today.month % 12 + 1;
     const members = ((window.CONFIG && window.CONFIG.DEFAULT_CHANNELS) || [])
         .filter(ch => !ch.hidden && /^\d{2}-\d{2}$/.test(ch.birthday || ''))
         .map(ch => {
@@ -63,7 +65,7 @@
             : `<span class="bday-mark" title="${label}">🎂</span>`;
     };
 
-    function renderSection() {
+    function renderSection(first) {
         const box = document.getElementById('birthdaySection');
         if (!box) return [];
         // data-mode="year"（birthday.html）なら1月〜12月の全部、そうでなければ今月と来月だけ
@@ -100,13 +102,17 @@
             ).join('・')} の誕生日！ おめでとうございます！`;
             msg.style.display = '';
             box.classList.add('has-today');
+        } else {
+            msg.innerHTML = '';
+            msg.style.display = 'none';
+            box.classList.remove('has-today');
         }
         box.style.display = '';
         box.querySelectorAll('a[data-bday-year]').forEach(a => { a.href = `birthday.html${testParam}`; });
         box.querySelectorAll('[data-bday-replay]').forEach(btn =>
             btn.addEventListener('click', () => floatIcons(todays, 1)));
         // 年間の一覧では、今月（今月に誰もいなければ次に誕生日がある月）が先頭に来るまでスクロールする
-        if (year) {
+        if (year && first) {
             const order = m => (m - today.month + 12) % 12;
             const target = groups.slice().sort((a, b) => order(a.month) - order(b.month))[0];
             const el = target && box.querySelector(`[data-month="${target.month}"]`);
@@ -168,10 +174,44 @@
         setTimeout(() => { if (floatLayer === layer) { layer.remove(); floatLayer = null; } }, (longest + 1) * 1000);
     }
 
+    // メンバー一覧（index.html の .row-name[data-bday-ch]）の印を付け直す
+    function remarkList() {
+        document.querySelectorAll('[data-bday-ch]').forEach(el => {
+            el.querySelectorAll('.bday-mark').forEach(m => m.remove());
+            el.insertAdjacentHTML('beforeend', window.birthdayMark({ id: el.dataset.bdayCh, name: el.dataset.bdayName }));
+        });
+    }
+
+    // 日付が変わっていたら作り直す。新しい日が誰かの誕生日なら、アイコンを浮かべる
+    //（タブが裏にある時は、見に戻ってきた時に浮かべる）
+    let pendingFloat = null;
+    function checkDay() {
+        const t = todayJst();
+        if (t.month === today.month && t.day === today.day) return;
+        today = t;
+        nextMonth = today.month % 12 + 1;
+        const todays = renderSection(false);
+        renderStrip(todays);
+        remarkList();
+        if (!todays.length) { pendingFloat = null; return; }
+        if (document.hidden) pendingFloat = todays;
+        else floatIcons(todays, FLOAT_ROUNDS);
+    }
+    function onBack() {
+        if (document.hidden) return;
+        checkDay();
+        if (pendingFloat) { const p = pendingFloat; pendingFloat = null; floatIcons(p, FLOAT_ROUNDS); }
+    }
+
     function start() {
-        const todays = renderSection();
+        const todays = renderSection(true);
         renderStrip(todays);
         floatIcons(todays, FLOAT_ROUNDS);
+        if (testParam) return; // ?bday= で日付を決めて試している時は、日付は変わらない
+        setInterval(checkDay, 60 * 1000);
+        document.addEventListener('visibilitychange', onBack);
+        window.addEventListener('focus', onBack);
+        window.addEventListener('pageshow', onBack);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
