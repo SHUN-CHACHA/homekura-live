@@ -10,8 +10,8 @@
     <link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="homeクラ合衆国Season3">
 
-    <link rel="stylesheet" href="shared/theme.css?v=6vv75y">
-    <script src="shared/theme-preview.js?v=6vv75y"></script>
+    <link rel="stylesheet" href="shared/theme.css?v=yb2oka">
+    <script src="shared/theme-preview.js?v=yb2oka"></script>
 
     <style>
         body {
@@ -715,6 +715,62 @@
             .map-link-btn .ml-long { display: none; }
             .map-link-btn .ml-short { display: inline; }
         }
+
+        /* 🎂 誕生日（js/birthday.js） */
+        .bday-message {
+            margin: -4px 0 12px; padding: 8px 12px; border-radius: 8px;
+            background: linear-gradient(90deg, #fff4c2, #ffe0ef); color: #7a3b00;
+            font-weight: bold; font-size: 14px;
+        }
+        .bday-message a { color: #c2185b; }
+        .bday-groups { display: flex; flex-direction: column; gap: 10px; }
+        .bday-group { display: flex; align-items: flex-start; gap: 10px; }
+        .bday-month { flex-shrink: 0; width: 3em; font-weight: bold; font-size: 14px; padding-top: 6px; color: var(--accent-yellow); }
+        .bday-list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+        .bday-item {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 10px 4px 4px; border-radius: 999px;
+            background: var(--input-bg); border: 1px solid var(--border-color);
+            font-size: 13px; color: var(--text-color); font-family: inherit; line-height: 1.2;
+        }
+        .bday-item.past { opacity: 0.45; }
+        .bday-item.today {
+            cursor: pointer; border: 2px solid #f5b400;
+            background: linear-gradient(90deg, #fff4c2, #ffe0ef); color: #7a3b00; font-weight: bold;
+            animation: bday-glow 1.6s ease-in-out infinite alternate;
+        }
+        .bday-icon { width: 24px; height: 24px; border-radius: 4px; image-rendering: pixelated; background: #fff; object-fit: contain; }
+        .bday-name { font-weight: bold; }
+        .bday-date { opacity: 0.7; font-size: 12px; }
+        .bday-today { font-size: 11px; background: #e91e63; color: #fff; border-radius: 999px; padding: 1px 6px; }
+        .bday-mark { margin-left: 3px; font-size: 0.95em; }
+        .bday-mark.today { display: inline-block; animation: bday-bounce 1s ease-in-out infinite; }
+        @keyframes bday-glow { from { box-shadow: 0 0 0 rgba(245,180,0,0); } to { box-shadow: 0 0 10px rgba(245,180,0,0.8); } }
+        @keyframes bday-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+        /* 当日に浮かぶアイコン。クリックやスクロールの邪魔をしないよう pointer-events: none */
+        .bday-float-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 900; }
+        .bday-float {
+            position: absolute; bottom: -100px; border-radius: 6px; image-rendering: pixelated;
+            filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
+            animation-name: bday-rise, bday-sway; animation-timing-function: linear, ease-in-out;
+            animation-fill-mode: both, none; animation-direction: normal, alternate;
+        }
+        @keyframes bday-rise {
+            from { transform: translateY(0) rotate(var(--tilt)); opacity: 0; }
+            8%   { opacity: 0.95; }
+            85%  { opacity: 0.95; }
+            to   { transform: translateY(calc(-100vh - 220px)) rotate(calc(var(--tilt) * -1)); opacity: 0; }
+        }
+        @keyframes bday-sway { from { translate: calc(var(--sway) * -1) 0; } to { translate: var(--sway) 0; } }
+        @media (max-width: 599px) {
+            .bday-group { flex-direction: column; gap: 4px; }
+            .bday-month { padding-top: 0; }
+            .bday-item { font-size: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .bday-item.today, .bday-mark.today { animation: none; }
+        }
     </style>
     <!-- Cloudflare Web Analytics (要: 実トークンに差し替え。Cloudflareダッシュボード > Web Analytics > Add a site で取得) -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ef48e3b395a94deb8375d839e1887bb2"}'></script>
@@ -724,8 +780,8 @@
 
 <div class="banner-container">
     <div class="header-logo-wrap">
-        <img src="img/logo.png?v=6vv75y" alt="homeクラ" class="header-logo">
-        <img src="img/season3-text.png?v=6vv75y" alt="Season３" class="header-season">
+        <img src="img/logo.png?v=yb2oka" alt="homeクラ" class="header-logo">
+        <img src="img/season3-text.png?v=yb2oka" alt="Season３" class="header-season">
     </div>
 </div>
 
@@ -735,13 +791,13 @@
 
 <div class="top-buttons-wrapper">
     <a href="https://charagp.full-comi.jp/event/lp/84?chara_event_id=7" class="yurugp-btn" target="_blank" title="世界ご当地キャラ グランプリ">
-        <img src="img/charagp-icon.jpg?v=6vv75y" alt="世界ご当地キャラ グランプリ">
+        <img src="img/charagp-icon.jpg?v=yb2oka" alt="世界ご当地キャラ グランプリ">
     </a>
     <a href="https://github.com/SHUN-CHACHA/minecraft-tools/tree/main" class="yurugp-btn github-btn" target="_blank" title="旬茶オリジナルMInecraft Tools">
-        <img src="img/github-icon.png?v=6vv75y" alt="旬茶オリジナルMInecraft Tools">
+        <img src="img/github-icon.png?v=yb2oka" alt="旬茶オリジナルMInecraft Tools">
     </a>
     <a href="https://modrinth.com/user/SHUNCHA" class="yurugp-btn modrinth-btn" target="_blank" title="Modrinth">
-        <img src="img/modrinth-icon.png?v=6vv75y" alt="Modrinth">
+        <img src="img/modrinth-icon.png?v=yb2oka" alt="Modrinth">
     </a>
     <div class="top-buttons-stack">
         <div class="external-links-container">
@@ -778,8 +834,8 @@
 </div>
 
 <div class="map-link-container">
-    <a href="minecraft_map.html?v=6vv75y" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
-    <a href="season2/index.html?v=6vv75y" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
+    <a href="minecraft_map.html?v=yb2oka" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
+    <a href="season2/index.html?v=yb2oka" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
 </div>
 
 <div class="main-wrapper">
@@ -815,11 +871,18 @@
     <div class="news-past">
         <div class="news-past-head">📚 これまでの回</div>
         <div id="newsPastList" class="news-past-list"></div>
-        <a class="news-past-all" href="news.html?v=6vv75y">過去の回一覧 →</a>
+        <a class="news-past-all" href="news.html?v=yb2oka">過去の回一覧 →</a>
     </div>
     </div>
-    <div class="news-list-link"><a href="news.html?v=6vv75y">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
+    <div class="news-list-link"><a href="news.html?v=yb2oka">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
     </div>
+    </div>
+
+    <!-- 🎂 今月と来月の誕生日（js/birthday.js が中身を作る。誕生日は js/data/config.js の "birthday"） -->
+    <div id="birthdaySection" class="section-box" style="display: none;">
+        <div class="section-title" style="color:var(--accent-yellow)">🎂 今月と来月の誕生日</div>
+        <div class="bday-message" style="display: none;"></div>
+        <div class="bday-groups"></div>
     </div>
 
     <div id="homekuraLiveSection" class="section-box" style="display: none;">
@@ -849,16 +912,17 @@
 
     <div class="section-box" id="member">
         <div class="section-title">👥 メンバー一覧
-            <a href="members.pdf?v=6vv75y" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
+            <a href="members.pdf?v=yb2oka" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
         </div>
         <div id="allList" class="list-container"></div>
     </div>
 </div>
 
-<script src="js/data/config.js?v=6vv75y"></script>
-<script src="js/data/news.js?v=6vv75y"></script>
-<script src="js/news-list.js?v=6vv75y"></script>
-<script src="js/stats-owner.js?v=6vv75y"></script>
+<script src="js/data/config.js?v=yb2oka"></script>
+<script src="js/data/news.js?v=yb2oka"></script>
+<script src="js/birthday.js?v=yb2oka"></script>
+<script src="js/news-list.js?v=yb2oka"></script>
+<script src="js/stats-owner.js?v=yb2oka"></script>
 
 <!-- 🧊 3Dスキンビューアー用ライブラリ（ESM配信のみのためmoduleで読み込みwindowに公開） -->
 <script type="module">
@@ -874,7 +938,7 @@ const PROXY_URL = (window.CONFIG?.YOUTUBE_PROXY_URL || '').replace(/\/$/, '');
 const CACHE_DURATION_MS         = window.CONFIG?.CACHE_DURATION_MS          ?? (5  * 60 * 1000);
 const CHANNEL_ICON_CACHE_DURATION_MS = window.CONFIG?.CHANNEL_ICON_CACHE_DURATION_MS ?? (24 * 60 * 60 * 1000);
 // 画像のキャッシュ対策用バージョン番号（コミット時に scripts/bump-asset-version.ps1 が自動更新する）
-const ASSET_VERSION = '6vv75y';
+const ASSET_VERSION = 'yb2oka';
 let channels = [];
 let reservedVideos = JSON.parse(localStorage.getItem('reserved_videos') || '[]');
 let timeLeft = 600;
@@ -1436,7 +1500,7 @@ function renderGrids(chInfoMap, vItems, newsItems = [], twitchLive = [], twitchA
         <div class="row-item">
             <div class="row-top">
                 ${mcHeadHtml}
-                <div class="row-name">${ch.kana ? `<ruby>${ch.name}<rt>${ch.kana}</rt></ruby>` : ch.name}</div>
+                <div class="row-name">${ch.kana ? `<ruby>${ch.name}<rt>${ch.kana}</rt></ruby>` : ch.name}${window.birthdayMark ? window.birthdayMark(ch) : ''}</div>
             </div>
             <div class="row-bottom">
                 <div class="row-btns">${listBtnsHtml}</div>

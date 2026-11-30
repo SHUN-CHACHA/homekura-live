@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>誕生日表示のテスト</title>
+    <link rel="stylesheet" href="shared/theme.css?v=yb2oka">
+    <style>
+        body { margin: 0; padding: 16px; font-family: sans-serif; background: var(--bg-color, #f4f7f2); color: var(--text-color, #222); }
+        h1 { font-size: 18px; margin: 0 0 4px; }
+        .note { font-size: 12px; opacity: 0.75; margin: 0 0 12px; }
+        .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+        .controls label { font-weight: bold; font-size: 14px; }
+        select, input, button { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; border: 1px solid #bbb; background: #fff; color: #222; }
+        button { cursor: pointer; }
+        button.on { background: #f5b400; border-color: #f5b400; font-weight: bold; }
+        .members { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .members button { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 999px; font-size: 12px; }
+        .members img { width: 22px; height: 22px; border-radius: 4px; image-rendering: pixelated; background: #fff; }
+        .members button.on { background: #ffe0ef; border-color: #e91e63; }
+        .frame-wrap { display: flex; justify-content: center; background: #00000010; border-radius: 12px; padding: 10px; }
+        iframe { border: 1px solid #999; border-radius: 10px; background: #fff; width: 100%; height: 75vh; }
+        .frame-wrap.phone iframe { width: 390px; max-width: 100%; height: 760px; max-height: 80vh; }
+        .status { font-size: 13px; margin: 0 0 8px; }
+    </style>
+</head>
+<body>
+    <h1>🎂 誕生日表示のテスト</h1>
+    <p class="note">日付を選ぶと、その日としてトップページを下に表示します（URL の ?bday=MM-DD を使っています）。本物のトップページには影響しません。</p>
+
+    <div class="controls">
+        <label for="month">日付</label>
+        <select id="month"></select>
+        <select id="day"></select>
+        <button type="button" id="show">表示</button>
+        <button type="button" id="today">今日（本当の日付）</button>
+        <span style="width:12px"></span>
+        <button type="button" id="pc" class="on">PC の幅</button>
+        <button type="button" id="phone">スマホの幅</button>
+        <button type="button" id="replay">🎈 もう一度浮かべる</button>
+    </div>
+
+    <p class="note">メンバーを押すと、その人の誕生日にします。</p>
+    <div id="members" class="members"></div>
+
+    <p id="status" class="status"></p>
+    <div id="frameWrap" class="frame-wrap"><iframe id="frame" title="トップページのプレビュー"></iframe></div>
+
+<script src="js/data/config.js?v=yb2oka"></script>
+<script>
+(function () {
+    const pad = n => String(n).padStart(2, '0');
+    const monthSel = document.getElementById('month');
+    const daySel = document.getElementById('day');
+    const frame = document.getElementById('frame');
+    const status = document.getElementById('status');
+    for (let m = 1; m <= 12; m++) monthSel.add(new Option(`${m}月`, m));
+    function fillDays() {
+        const keep = +daySel.value || 1;
+        const last = new Date(2024, +monthSel.value, 0).getDate(); // うるう年で 2/29 も選べるように
+        daySel.innerHTML = '';
+        for (let d = 1; d <= last; d++) daySel.add(new Option(`${d}日`, d));
+        daySel.value = Math.min(keep, last);
+    }
+    monthSel.addEventListener('change', fillDays);
+
+    const members = ((window.CONFIG && window.CONFIG.DEFAULT_CHANNELS) || [])
+        .filter(ch => !ch.hidden && /^\d{2}-\d{2}$/.test(ch.birthday || ''))
+        .sort((a, b) => a.birthday.localeCompare(b.birthday));
+
+    function avatarOf(ch) {
+        const raw = (ch.avatarImg || '').trim();
+        if (raw) {
+            const noExt = raw.replace(/\.(png|jpg|jpeg|gif|svg)$/i, '');
+            return noExt.includes('/') ? `${noExt}.png` : `avatars/${noExt}.png`;
+        }
+        return ch.minecraftId ? `avatars/${ch.minecraftId.trim()}.png` : 'avatars/fallback.svg';
+    }
+
+    const box = document.getElementById('members');
+    members.forEach(ch => {
+        const [m, d] = ch.birthday.split('-').map(Number);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.bday = ch.birthday;
+        const img = document.createElement('img');
+        img.src = avatarOf(ch);
+        img.alt = '';
+        img.onerror = () => { img.onerror = null; img.src = 'avatars/fallback.svg'; };
+        btn.append(img, `${ch.name} ${m}/${d}`);
+        btn.addEventListener('click', () => { monthSel.value = m; fillDays(); daySel.value = d; show(); });
+        box.appendChild(btn);
+    });
+
+    function show(real) {
+        const key = `${pad(monthSel.value)}-${pad(daySel.value)}`;
+        frame.src = real ? 'index.html' : `index.html?bday=${key}`;
+        const who = members.filter(ch => ch.birthday === key).map(ch => ch.name);
+        status.textContent = real
+            ? '本当の今日の日付で表示しています。'
+            : `${+monthSel.value}月${+daySel.value}日として表示しています。` +
+              (who.length ? `この日が誕生日：${who.join('・')}` : 'この日が誕生日の人はいません（浮かぶ演出は出ません）。');
+        box.querySelectorAll('button').forEach(b => b.classList.toggle('on', !real && b.dataset.bday === key));
+    }
+
+    document.getElementById('show').addEventListener('click', () => show());
+    document.getElementById('today').addEventListener('click', () => {
+        const t = new Date(Date.now() + 9 * 60 * 60 * 1000);
+        monthSel.value = t.getUTCMonth() + 1; fillDays(); daySel.value = t.getUTCDate();
+        show(true);
+    });
+    document.getElementById('replay').addEventListener('click', () => {
+        const btn = frame.contentDocument && frame.contentDocument.querySelector('[data-bday-replay]');
+        if (btn) btn.click();
+        else status.textContent = 'この日は誕生日の人がいないので、浮かべるアイコンがありません。';
+    });
+    const wrap = document.getElementById('frameWrap');
+    const pcBtn = document.getElementById('pc'), phoneBtn = document.getElementById('phone');
+    pcBtn.addEventListener('click', () => { wrap.classList.remove('phone'); pcBtn.classList.add('on'); phoneBtn.classList.remove('on'); });
+    phoneBtn.addEventListener('click', () => { wrap.classList.add('phone'); phoneBtn.classList.add('on'); pcBtn.classList.remove('on'); });
+
+    // 最初は次に来る誕生日の日で表示する
+    const t = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    const nowKey = `${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
+    const next = members.find(ch => ch.birthday >= nowKey) || members[0];
+    if (next) {
+        const [m, d] = next.birthday.split('-').map(Number);
+        monthSel.value = m; fillDays(); daySel.value = d;
+    } else { monthSel.value = t.getUTCMonth() + 1; fillDays(); daySel.value = t.getUTCDate(); }
+    show();
+})();
+</script>
+</body>
+</html>

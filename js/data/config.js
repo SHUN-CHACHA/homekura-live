@@ -10,6 +10,7 @@ window.CONFIG = {
     DEFAULT_CHANNELS: [
         {
                 "name": "まぐにぃ",
+                "birthday": "11-06",
                 "id": "UCMP7QuS4suoONg47Nbi-wrg",
                 "minecraftId": "maguro29",
                 "uuid": "482e3dfc-7bea-4afa-96a7-9ff6f549996c",
@@ -27,6 +28,7 @@ window.CONFIG = {
         },
         {
                 "name": "じゃじゃーん菊池",
+                "birthday": "12-10",
                 "id": "UCi2kiw8hMo0vMAh5lXiafug",
                 "minecraftId": "jajaankikuchi",
                 "uuid": "563bd621-fd52-4a24-946d-aa8d199d3ecc",
@@ -43,6 +45,7 @@ window.CONFIG = {
         },
         {
                 "name": "さかいさんだー",
+                "birthday": "07-05",
                 "id": "UCuk8ABJTVWiApYlEojW_QrA",
                 "minecraftId": "Sakai_Thunder",
                 "uuid": "77ca6cbf-3fbf-4bf7-8624-87044bb7c663",
@@ -58,6 +61,7 @@ window.CONFIG = {
         },
         {
                 "name": "Ｍさん",
+                "birthday": "02-22",
                 "id": "UCGK0iFuXhfA5VnL64xiKEmQ",
                 "minecraftId": "MrMsan",
                 "uuid": "fe91adf4-7131-4da5-bcbf-b4a675d4ceef",
@@ -74,6 +78,7 @@ window.CONFIG = {
         },
         {
                 "name": "タツナミ先生",
+                "birthday": "08-30",
                 "id": "UCedenULTLYf3DanflEXdRCQ",
                 "minecraftId": "shyutan",
                 "uuid": "1d0e9619-9d02-4925-b49e-220ce08aaf6e",
@@ -90,6 +95,7 @@ window.CONFIG = {
         },
         {
                 "name": "神近",
+                "birthday": "02-14",
                 "id": "UCdLe2q91fJkN9GEyDvItp-w",
                 "minecraftId": "kamichika",
                 "uuid": "f06cbdea-3f49-48ec-a9ca-39beade0e990",
@@ -105,6 +111,7 @@ window.CONFIG = {
         },
         {
                 "name": "しろくる",
+                "birthday": "03-16",
                 "id": "UCTl5XpFddyDsj5woStUPu0w",
                 "minecraftId": "sirokuru",
                 "uuid": "a6bc0a31-4641-44b5-af3f-4350c89528d4",
@@ -120,6 +127,7 @@ window.CONFIG = {
         },
         {
                 "name": "神宮寺",
+                "birthday": "06-25",
                 "id": "UCou8IVB8jJPk56H0farYQdA",
                 "minecraftId": "jingujich",
                 "uuid": "9944cd57-19b4-4516-a232-48a6b6ec9f25",
@@ -135,6 +143,7 @@ window.CONFIG = {
         },
         {
                 "name": "こみちん",
+                "birthday": "07-04",
                 "id": "UCw4frqkotySLjJ_CFZR5-7w",
                 "minecraftId": "komichin",
                 "uuid": "81cb4bb1-5ba8-4a63-bdbe-570dccdf8ec2",
@@ -150,6 +159,7 @@ window.CONFIG = {
         },
         {
                 "name": "ナナホシナナ",
+                "birthday": "01-06",
                 "id": "UCncsOsnMBAAaYb6WidBYIDw",
                 "minecraftId": "nanahoshiNanaVT",
                 "uuid": "a5ef6ef3-9cf1-4c05-ab1f-7c47d13f6d06",
@@ -165,6 +175,7 @@ window.CONFIG = {
         },
         {
                 "name": "メッス",
+                "birthday": "09-02",
                 "id": "UCkJeBcOPRBs5bri5B3sFgVg",
                 "minecraftId": "messu009",
                 "uuid": "2d610d25-8c20-44d9-97ae-21f3212a401e",
@@ -181,6 +192,7 @@ window.CONFIG = {
         },
         {
                 "name": "よいよい",
+                "birthday": "12-01",
                 "id": "UCzk-vAIbo3iVBGTNaJQS2qQ",
                 "minecraftId": "yoiy0i",
                 "uuid": "273c51d0-3e15-4445-8db9-1f4606e68dfe",
@@ -196,6 +208,7 @@ window.CONFIG = {
         },
         {
                 "name": "久那式リン",
+                "birthday": "11-17",
                 "kana": "くなしき りん",
                 "id": "UCPs7s2VlkwVWWpjcyjviINA",
                 "minecraftId": "Kunashiki_Lin",
@@ -213,6 +226,7 @@ window.CONFIG = {
         },
         {
                 "name": "珍珠花こまり",
+                "birthday": "10-06",
                 "kana": "ゆきやなぎ こまり",
                 "id": "UCSLCZ5uhCYUMQ9TG9Cs1ERQ",
                 "minecraftId": "yukiyanagiKOMARI",
@@ -229,6 +243,7 @@ window.CONFIG = {
         },
         {
                 "name": "KtR（こーたろー）",
+                "birthday": "11-25",
                 "id": "UCuJVrV6spfu9QUP6Wr4fugA",
                 "minecraftId": "HAOgame_KtR",
                 "uuid": "54bd9568-8858-46e4-9d6b-1d94779ffd0f",
@@ -244,6 +259,7 @@ window.CONFIG = {
         },
         {
                 "name": "むっこさん",
+                "birthday": "12-31",
                 "id": "UCZf78JzSJj9mDQOBIr4mPqg",
                 "minecraftId": "mukkoman",
                 "uuid": "4d72d173-dc5e-4e31-b913-eda903e260b2",
@@ -260,6 +276,7 @@ window.CONFIG = {
         },
         {
                 "name": "うが",
+                "birthday": "02-13",
                 "id": "UCPqrIvS6LYOXa348ZucLDAg",
                 "minecraftId": "uga_youtube",
                 "uuid": "ed38df6a-3374-4ba4-ae36-1de9a049447d",
@@ -276,6 +293,7 @@ window.CONFIG = {
         },
         {
                 "name": "鶴太郎",
+                "birthday": "04-09",
                 "id": "UC44DZLHQJOW-of5m5XZunLQ",
                 "minecraftId": "turu0004",
                 "uuid": "ffe0bac5-b1d5-42e8-9f74-6e7ba8668fdc",
@@ -291,6 +309,7 @@ window.CONFIG = {
         },
         {
                 "name": "LeftLily",
+                "birthday": "04-27",
                 "id": "UC2Oi_Pfzk-G3HyhnbP5vJLA",
                 "minecraftId": "LeftLily0427",
                 "uuid": "554d4e40-a120-4889-a8f3-933938e6cc1c",
@@ -306,6 +325,7 @@ window.CONFIG = {
         },
         {
                 "name": "久遠星那",
+                "birthday": "02-22",
                 "kana": "くおん せな",
                 "id": "UC-jJgNH2jX-I6eyXoOuLfAg",
                 "minecraftId": "kuon_irix",
@@ -323,6 +343,7 @@ window.CONFIG = {
         },
         {
                 "name": "早乙女燈真",
+                "birthday": "03-15",
                 "kana": "さおとめ とうま",
                 "id": "UCGSNOUcXKZ5IFYJLycyHR2A",
                 "minecraftId": "Saotome_UUUM",
@@ -340,6 +361,7 @@ window.CONFIG = {
         },
         {
                 "name": "黎乃鈴",
+                "birthday": "05-19",
                 "kana": "くろの すず",
                 "id": "UCvq_7I63tALUzJJvFOrjHPg",
                 "minecraftId": "kuronosuzu",
@@ -356,6 +378,7 @@ window.CONFIG = {
         },
         {
                 "name": "２８",
+                "birthday": "01-20",
                 "id": "UCpONKlVEdkBeKsE1hlPvrfg",
                 "minecraftId": "ftb28",
                 "uuid": "a2bdc570-3b2c-464a-9c38-e9a681c0d506",
@@ -371,6 +394,7 @@ window.CONFIG = {
         },
         {
                 "name": "UDON",
+                "birthday": "01-30",
                 "id": "UC8WvsghW1a2JUIuHBu8qz7w",
                 "minecraftId": "UDON_130",
                 "uuid": "ecc351d9-dfc2-4ed8-aa2f-82e701c59866",
@@ -387,6 +411,7 @@ window.CONFIG = {
         },
         {
                 "name": "瑞木ゆき",
+                "birthday": "01-08",
                 "kana": "みずき ゆき",
                 "id": "UCdQ7Ik70o_c0Gsg0ZQ9C-eA",
                 "minecraftId": "MizukiYuki22",
@@ -404,6 +429,7 @@ window.CONFIG = {
         },
         {
                 "name": "たいたい",
+                "birthday": "09-04",
                 "id": "UCds-nvoKCcvixVXJ_54QcbQ",
                 "minecraftId": "taitai0904",
                 "uuid": "65620d1a-889e-407f-9b0a-cfbb579f8963",
@@ -419,6 +445,7 @@ window.CONFIG = {
         },
         {
                 "name": "神圭アガリ",
+                "birthday": "08-08",
                 "kana": "かみかど あがり",
                 "id": "UCegAfLg7wlJk_K6VCIa3iXg",
                 "minecraftId": "KamikadoAgari",
@@ -435,6 +462,7 @@ window.CONFIG = {
         },
         {
                 "name": "末吉かき",
+                "birthday": "07-14",
                 "kana": "すえよし かき",
                 "id": "UCjQr49diwFaQaFviJWb0m-g",
                 "minecraftId": "Kaki_Sueyoshi",

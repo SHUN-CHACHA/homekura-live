@@ -1,0 +1,143 @@
+// 🎂 メンバーの誕生日
+//   ・トップページに「今月と来月の誕生日」を出す（名前の横にケーキの印）
+//   ・誕生日の当日は、その人のアイコンが画面いっぱいにふわふわ浮かぶ（タップでもう一度）
+//   ・メンバー一覧の名前の横にも印を付ける（index.html の renderGrids から birthdayMark(ch) を呼ぶ）
+// 誕生日は js/data/config.js の各メンバーの "birthday": "MM-DD"（年は入れない）。
+// 日付は日本時間で判定する。試すときは URL の末尾に ?bday=12-01 のように付けると、その日として表示する。
+(function () {
+    const FLOAT_COUNT = 16;        // 1回に浮かべるアイコンの数（誕生日の人が複数なら分け合う）
+    const FLOAT_ROUNDS = 2;        // ページを開いたときに何周ぶん浮かべるか
+
+    function todayJst() {
+        const m = /[?&]bday=(\d{2})-(\d{2})/.exec(location.search);
+        if (m) return { month: +m[1], day: +m[2] };
+        const d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+        return { month: d.getUTCMonth() + 1, day: d.getUTCDate() };
+    }
+
+    function avatarOf(ch) {
+        const raw = (ch.avatarImg || '').trim();
+        if (raw) {
+            const noExt = raw.replace(/\.(png|jpg|jpeg|gif|svg)$/i, '');
+            return noExt.includes('/') ? `${noExt}.png` : `avatars/${noExt}.png`;
+        }
+        if (ch.minecraftId) return `avatars/${ch.minecraftId.trim()}.png`;
+        return 'avatars/fallback.svg';
+    }
+
+    function esc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    const today = todayJst();
+    const nextMonth = today.month % 12 + 1;
+    const members = ((window.CONFIG && window.CONFIG.DEFAULT_CHANNELS) || [])
+        .filter(ch => !ch.hidden && /^\d{2}-\d{2}$/.test(ch.birthday || ''))
+        .map(ch => {
+            const [month, day] = ch.birthday.split('-').map(Number);
+            return { ch, month, day };
+        });
+    // 名前だけでなく YouTube の id でも引けるようにする（管理画面で名前を変えた場合にも印が付くように）
+    const byKey = new Map();
+    members.forEach(b => { byKey.set(b.ch.id, b); byKey.set(b.ch.name, b); });
+
+    function status(b) {
+        if (b.month === today.month && b.day === today.day) return 'today';
+        if (b.month === today.month && b.day < today.day) return 'past';
+        if (b.month === today.month || b.month === nextMonth) return 'soon';
+        return '';
+    }
+
+    // メンバー一覧の名前の横に付ける印（今月・来月の人だけ）
+    window.birthdayMark = function (ch) {
+        const b = byKey.get(ch.id) || byKey.get(ch.name);
+        if (!b) return '';
+        const s = status(b);
+        if (!s || s === 'past') return '';
+        const label = `${b.month}月${b.day}日生まれ`;
+        return s === 'today'
+            ? `<span class="bday-mark today" title="今日は誕生日！（${label}）">🎉</span>`
+            : `<span class="bday-mark" title="${label}">🎂</span>`;
+    };
+
+    function renderSection() {
+        const box = document.getElementById('birthdaySection');
+        if (!box) return [];
+        const groups = [today.month, nextMonth].map(month => ({
+            month,
+            list: members.filter(b => b.month === month).sort((a, b) => a.day - b.day)
+        })).filter(g => g.list.length);
+        if (!groups.length) { box.style.display = 'none'; return []; }
+
+        const todays = [];
+        box.querySelector('.bday-groups').innerHTML = groups.map(g => `
+            <div class="bday-group">
+                <div class="bday-month">${g.month}月</div>
+                <div class="bday-list">${g.list.map(b => {
+                    const s = status(b);
+                    if (s === 'today') todays.push(b);
+                    const inner = `
+                        <img class="bday-icon" src="${esc(avatarOf(b.ch))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='avatars/fallback.svg'">
+                        <span class="bday-name">${esc(b.ch.name)}</span>
+                        <span class="bday-date">${b.month}/${b.day}</span>
+                        <span class="bday-cake" aria-hidden="true">${s === 'today' ? '🎉' : '🎂'}</span>`;
+                    return s === 'today'
+                        ? `<button type="button" class="bday-item today" data-bday-replay title="タップするともう一度お祝い">${inner}<span class="bday-today">今日！</span></button>`
+                        : `<span class="bday-item ${s}">${inner}</span>`;
+                }).join('')}</div>
+            </div>`).join('');
+
+        const msg = box.querySelector('.bday-message');
+        if (todays.length) {
+            msg.innerHTML = `🎉 今日は ${todays.map(b =>
+                `<a href="https://youtube.com/channel/${esc(b.ch.id)}" target="_blank" rel="noopener">${esc(b.ch.name)}</a>`
+            ).join('・')} の誕生日！ おめでとうございます！`;
+            msg.style.display = '';
+            box.classList.add('has-today');
+        }
+        box.style.display = '';
+        box.querySelectorAll('[data-bday-replay]').forEach(btn =>
+            btn.addEventListener('click', () => floatIcons(todays, 1)));
+        return todays;
+    }
+
+    // 誕生日の人のアイコンを、画面の下から上へ風船のように浮かべる
+    let floatLayer = null;
+    function floatIcons(todays, rounds) {
+        if (!todays.length) return;
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (floatLayer) floatLayer.remove();
+        floatLayer = document.createElement('div');
+        floatLayer.className = 'bday-float-layer';
+        floatLayer.setAttribute('aria-hidden', 'true');
+        const small = window.innerWidth < 600;
+        let longest = 0;
+        for (let i = 0; i < FLOAT_COUNT; i++) {
+            const b = todays[i % todays.length];
+            const img = document.createElement('img');
+            img.className = 'bday-float';
+            img.src = avatarOf(b.ch);
+            img.alt = '';
+            const size = (small ? 36 : 48) + Math.random() * (small ? 28 : 40);
+            const dur = 7 + Math.random() * 5;
+            const delay = Math.random() * 6;
+            longest = Math.max(longest, delay + dur * rounds);
+            img.style.cssText =
+                `left:${Math.random() * 92}%;width:${size}px;height:${size}px;` +
+                `animation-duration:${dur}s,${2 + Math.random() * 2}s;animation-delay:${delay}s,0s;` +
+                `animation-iteration-count:${rounds},infinite;--sway:${(Math.random() * 60 - 30).toFixed(0)}px;` +
+                `--tilt:${(Math.random() * 30 - 15).toFixed(0)}deg`;
+            floatLayer.appendChild(img);
+        }
+        document.body.appendChild(floatLayer);
+        const layer = floatLayer;
+        setTimeout(() => { if (floatLayer === layer) { layer.remove(); floatLayer = null; } }, (longest + 1) * 1000);
+    }
+
+    function start() {
+        const todays = renderSection();
+        floatIcons(todays, FLOAT_ROUNDS);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();
