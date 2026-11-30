@@ -40,7 +40,7 @@
 <body>
 <div id="sheet"></div>
 
-<script src="js/data/config.js?v=e72n27"></script>
+<script src="js/data/config.js?v=azgaj8"></script>
 <script>
 (function () {
     // 管理画面で「非公開」にしたメンバー（hidden: true）は載せない
@@ -63,7 +63,10 @@
             img = `avatars/${rawMcId}.png`;
         }
         const link = (label, url, text) => `<div><b>${label}</b><a href="${esc(url)}">${esc(text)}</a></div>`;
-        let links = link('YouTube', `https://youtube.com/channel/${ch.id}`, `youtube.com/channel/${ch.id}`);
+        // 誕生日（月日だけ）。登録している人だけ、一番上に出す
+        const bday = /^\d{2}-\d{2}$/.test(ch.birthday || '')
+            ? `<div><b>誕生日</b>${Number(ch.birthday.slice(0, 2))}月${Number(ch.birthday.slice(3))}日</div>` : '';
+        let links = bday + link('YouTube', `https://youtube.com/channel/${ch.id}`, `youtube.com/channel/${ch.id}`);
         if (ch.id2)         links += link('サブCh', `https://youtube.com/channel/${ch.id2}`, `youtube.com/channel/${ch.id2}`);
         if (ch.twitterId)   links += link('X', `https://x.com/${ch.twitterId}`, `@${ch.twitterId}`);
         if (ch.twitchId)    links += link('Twitch', `https://twitch.tv/${ch.twitchId}`, ch.twitchId);
@@ -94,14 +97,14 @@
     const today = new Date();
     document.getElementById("sheet").innerHTML = `
         <div class="pms-header">
-            <img src="img/logo.png?v=e72n27" alt="homeクラ">
+            <img src="img/logo.png?v=azgaj8" alt="homeクラ">
             <h1>Season３ メンバー一覧（${sorted.length}名）</h1>
             <div class="pms-date">${today.getFullYear()}/${today.getMonth()+1}/${today.getDate()} 時点</div>
         </div>${body}`;
 })();
 </script>
-<script src="js/stats-owner.js?v=e72n27"></script>
+<script src="js/stats-owner.js?v=azgaj8"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="js/pageview.js?v=e72n27" data-page="members-print"></script>
+<script src="js/pageview.js?v=azgaj8" data-page="members-print"></script>
 </body>
 </html>
