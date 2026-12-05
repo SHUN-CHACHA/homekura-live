@@ -37,6 +37,14 @@
 //   /portal が見つけて記録してきた回を、新しい順に返す。記録は期限なしで残る（KV がない時は残らない）
 //   返す内容：{ episodes: [{ id, title, publishedAt, channelId, thumb }] }
 //
+// ■ /events（トップページのイベントの告知。YouTube API は使わない）
+//   予定は KV（PORTAL_CACHE）のキー "events" に置く（元のデータは tools/private/events.json。GitHub には上げない）。
+//   日本時間の今日から見て、告知の期間（イベントの notice 日前〜当日）に入ったものだけを返す。
+//   先の予定は返さないので、サイトのソースを見ても分からない。
+//   KV の中身：{ DEFAULT_NOTICE_DAYS: 7, events: [{ title, date: "YYYY-MM-DD", every?: "year", time?, notice?, url?, icon? }] }
+//     every: "year" … 毎年その月日に出す。date は始まった日で、title の {n} を「何周年」の数字にする
+//   返す内容：{ events: [{ title, date: "YYYY-MM-DD"（今回のイベントの日）, time, url, icon }] }（近い順）
+//
 // ■ /channels・/playlistItems・/videos（これまでどおりの中継。キャッシュなし）
 //   古いページ（ブラウザに残っている古いJSなど）が動き続けるように残している。YouTube に渡す項目は決めたものだけ。
 //
@@ -223,6 +231,52 @@ async function handleNews(request, env, url) {
     if (!tag) return json(request, env, { error: 'tag の指定がありません' }, 400);
     const archive = await getNewsArchive(env, tag);
     return json(request, env, { episodes: archive.episodes || [] });
+}
+
+// ---------- イベントの告知（/events） ----------
+const EVENTS_KEY = 'events';
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// 日本時間の今日（その日の UTC 0時の時刻）
+function todayJstUtc(now) {
+    const d = new Date(now + 9 * 60 * 60 * 1000);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+}
+
+function activeEvents(data, now) {
+    const today = todayJstUtc(now);
+    const year = new Date(today).getUTCFullYear();
+    const defNotice = Number.isFinite(data?.DEFAULT_NOTICE_DAYS) ? data.DEFAULT_NOTICE_DAYS : 7;
+    const list = [];
+    (Array.isArray(data?.events) ? data.events : []).forEach((ev) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ev?.date || '');
+        if (!m) return;
+        const notice = Number.isFinite(ev.notice) ? ev.notice : defNotice;
+        const years = ev.every === 'year' ? [year, year + 1] : [+m[1]];
+        years.forEach((y) => {
+            const day = Date.UTC(y, +m[2] - 1, +m[3]);
+            const left = Math.round((day - today) / DAY_MS);
+            if (left < 0 || left > notice) return;
+            const n = y - +m[1];
+            if (ev.every === 'year' && n < 1) return;
+            list.push({
+                left,
+                title: String(ev.title || '').replace('{n}', n),
+                date: `${y}-${m[2]}-${m[3]}`,
+                time: ev.time || '',
+                url: /^https:\/\//.test(ev.url || '') ? ev.url : '',
+                icon: ev.icon || ''
+            });
+        });
+    });
+    return list.sort((a, b) => a.left - b.left).map(({ left, ...rest }) => rest);
+}
+
+async function handleEvents(request, env) {
+    let data = null;
+    // KV の読み取りはデータセンターごとに5分覚えておく（予定を書き換えてから最大5分で反映）
+    if (env.PORTAL_CACHE) data = await env.PORTAL_CACHE.get(EVENTS_KEY, { type: 'json', cacheTtl: 300 });
+    return json(request, env, { events: activeEvents(data, Date.now()) }, 200, { 'Cache-Control': 'public, max-age=300' });
 }
 
 // ---------- Twitch（今配信している人） ----------
@@ -496,9 +550,11 @@ export default {
         if (path.startsWith('pv/')) {
             return new Response(null, { status: 204, headers: { ...corsHeaders(request, env), 'Cache-Control': 'no-store' } });
         }
-        if (path !== 'portal' && path !== 'news' && path !== 'twitch-archives' && !ALLOWED_PARAMS[path]) {
+        if (path !== 'portal' && path !== 'news' && path !== 'twitch-archives' && path !== 'events' && !ALLOWED_PARAMS[path]) {
             return json(request, env, { error: 'Unknown endpoint' }, 404);
         }
+        // /events はイベントの告知（KV の予定から、告知の期間に入ったものだけ）。YouTube API は使わない
+        if (path === 'events') return handleEvents(request, env);
         // /news は記録した一覧を返すだけで YouTube API を使わない
         if (path === 'news') return handleNews(request, env, url);
         // /twitch-archives は Twitch だけを使う（YouTube API は使わない）

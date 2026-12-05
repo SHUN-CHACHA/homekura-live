@@ -1,0 +1,26 @@
+/* 📅 イベントの告知の帯（ロゴの下。js/events.js が中身を作る） */
+.ev-bar { max-width: 1200px; margin: 12px auto 0; padding: 0 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; }
+.ev-item {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px;
+    padding: 8px 14px; border-radius: 8px; box-sizing: border-box;
+    border: 1px solid #60a5fa; background: rgba(37, 99, 235, 0.07); color: var(--text-color);
+    font-size: 14px; font-weight: bold; text-decoration: none; text-align: center; line-height: 1.4;
+}
+a.ev-item:hover { background: rgba(37, 99, 235, 0.14); }
+.ev-icon { font-size: 16px; }
+.ev-count { color: #fff; background: #2563eb; border-radius: 999px; padding: 1px 10px; font-size: 13px; white-space: nowrap; }
+.ev-when { font-size: 12px; opacity: 0.75; white-space: nowrap; }
+.ev-more { opacity: 0.6; }
+/* 前日 */
+.ev-item.soon .ev-count { background: #f59e0b; }
+/* 当日は目立たせる */
+.ev-item.today {
+    border: 2px solid #f5b400; background: linear-gradient(90deg, #fff4c2, #ffe0ef); color: #7a3b00;
+    animation: ev-glow 1.6s ease-in-out infinite alternate;
+}
+.ev-item.today .ev-count { background: #e91e63; }
+@keyframes ev-glow { from { box-shadow: 0 0 0 rgba(245, 180, 0, 0); } to { box-shadow: 0 0 10px rgba(245, 180, 0, 0.8); } }
+@media (max-width: 599px) {
+    .ev-item { font-size: 13px; padding: 7px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .ev-item.today { animation: none; } }
