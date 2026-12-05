@@ -10,10 +10,10 @@
     <link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="homeクラ合衆国Season3">
 
-    <link rel="stylesheet" href="shared/birthday.css?v=u28j5q">
-    <link rel="stylesheet" href="shared/events.css?v=u28j5q">
-    <link rel="stylesheet" href="shared/theme.css?v=u28j5q">
-    <script src="shared/theme-preview.js?v=u28j5q"></script>
+    <link rel="stylesheet" href="shared/birthday.css?v=7gy918">
+    <link rel="stylesheet" href="shared/events.css?v=7gy918">
+    <link rel="stylesheet" href="shared/theme.css?v=7gy918">
+    <script src="shared/theme-preview.js?v=7gy918"></script>
 
     <style>
         body {
@@ -181,27 +181,34 @@
             font-size: 13px; font-weight: bold; cursor: pointer; transition: 0.2s;
         }
         .btn-tool:hover { opacity: 0.9; }
-        #timer { font-size: 13px; color: var(--secondary-text); font-family: monospace; }
-        /* 配信の欄の見出しの右に出す「更新」ボタン（上の更新ボタンが見えない所まで下げても押せるように）。
-           homeクラ LIVE中 → LIVE中 → 配信予定 → 配信アーカイブ → 新着動画のうち、いちばん上に出ている欄の見出しに付ける */
-        /* 画面の右下に浮かべる「更新」ボタン（スクロールしても常に押せる） */
+        /* 画面の右端の真ん中に浮かべる「更新」ボタン（スクロールしても常に押せる）。待機中はテーマの緑 */
         .float-refresh {
-            position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
-            z-index: 950; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+            position: fixed; right: max(12px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%);
+            z-index: 950; display: flex; flex-direction: column; align-items: center; gap: 6px;
         }
         .float-refresh button {
-            display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px;
-            border: 1px solid var(--accent-green); background: var(--container-bg); color: var(--accent-green);
-            font-size: 14px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+            width: 76px; height: 76px; border-radius: 50%; padding: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+            border: 3px solid #fff; background: var(--accent-green); color: #fff;
+            font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            transition: transform .15s, filter .15s;
         }
-        .float-refresh button:hover { background: var(--accent-green); color: #fff; }
+        .float-refresh button:hover { filter: brightness(1.12); transform: scale(1.06); }
+        .float-refresh-icon { display: inline-block; font-size: 28px; line-height: 1; }
+        /* 取り直している間は色を薄くして、くるくる回す */
+        .float-refresh.busy button { background: var(--container-bg); color: var(--accent-green); border-color: var(--accent-green); cursor: progress; }
+        .float-refresh.busy .float-refresh-icon { animation: float-refresh-spin 0.9s linear infinite; }
+        @keyframes float-refresh-spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .float-refresh.busy .float-refresh-icon { animation: none; } }
         .float-refresh-timer {
-            font-size: 11px; font-family: monospace; white-space: nowrap; color: var(--secondary-text);
-            background: var(--container-bg); border-radius: 999px; padding: 1px 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+            font-size: 12px; font-family: monospace; white-space: nowrap; color: var(--secondary-text);
+            background: var(--container-bg); border-radius: 999px; padding: 2px 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
         }
         @media (max-width: 599px) {
-            .float-refresh-timer, .float-refresh-text { display: none; }
-            .float-refresh button { width: 48px; height: 48px; padding: 0; justify-content: center; font-size: 20px; }
+            .float-refresh { right: max(8px, env(safe-area-inset-right)); }
+            .float-refresh-timer { display: none; }
+            .float-refresh button { width: 64px; height: 64px; font-size: 12px; }
+            .float-refresh-icon { font-size: 24px; }
         }
         @media print { .float-refresh { display: none; } }
 
@@ -731,8 +738,8 @@
 
 <div class="banner-container">
     <div class="header-logo-wrap">
-        <img src="img/logo.png?v=u28j5q" alt="homeクラ" class="header-logo">
-        <img src="img/season3-text.png?v=u28j5q" alt="Season３" class="header-season">
+        <img src="img/logo.png?v=7gy918" alt="homeクラ" class="header-logo">
+        <img src="img/season3-text.png?v=7gy918" alt="Season３" class="header-season">
     </div>
 </div>
 
@@ -744,13 +751,13 @@
 
 <div class="top-buttons-wrapper">
     <a href="https://charagp.full-comi.jp/event/lp/84?chara_event_id=7" class="yurugp-btn" target="_blank" title="世界ご当地キャラ グランプリ">
-        <img src="img/charagp-icon.jpg?v=u28j5q" alt="世界ご当地キャラ グランプリ">
+        <img src="img/charagp-icon.jpg?v=7gy918" alt="世界ご当地キャラ グランプリ">
     </a>
     <a href="https://github.com/SHUN-CHACHA/minecraft-tools/tree/main" class="yurugp-btn github-btn" target="_blank" title="旬茶オリジナルMInecraft Tools">
-        <img src="img/github-icon.png?v=u28j5q" alt="旬茶オリジナルMInecraft Tools">
+        <img src="img/github-icon.png?v=7gy918" alt="旬茶オリジナルMInecraft Tools">
     </a>
     <a href="https://modrinth.com/user/SHUNCHA" class="yurugp-btn modrinth-btn" target="_blank" title="Modrinth">
-        <img src="img/modrinth-icon.png?v=u28j5q" alt="Modrinth">
+        <img src="img/modrinth-icon.png?v=7gy918" alt="Modrinth">
     </a>
     <div class="top-buttons-stack">
         <div class="external-links-container">
@@ -785,8 +792,8 @@
 </div>
 
 <div class="map-link-container">
-    <a href="minecraft_map.html?v=u28j5q" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
-    <a href="season2/index.html?v=u28j5q" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
+    <a href="minecraft_map.html?v=7gy918" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
+    <a href="season2/index.html?v=7gy918" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
 </div>
 
 <div class="main-wrapper">
@@ -823,26 +830,26 @@
     <div class="news-past">
         <div class="news-past-head">📚 これまでの回</div>
         <div id="newsPastList" class="news-past-list"></div>
-        <a class="news-past-all" href="news.html?v=u28j5q">過去の回一覧 →</a>
+        <a class="news-past-all" href="news.html?v=7gy918">過去の回一覧 →</a>
     </div>
     </div>
-    <div class="news-list-link"><a href="news.html?v=u28j5q">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
+    <div class="news-list-link"><a href="news.html?v=7gy918">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
     </div>
     </div>
 
     <!-- 🎂 今月と来月の誕生日（js/birthday.js が中身を作る。誕生日は js/data/config.js の "birthday"） -->
     <div id="birthdaySection" class="section-box bday-pc-only" style="display: none;">
         <div class="section-title" style="color:var(--accent-yellow)">🎂 今月と来月の誕生日
-            <a class="bday-year-link" href="birthday.html?v=u28j5q" data-bday-year>📅 年間リスト ›</a>
+            <a class="bday-year-link" href="birthday.html?v=7gy918" data-bday-year>📅 年間リスト ›</a>
         </div>
         <div class="bday-message" style="display: none;"></div>
         <div class="bday-groups"></div>
     </div>
 
-    <!-- 画面の右下に浮かぶ「更新」ボタン -->
+    <!-- 画面の右端の真ん中に浮かぶ「更新」ボタン -->
     <div id="floatRefresh" class="float-refresh">
+        <button type="button" onclick="manualRefresh()" title="配信の情報を今すぐ取り直す" aria-label="更新"><span class="float-refresh-icon">🔄</span><span class="float-refresh-text">更新</span></button>
         <span id="sectionTimer" class="float-refresh-timer"></span>
-        <button type="button" onclick="manualRefresh()" title="配信の情報を今すぐ取り直す" aria-label="更新">🔄<span class="float-refresh-text">更新</span></button>
     </div>
 
     <div id="homekuraLiveSection" class="section-box" style="display: none;">
@@ -872,18 +879,18 @@
 
     <div class="section-box" id="member">
         <div class="section-title">👥 メンバー一覧
-            <a href="members.pdf?v=u28j5q" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
+            <a href="members.pdf?v=7gy918" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
         </div>
         <div id="allList" class="list-container"></div>
     </div>
 </div>
 
-<script src="js/data/config.js?v=u28j5q"></script>
-<script src="js/data/news.js?v=u28j5q"></script>
-<script src="js/birthday.js?v=u28j5q"></script>
-<script src="js/events.js?v=u28j5q"></script>
-<script src="js/news-list.js?v=u28j5q"></script>
-<script src="js/stats-owner.js?v=u28j5q"></script>
+<script src="js/data/config.js?v=7gy918"></script>
+<script src="js/data/news.js?v=7gy918"></script>
+<script src="js/birthday.js?v=7gy918"></script>
+<script src="js/events.js?v=7gy918"></script>
+<script src="js/news-list.js?v=7gy918"></script>
+<script src="js/stats-owner.js?v=7gy918"></script>
 
 <!-- 🧊 3Dスキンビューアー用ライブラリ（ESM配信のみのためmoduleで読み込みwindowに公開） -->
 <script type="module">
@@ -899,7 +906,7 @@ const PROXY_URL = (window.CONFIG?.YOUTUBE_PROXY_URL || '').replace(/\/$/, '');
 const CACHE_DURATION_MS         = window.CONFIG?.CACHE_DURATION_MS          ?? (5  * 60 * 1000);
 const CHANNEL_ICON_CACHE_DURATION_MS = window.CONFIG?.CHANNEL_ICON_CACHE_DURATION_MS ?? (24 * 60 * 60 * 1000);
 // 画像のキャッシュ対策用バージョン番号（コミット時に scripts/bump-asset-version.ps1 が自動更新する）
-const ASSET_VERSION = 'u28j5q';
+const ASSET_VERSION = '7gy918';
 let channels = [];
 let reservedVideos = JSON.parse(localStorage.getItem('reserved_videos') || '[]');
 let timeLeft = 600;
@@ -1577,9 +1584,20 @@ function checkNotifications() {
     if (changed) localStorage.setItem('reserved_videos', JSON.stringify(reservedVideos));
 }
 
-function manualRefresh() {
+async function manualRefresh() {
+    const box = document.getElementById('floatRefresh');
+    if (box && box.classList.contains('busy')) return; // 取り直している間の連打は無視
     timeLeft = 600;
-    loadPortal(true, 'manual'); // キャッシュを無視して強制更新
+    if (box) box.classList.add('busy');
+    const started = Date.now();
+    const guard = setTimeout(() => box && box.classList.remove('busy'), 20000); // 通信が止まっても押せなくならないように
+    try {
+        await loadPortal(true, 'manual'); // キャッシュを無視して強制更新
+    } finally {
+        clearTimeout(guard);
+        // すぐ終わっても押したことが分かるよう、少しだけ回して見せる
+        setTimeout(() => box && box.classList.remove('busy'), Math.max(0, 600 - (Date.now() - started)));
+    }
 }
 
 setInterval(() => {
