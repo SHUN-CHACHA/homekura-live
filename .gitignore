@@ -6,3 +6,6 @@
 # 別のPCでは、PowerShell で次の1行を実行して近道を作る：
 #   New-Item -ItemType Junction -Path tools\private -Target "<ドライブの homeクラWEB>\homekura-private"
 tools/private/
+
+# wrangler（Cloudflare の道具）が手元に作る一時ファイル。イベントの予定を KV に書き込む時に使う
+.wrangler/
