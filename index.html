@@ -10,9 +10,9 @@
     <link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="homeクラ合衆国Season3">
 
-    <link rel="stylesheet" href="shared/birthday.css?v=2n3phy">
-    <link rel="stylesheet" href="shared/theme.css?v=2n3phy">
-    <script src="shared/theme-preview.js?v=2n3phy"></script>
+    <link rel="stylesheet" href="shared/birthday.css?v=cxe2vu">
+    <link rel="stylesheet" href="shared/theme.css?v=cxe2vu">
+    <script src="shared/theme-preview.js?v=cxe2vu"></script>
 
     <style>
         body {
@@ -218,6 +218,9 @@
         .news-label { align-self: flex-start; background: var(--accent-blue); color: #fff; font-size: 12px; font-weight: bold; padding: 3px 10px; border-radius: 12px; }
         .news-title { font-size: 16px; font-weight: 800; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
         .news-meta { font-size: 12px; color: var(--secondary-text); }
+        /* 最新回から日がたって「過去の回からピックアップ」を出している時の一言 */
+        .news-note { align-self: flex-start; font-size: 12px; font-weight: bold; color: #7a3b00; background: #fff1c7; border: 1px solid #f5b400; border-radius: 8px; padding: 3px 10px; }
+        .news-label.pickup { background: #f59e0b; }
         /* これまでの回（右。広い画面だけ。最大3件と一覧へのリンク） */
         .news-past { display: none; }
         .news-past-head { font-size: 12px; font-weight: bold; color: var(--accent-blue); }
@@ -705,8 +708,8 @@
 
 <div class="banner-container">
     <div class="header-logo-wrap">
-        <img src="img/logo.png?v=2n3phy" alt="homeクラ" class="header-logo">
-        <img src="img/season3-text.png?v=2n3phy" alt="Season３" class="header-season">
+        <img src="img/logo.png?v=cxe2vu" alt="homeクラ" class="header-logo">
+        <img src="img/season3-text.png?v=cxe2vu" alt="Season３" class="header-season">
     </div>
 </div>
 
@@ -715,13 +718,13 @@
 
 <div class="top-buttons-wrapper">
     <a href="https://charagp.full-comi.jp/event/lp/84?chara_event_id=7" class="yurugp-btn" target="_blank" title="世界ご当地キャラ グランプリ">
-        <img src="img/charagp-icon.jpg?v=2n3phy" alt="世界ご当地キャラ グランプリ">
+        <img src="img/charagp-icon.jpg?v=cxe2vu" alt="世界ご当地キャラ グランプリ">
     </a>
     <a href="https://github.com/SHUN-CHACHA/minecraft-tools/tree/main" class="yurugp-btn github-btn" target="_blank" title="旬茶オリジナルMInecraft Tools">
-        <img src="img/github-icon.png?v=2n3phy" alt="旬茶オリジナルMInecraft Tools">
+        <img src="img/github-icon.png?v=cxe2vu" alt="旬茶オリジナルMInecraft Tools">
     </a>
     <a href="https://modrinth.com/user/SHUNCHA" class="yurugp-btn modrinth-btn" target="_blank" title="Modrinth">
-        <img src="img/modrinth-icon.png?v=2n3phy" alt="Modrinth">
+        <img src="img/modrinth-icon.png?v=cxe2vu" alt="Modrinth">
     </a>
     <div class="top-buttons-stack">
         <div class="external-links-container">
@@ -758,8 +761,8 @@
 </div>
 
 <div class="map-link-container">
-    <a href="minecraft_map.html?v=2n3phy" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
-    <a href="season2/index.html?v=2n3phy" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
+    <a href="minecraft_map.html?v=cxe2vu" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
+    <a href="season2/index.html?v=cxe2vu" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
 </div>
 
 <div class="main-wrapper">
@@ -786,26 +789,27 @@
             <span class="news-play" aria-hidden="true">▶</span>
         </div>
         <div class="news-body">
-            <div class="news-label">📰 だいたい週刊homeクラNEWS</div>
+            <div id="newsLabel" class="news-label">📰 だいたい週刊homeクラNEWS</div>
             <div id="newsTags" class="news-tags"></div>
             <div id="newsTitle" class="news-title"></div>
             <div id="newsMeta" class="news-meta"></div>
+            <div id="newsNote" class="news-note" style="display: none;"></div>
         </div>
     </a>
     <div class="news-past">
         <div class="news-past-head">📚 これまでの回</div>
         <div id="newsPastList" class="news-past-list"></div>
-        <a class="news-past-all" href="news.html?v=2n3phy">過去の回一覧 →</a>
+        <a class="news-past-all" href="news.html?v=cxe2vu">過去の回一覧 →</a>
     </div>
     </div>
-    <div class="news-list-link"><a href="news.html?v=2n3phy">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
+    <div class="news-list-link"><a href="news.html?v=cxe2vu">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
     </div>
     </div>
 
     <!-- 🎂 今月と来月の誕生日（js/birthday.js が中身を作る。誕生日は js/data/config.js の "birthday"） -->
     <div id="birthdaySection" class="section-box bday-pc-only" style="display: none;">
         <div class="section-title" style="color:var(--accent-yellow)">🎂 今月と来月の誕生日
-            <a class="bday-year-link" href="birthday.html?v=2n3phy" data-bday-year>📅 年間リスト ›</a>
+            <a class="bday-year-link" href="birthday.html?v=cxe2vu" data-bday-year>📅 年間リスト ›</a>
         </div>
         <div class="bday-message" style="display: none;"></div>
         <div class="bday-groups"></div>
@@ -838,17 +842,17 @@
 
     <div class="section-box" id="member">
         <div class="section-title">👥 メンバー一覧
-            <a href="members.pdf?v=2n3phy" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
+            <a href="members.pdf?v=cxe2vu" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
         </div>
         <div id="allList" class="list-container"></div>
     </div>
 </div>
 
-<script src="js/data/config.js?v=2n3phy"></script>
-<script src="js/data/news.js?v=2n3phy"></script>
-<script src="js/birthday.js?v=2n3phy"></script>
-<script src="js/news-list.js?v=2n3phy"></script>
-<script src="js/stats-owner.js?v=2n3phy"></script>
+<script src="js/data/config.js?v=cxe2vu"></script>
+<script src="js/data/news.js?v=cxe2vu"></script>
+<script src="js/birthday.js?v=cxe2vu"></script>
+<script src="js/news-list.js?v=cxe2vu"></script>
+<script src="js/stats-owner.js?v=cxe2vu"></script>
 
 <!-- 🧊 3Dスキンビューアー用ライブラリ（ESM配信のみのためmoduleで読み込みwindowに公開） -->
 <script type="module">
@@ -864,7 +868,7 @@ const PROXY_URL = (window.CONFIG?.YOUTUBE_PROXY_URL || '').replace(/\/$/, '');
 const CACHE_DURATION_MS         = window.CONFIG?.CACHE_DURATION_MS          ?? (5  * 60 * 1000);
 const CHANNEL_ICON_CACHE_DURATION_MS = window.CONFIG?.CHANNEL_ICON_CACHE_DURATION_MS ?? (24 * 60 * 60 * 1000);
 // 画像のキャッシュ対策用バージョン番号（コミット時に scripts/bump-asset-version.ps1 が自動更新する）
-const ASSET_VERSION = '2n3phy';
+const ASSET_VERSION = 'cxe2vu';
 let channels = [];
 let reservedVideos = JSON.parse(localStorage.getItem('reserved_videos') || '[]');
 let timeLeft = 600;
@@ -1164,6 +1168,8 @@ function isHomekuraVideo(v) {
 // 広い画面では右側にその前の回を最大3件並べる。
 // 公開から maxDays 日を過ぎたらバナーは消し、「過去の回一覧」のリンクだけ残す
 let newsArchive = [];
+// 最新回から maxDays 日たった時に出す「過去の回からピックアップ」の回（開いている間は同じ回のまま）
+let newsPickupId = null;
 let lastNewsVideos = [];
 const NEWS_PAST_MAX = 3;
 // 回ごとのタグ（11/17号・⚡速報・タイトルに書かれた内容）を並べる
@@ -1188,13 +1194,28 @@ function renderNewsBanner(vItems) {
 
     const episodes = window.collectNewsEpisodes(lastNewsVideos, newsArchive);
     block.style.display = episodes.length ? '' : 'none';
-    const pick = episodes[0];
-    const d = pick?.publishedAt ? new Date(pick.publishedAt) : null;
+    const latest = episodes[0];
+    const latestDate = latest?.publishedAt ? new Date(latest.publishedAt) : null;
     const maxMs = (cfg.maxDays ?? 7) * 24 * 60 * 60 * 1000;
-    const expired = d && (Date.now() - d.getTime() > maxMs);
-    const show = Boolean(pick && !expired);
+    // 最新回から maxDays 日たったら（次の回がまだの時）、枠を消さずに過去の回を1本ピックアップして出し、
+    // 「次回は準備中」の一言を添える。新しい回が出れば自動でそちらに戻る
+    const expired = latestDate && (Date.now() - latestDate.getTime() > maxMs);
+    if (!expired) newsPickupId = null;
+    else if (!episodes.some(ep => ep.id === newsPickupId)) {
+        newsPickupId = episodes[Math.floor(Math.random() * episodes.length)]?.id ?? null;
+    }
+    const pick = expired ? (episodes.find(ep => ep.id === newsPickupId) || latest) : latest;
+    const d = pick?.publishedAt ? new Date(pick.publishedAt) : null;
+    const show = Boolean(pick);
     block.classList.toggle('no-banner', !show);
     if (!show) { banner.style.display = 'none'; return; }
+
+    const label = document.getElementById('newsLabel');
+    label.textContent = expired ? '🔁 NEWS ピックアップ' : '📰 だいたい週刊homeクラNEWS';
+    label.classList.toggle('pickup', Boolean(expired));
+    const note = document.getElementById('newsNote');
+    note.textContent = expired ? '🔁 過去の回からピックアップ中！ 次回は準備中です。お楽しみに' : '';
+    note.style.display = expired ? '' : 'none';
 
     document.getElementById('newsMain').href = `https://youtube.com/watch?v=${encodeURIComponent(pick.id)}`;
     const thumb = document.getElementById('newsThumb');
@@ -1207,7 +1228,9 @@ function renderNewsBanner(vItems) {
 
     // これまでの回（最新回の前から最大3件）
     const list = document.getElementById('newsPastList');
-    list.replaceChildren(...episodes.slice(1, 1 + NEWS_PAST_MAX).map(ep => {
+    // ピックアップ中は、ピックアップした回以外を新しい順に出す
+    const others = episodes.filter(ep => ep !== pick);
+    list.replaceChildren(...(expired ? others : episodes.slice(1)).slice(0, NEWS_PAST_MAX).map(ep => {
         const pd = ep.publishedAt ? new Date(ep.publishedAt) : null;
         const a = document.createElement('a');
         a.className = 'news-past-item';
