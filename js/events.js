@@ -38,9 +38,10 @@
             const count = left === 0 ? '本日！' : left === 1 ? '明日！' : `あと${left}日`;
             const inner =
                 `<span class="ev-icon" aria-hidden="true">${esc(ev.icon || '📅')}</span>` +
-                `<span class="ev-title">${esc(ev.title)}</span>` +
-                `<span class="ev-count">${count}</span>` +
-                `<span class="ev-when">${when}</span>` +
+                // ev-body は PC では枠なし（display: contents）。スマホの1行表示で、名前〜日付を2行までに折り返すためのまとまり
+                `<span class="ev-body"><span class="ev-title">${esc(ev.title)}</span> ` +
+                `<span class="ev-count">${count}</span> ` +
+                `<span class="ev-when">${when}</span></span>` +
                 (ev.url ? '<span class="ev-more" aria-hidden="true">›</span>' : '');
             const cls = `ev-item${left === 0 ? ' today' : left === 1 ? ' soon' : ''}`;
             return /^https:\/\//.test(ev.url || '')

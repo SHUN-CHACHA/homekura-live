@@ -135,7 +135,7 @@
             (todays.length
                 ? `<button type="button" class="bday-strip-hb" title="タップするともう一度お祝い">🎉 ${todays.map(b => esc(withSan(b.ch.name))).join('・')} <span class="hb">HAPPY BIRTHDAY</span> 🎉</button>`
                 : '') +
-            `<a class="bday-strip-link" href="birthday.html${testParam}">🎂 メンバー誕生日 <span class="arrow">›</span></a>`;
+            `<a class="bday-strip-link" href="birthday.html${testParam}">🎂 <span><span class="bday-strip-long">メンバー</span>誕生日</span> <span class="arrow">›</span></a>`;
         strip.style.display = 'flex';
         const hb = strip.querySelector('.bday-strip-hb');
         if (hb) hb.addEventListener('click', () => floatIcons(todays, 1));
