@@ -10,11 +10,11 @@
     <link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="homeクラ合衆国Season3">
 
-    <link rel="stylesheet" href="shared/birthday.css?v=q17k4p">
-    <link rel="stylesheet" href="shared/events.css?v=q17k4p">
-    <link rel="stylesheet" href="shared/notice-line.css?v=q17k4p">
-    <link rel="stylesheet" href="shared/theme.css?v=q17k4p">
-    <script src="shared/theme-preview.js?v=q17k4p"></script>
+    <link rel="stylesheet" href="shared/birthday.css?v=37qrok">
+    <link rel="stylesheet" href="shared/events.css?v=37qrok">
+    <link rel="stylesheet" href="shared/notice-line.css?v=37qrok">
+    <link rel="stylesheet" href="shared/theme.css?v=37qrok">
+    <script src="shared/theme-preview.js?v=37qrok"></script>
 
     <style>
         body {
@@ -165,16 +165,41 @@
         }
         .site-link-btn.maguro-btn:hover { background: #eab446; border-color: #4a2f0a; transform: translateY(-1px); }
 
-        /* スマホ幅：GitHub・Modrinth は出さない。ご当地キャラのアイコンの右に
-           「homeクラ LIVE!」「まぐにぃさんのページ」を縦に2つ並べ、QR・更新の行はその下に横幅いっぱいで置く */
+        /* スマホ幅：GitHub・Modrinth は出さない。「homeクラ LIVE!」「まぐにぃさんのページ」「QR」を横1行に並べる。
+           ただし期限付きのアイコン（ご当地キャラ グランプリ。12/13 まで）が出ている間は、下の「期限付きのアイコンがある間」の並びにする */
         @media (max-width: 599px) {
             .top-buttons-wrapper { flex-wrap: wrap; align-items: center; gap: 10px; row-gap: 12px; }
             .github-btn, .modrinth-btn { display: none; }
             .top-buttons-stack { display: contents; }
             .yurugp-btn { width: 88px; height: 88px; }
-            .external-links-container { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 8px; }
-            .site-link-btn { flex: none; height: 40px; }
-            .header-controls { flex: 1 1 100%; }
+            .header-controls { order: 4; flex: none; }
+            .controls-right { gap: 0; }
+            .btn-qr { height: 40px; width: 40px; padding: 0; justify-content: center; border-radius: 14px; box-sizing: border-box; }
+            .btn-qr svg { width: 18px; height: 18px; }
+            .btn-qr .qr-text { display: none; } /* スマホは1行に入れるためアイコンだけ */
+            .external-links-container { order: 3; flex: 1 1 0; min-width: 0; flex-direction: row; gap: 8px; }
+            .site-link-btn { flex: 1 1 0; height: 40px; padding: 8px 6px; gap: 5px; }
+            .site-link-btn .sl-icon { display: none; } /* QR と同じ1行に入れるため、スマホでは絵文字を省く */
+            .site-link-btn .sl-line1 { font-size: 12px; }
+            .site-link-btn.maguro-btn { flex-grow: 1.25; } /* 文字が長い方を少し広く */
+        }
+        /* 期限付きのアイコンがある間（12/13 まで）：今まで通り、アイコンの右に2つのボタンを縦に並べ、QR はその下の行。
+           12/14 0:00 にアイコンが消えると（index.html の data-show-until の script）、自動で上の1行の並びに変わる */
+        @media (max-width: 599px) {
+            .top-buttons-wrapper:has(> .yurugp-btn[data-show-until]) .header-controls { flex: 1 1 100%; }
+            .top-buttons-wrapper:has(> .yurugp-btn[data-show-until]) .external-links-container { order: 0; flex: 1 1 0; flex-direction: column; }
+            .top-buttons-wrapper:has(> .yurugp-btn[data-show-until]) .site-link-btn { flex: none; padding: 10px; gap: 8px; }
+            .top-buttons-wrapper:has(> .yurugp-btn[data-show-until]) .site-link-btn .sl-icon { font-size: 18px; }
+            .top-buttons-wrapper:has(> .yurugp-btn[data-show-until]) .site-link-btn .sl-line1 { font-size: 13px; }
+            .top-buttons-wrapper:has(> .yurugp-btn[data-show-until]) .btn-qr { height: auto; width: auto; padding: 6px 12px; border-radius: 20px; gap: 5px; }
+            .top-buttons-wrapper:has(> .yurugp-btn[data-show-until]) .btn-qr svg { width: 14px; height: 14px; }
+            .top-buttons-wrapper:has(> .yurugp-btn[data-show-until]) .btn-qr .qr-text { display: inline; }
+            .top-buttons-wrapper:has(> .yurugp-btn[data-show-until]) .site-link-btn .sl-icon { display: inline; }
+        }
+        /* 小さいスマホ（360px 以下）でも「まぐにぃさんのページ」が切れないように */
+        @media (max-width: 360px) {
+            .site-link-btn { padding: 8px 4px; gap: 3px; }
+            .site-link-btn .sl-line1 { font-size: 11px; }
         }
 
         .btn-tool {
@@ -739,8 +764,8 @@
 
 <div class="banner-container">
     <div class="header-logo-wrap">
-        <img src="img/logo.png?v=q17k4p" alt="homeクラ" class="header-logo">
-        <img src="img/season3-text.png?v=q17k4p" alt="Season３" class="header-season">
+        <img src="img/logo.png?v=37qrok" alt="homeクラ" class="header-logo">
+        <img src="img/season3-text.png?v=37qrok" alt="Season３" class="header-season">
     </div>
 </div>
 
@@ -756,15 +781,28 @@
 </div>
 
 <div class="top-buttons-wrapper">
-    <a href="https://charagp.full-comi.jp/event/lp/84?chara_event_id=7" class="yurugp-btn" target="_blank" title="世界ご当地キャラ グランプリ">
-        <img src="img/charagp-icon.jpg?v=q17k4p" alt="世界ご当地キャラ グランプリ">
+    <!-- 世界ご当地キャラ グランプリは 12/13 で終わるので、12/14（日本時間）からは下の script が消す。終わったらこの a ごと消してよい -->
+    <a href="https://charagp.full-comi.jp/event/lp/84?chara_event_id=7" class="yurugp-btn" target="_blank" title="世界ご当地キャラ グランプリ" data-show-until="2026-12-13">
+        <img src="img/charagp-icon.jpg?v=37qrok" alt="世界ご当地キャラ グランプリ">
     </a>
     <a href="https://github.com/SHUN-CHACHA/minecraft-tools/tree/main" class="yurugp-btn github-btn" target="_blank" title="旬茶オリジナルMInecraft Tools">
-        <img src="img/github-icon.png?v=q17k4p" alt="旬茶オリジナルMInecraft Tools">
+        <img src="img/github-icon.png?v=37qrok" alt="旬茶オリジナルMInecraft Tools">
     </a>
     <a href="https://modrinth.com/user/SHUNCHA" class="yurugp-btn modrinth-btn" target="_blank" title="Modrinth">
-        <img src="img/modrinth-icon.png?v=q17k4p" alt="Modrinth">
+        <img src="img/modrinth-icon.png?v=37qrok" alt="Modrinth">
     </a>
+    <script>
+    // data-show-until="YYYY-MM-DD" の付いたものは、その日（日本時間）を過ぎたら消す。開きっぱなしでも日付が変わったら消す
+    (function () {
+        function sweep() {
+            const d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+            const today = d.toISOString().slice(0, 10);
+            document.querySelectorAll('[data-show-until]').forEach(el => { if (today > el.dataset.showUntil) el.remove(); });
+        }
+        sweep();
+        setInterval(sweep, 60 * 1000);
+    })();
+    </script>
     <div class="top-buttons-stack">
         <div class="external-links-container">
             <a href="https://anykura.live/t/homekura" target="_blank" class="site-link-btn stats-btn">
@@ -779,14 +817,14 @@
 
         <div class="header-controls">
             <div class="controls-right">
-                <button class="btn-qr" onclick="openQrModal()" title="QRコードを表示">
+                <button class="btn-qr" onclick="openQrModal()" title="QRコードを表示" aria-label="QRコードを表示">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
                         <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/>
                         <rect x="19" y="14" width="2" height="2"/><rect x="14" y="19" width="2" height="2"/>
                         <rect x="18" y="19" width="3" height="2"/>
                     </svg>
-                    QR
+                    <span class="qr-text">QR</span>
                 </button>
             </div>
         </div>
@@ -798,8 +836,8 @@
 </div>
 
 <div class="map-link-container">
-    <a href="minecraft_map.html?v=q17k4p" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
-    <a href="season2/index.html?v=q17k4p" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
+    <a href="minecraft_map.html?v=37qrok" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
+    <a href="season2/index.html?v=37qrok" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
 </div>
 
 <div class="main-wrapper">
@@ -836,17 +874,17 @@
     <div class="news-past">
         <div class="news-past-head">📚 これまでの回</div>
         <div id="newsPastList" class="news-past-list"></div>
-        <a class="news-past-all" href="news.html?v=q17k4p">過去の回一覧 →</a>
+        <a class="news-past-all" href="news.html?v=37qrok">過去の回一覧 →</a>
     </div>
     </div>
-    <div class="news-list-link"><a href="news.html?v=q17k4p">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
+    <div class="news-list-link"><a href="news.html?v=37qrok">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
     </div>
     </div>
 
     <!-- 🎂 今月と来月の誕生日（js/birthday.js が中身を作る。誕生日は js/data/config.js の "birthday"） -->
     <div id="birthdaySection" class="section-box bday-pc-only" style="display: none;">
         <div class="section-title" style="color:var(--accent-yellow)">🎂 今月と来月の誕生日
-            <a class="bday-year-link" href="birthday.html?v=q17k4p" data-bday-year>📅 年間リスト ›</a>
+            <a class="bday-year-link" href="birthday.html?v=37qrok" data-bday-year>📅 年間リスト ›</a>
         </div>
         <div class="bday-message" style="display: none;"></div>
         <div class="bday-groups"></div>
@@ -885,19 +923,19 @@
 
     <div class="section-box" id="member">
         <div class="section-title">👥 メンバー一覧
-            <a href="members.pdf?v=q17k4p" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
+            <a href="members.pdf?v=37qrok" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
         </div>
         <div id="allList" class="list-container"></div>
     </div>
 </div>
 
-<script src="js/data/config.js?v=q17k4p"></script>
-<script src="js/data/news.js?v=q17k4p"></script>
-<script src="js/birthday.js?v=q17k4p"></script>
-<script src="js/events.js?v=q17k4p"></script>
-<script src="js/notice-line.js?v=q17k4p"></script>
-<script src="js/news-list.js?v=q17k4p"></script>
-<script src="js/stats-owner.js?v=q17k4p"></script>
+<script src="js/data/config.js?v=37qrok"></script>
+<script src="js/data/news.js?v=37qrok"></script>
+<script src="js/birthday.js?v=37qrok"></script>
+<script src="js/events.js?v=37qrok"></script>
+<script src="js/notice-line.js?v=37qrok"></script>
+<script src="js/news-list.js?v=37qrok"></script>
+<script src="js/stats-owner.js?v=37qrok"></script>
 
 <!-- 🧊 3Dスキンビューアー用ライブラリ（ESM配信のみのためmoduleで読み込みwindowに公開） -->
 <script type="module">
@@ -913,7 +951,7 @@ const PROXY_URL = (window.CONFIG?.YOUTUBE_PROXY_URL || '').replace(/\/$/, '');
 const CACHE_DURATION_MS         = window.CONFIG?.CACHE_DURATION_MS          ?? (5  * 60 * 1000);
 const CHANNEL_ICON_CACHE_DURATION_MS = window.CONFIG?.CHANNEL_ICON_CACHE_DURATION_MS ?? (24 * 60 * 60 * 1000);
 // 画像のキャッシュ対策用バージョン番号（コミット時に scripts/bump-asset-version.ps1 が自動更新する）
-const ASSET_VERSION = 'q17k4p';
+const ASSET_VERSION = '37qrok';
 let channels = [];
 let reservedVideos = JSON.parse(localStorage.getItem('reserved_videos') || '[]');
 let timeLeft = 600;
