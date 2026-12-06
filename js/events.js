@@ -36,10 +36,13 @@
             const d = new Date(day);
             const when = `${d.getUTCMonth() + 1}/${d.getUTCDate()}${ev.time ? ` ${esc(ev.time)}〜` : ''}`;
             const count = left === 0 ? '本日！' : left === 1 ? '明日！' : `あと${left}日`;
+            // スマホ（shared/notice-line.css）だけ、「あと○日」の前に月日（mm/dd）を出す。PC は後ろの ev-when に日付・時刻が出る
+            const md = `${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')}`;
             const inner =
                 `<span class="ev-icon" aria-hidden="true">${esc(ev.icon || '📅')}</span>` +
                 // ev-body は PC では枠なし（display: contents）。スマホの1行表示で、名前〜日付を2行までに折り返すためのまとまり
                 `<span class="ev-body"><span class="ev-title">${esc(ev.title)}</span> ` +
+                `<span class="ev-md">${md}</span> ` +
                 `<span class="ev-count">${count}</span> ` +
                 `<span class="ev-when">${when}</span></span>` +
                 (ev.url ? '<span class="ev-more" aria-hidden="true">›</span>' : '');

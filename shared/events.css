@@ -10,7 +10,8 @@ a.ev-item:hover { background: rgba(37, 99, 235, 0.14); }
 .ev-icon { font-size: 16px; }
 .ev-body { display: contents; }
 .ev-count { color: #fff; background: #2563eb; border-radius: 999px; padding: 1px 10px; font-size: 13px; white-space: nowrap; }
-.ev-when { font-size: 12px; opacity: 0.75; white-space: nowrap; }
+.ev-md { display: none; } /* 「あと○日」の前の月日（mm/dd）はスマホだけ（shared/notice-line.css） */
+.ev-when {font-size: 12px; opacity: 0.75; white-space: nowrap; }
 .ev-more { opacity: 0.6; }
 /* 前日 */
 .ev-item.soon .ev-count { background: #f59e0b; }
