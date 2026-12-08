@@ -6,7 +6,12 @@
     border: 1px solid #60a5fa; background: rgba(37, 99, 235, 0.07); color: var(--text-color);
     font-size: 14px; font-weight: bold; text-decoration: none; text-align: center; line-height: 1.4;
 }
-a.ev-item:hover { background: rgba(37, 99, 235, 0.14); }
+/* リンクのある告知：マウスを乗せると少し浮き上がって、「›」が右へ動く（背景の色は変えない） */
+a.ev-item { transition: transform .15s ease, box-shadow .2s ease; }
+a.ev-item:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); }
+a.ev-item .ev-more { display: inline-block; transition: transform .15s ease, opacity .15s; }
+a.ev-item:hover .ev-more { transform: translateX(4px); opacity: 1; }
+a.ev-item.today:hover { animation: none; box-shadow: 0 4px 16px rgba(245, 180, 0, 0.9); }
 .ev-icon { font-size: 16px; }
 .ev-body { display: contents; }
 .ev-count { color: #fff; background: #2563eb; border-radius: 999px; padding: 1px 10px; font-size: 13px; white-space: nowrap; }
@@ -25,4 +30,4 @@ a.ev-item:hover { background: rgba(37, 99, 235, 0.14); }
 @media (max-width: 599px) {
     .ev-item { font-size: 13px; padding: 7px 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .ev-item.today { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ev-item.today { animation: none; } a.ev-item:hover, a.ev-item:hover .ev-more { transform: none; } }
