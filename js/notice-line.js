@@ -1,8 +1,8 @@
-// 📣 スマホのロゴの下のお知らせを1行にまとめる（shared/notice-line.css と組）
+// 📣 ロゴの下のお知らせを1か所にまとめて切り替える（PC・スマホ）（shared/notice-line.css と組）
 //   ・イベントの告知（js/events.js）と「〇〇さん HAPPY BIRTHDAY」（js/birthday.js）を同じ場所に重ねて、4秒ごとに切り替える
 //   ・当日のもの（本日のイベント・誕生日）を先に出す。左右にスワイプ、または「1/3」を押しても送れる
 //   ・動きを減らす設定の人には自動では切り替えない（スワイプ・ボタンでは送れる）
-//   ・PC（600px 以上）では何もしない（CSS で今まで通り縦に並ぶ）
+//   ・PC（600px 以上）はイベントだけを切り替える（誕生日は別の欄）。マウスを乗せている間は止める
 (function () {
     const INTERVAL_MS = 4000;
     const phone = window.matchMedia('(max-width: 599px)');
@@ -17,7 +17,8 @@
 
         function collect() {
             const ev = [...line.querySelectorAll('#eventBar .ev-item')];
-            const hb = [...line.querySelectorAll('#birthdayStrip .bday-strip-hb')];
+            // 誕生日はスマホだけ（PC は下の「今月と来月の誕生日」の欄に出る）
+            const hb = phone.matches ? [...line.querySelectorAll('#birthdayStrip .bday-strip-hb')] : [];
             // 当日のイベント → 誕生日 → ほかのイベント（近い順）
             const today = ev.filter(el => el.classList.contains('today'));
             const rest = ev.filter(el => !el.classList.contains('today'));
@@ -44,7 +45,7 @@
         }
 
         function tick() {
-            if (!phone.matches || calm.matches || document.hidden) return;
+            if (calm.matches || document.hidden || hovering) return;
             if (Date.now() < holdUntil || slides.length < 2) return;
             show(idx + 1);
         }
@@ -68,6 +69,14 @@
         }
 
         count.addEventListener('click', () => step(1));
+
+        // PC：マウスを乗せている間は止める（読んでいる途中で変わらないように）
+        let hovering = false;
+        line.addEventListener('mouseenter', () => { hovering = true; });
+        line.addEventListener('mouseleave', () => { hovering = false; holdUntil = Date.now() + INTERVAL_MS / 2; });
+
+        // PC ⇔ スマホの幅をまたいだら数え直す（誕生日を入れる・外す）
+        phone.addEventListener('change', refresh);
 
         let sx = null, sy = null;
         line.addEventListener('touchstart', e => {

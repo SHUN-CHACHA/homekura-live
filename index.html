@@ -10,11 +10,11 @@
     <link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="homeクラ合衆国Season3">
 
-    <link rel="stylesheet" href="shared/birthday.css?v=lls0j3">
-    <link rel="stylesheet" href="shared/events.css?v=lls0j3">
-    <link rel="stylesheet" href="shared/notice-line.css?v=lls0j3">
-    <link rel="stylesheet" href="shared/theme.css?v=lls0j3">
-    <script src="shared/theme-preview.js?v=lls0j3"></script>
+    <link rel="stylesheet" href="shared/birthday.css?v=0gdv3p">
+    <link rel="stylesheet" href="shared/events.css?v=0gdv3p">
+    <link rel="stylesheet" href="shared/notice-line.css?v=0gdv3p">
+    <link rel="stylesheet" href="shared/theme.css?v=0gdv3p">
+    <script src="shared/theme-preview.js?v=0gdv3p"></script>
 
     <style>
         body {
@@ -764,12 +764,12 @@
 
 <div class="banner-container">
     <div class="header-logo-wrap">
-        <img src="img/logo.png?v=lls0j3" alt="homeクラ" class="header-logo">
-        <img src="img/season3-text.png?v=lls0j3" alt="Season３" class="header-season">
+        <img src="img/logo.png?v=0gdv3p" alt="homeクラ" class="header-logo">
+        <img src="img/season3-text.png?v=0gdv3p" alt="Season３" class="header-season">
     </div>
 </div>
 
-<!-- ロゴの下のお知らせ。スマホでは js/notice-line.js が1行にまとめて、4秒ごとに切り替える（PC はそのまま並べる） -->
+<!-- ロゴの下のお知らせ。js/notice-line.js が1か所にまとめて、4秒ごとに切り替える（PC はイベントだけ・スマホは誕生日も） -->
 <div id="noticeLine" class="notice-line">
     <!-- 📅 イベントの告知（PC・スマホ共通）。中身は js/events.js が Worker の /events から作る（予定の元は tools/private/events.json） -->
     <div id="eventBar" class="ev-bar" style="display: none;"></div>
@@ -783,13 +783,13 @@
 <div class="top-buttons-wrapper">
     <!-- 世界ご当地キャラ グランプリは 12/13 で終わるので、12/14（日本時間）からは下の script が消す。終わったらこの a ごと消してよい -->
     <a href="https://charagp.full-comi.jp/event/lp/84?chara_event_id=7" class="yurugp-btn" target="_blank" title="世界ご当地キャラ グランプリ" data-show-until="2026-12-13">
-        <img src="img/charagp-icon.jpg?v=lls0j3" alt="世界ご当地キャラ グランプリ">
+        <img src="img/charagp-icon.jpg?v=0gdv3p" alt="世界ご当地キャラ グランプリ">
     </a>
     <a href="https://github.com/SHUN-CHACHA/minecraft-tools/tree/main" class="yurugp-btn github-btn" target="_blank" title="旬茶オリジナルMInecraft Tools">
-        <img src="img/github-icon.png?v=lls0j3" alt="旬茶オリジナルMInecraft Tools">
+        <img src="img/github-icon.png?v=0gdv3p" alt="旬茶オリジナルMInecraft Tools">
     </a>
     <a href="https://modrinth.com/user/SHUNCHA" class="yurugp-btn modrinth-btn" target="_blank" title="Modrinth">
-        <img src="img/modrinth-icon.png?v=lls0j3" alt="Modrinth">
+        <img src="img/modrinth-icon.png?v=0gdv3p" alt="Modrinth">
     </a>
     <script>
     // data-show-until="YYYY-MM-DD" の付いたものは、その日（日本時間）を過ぎたら消す。開きっぱなしでも日付が変わったら消す
@@ -836,8 +836,8 @@
 </div>
 
 <div class="map-link-container">
-    <a href="minecraft_map.html?v=lls0j3" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
-    <a href="season2/index.html?v=lls0j3" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
+    <a href="minecraft_map.html?v=0gdv3p" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
+    <a href="season2/index.html?v=0gdv3p" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
 </div>
 
 <div class="main-wrapper">
@@ -874,17 +874,17 @@
     <div class="news-past">
         <div class="news-past-head">📚 これまでの回</div>
         <div id="newsPastList" class="news-past-list"></div>
-        <a class="news-past-all" href="news.html?v=lls0j3">過去の回一覧 →</a>
+        <a class="news-past-all" href="news.html?v=0gdv3p">過去の回一覧 →</a>
     </div>
     </div>
-    <div class="news-list-link"><a href="news.html?v=lls0j3">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
+    <div class="news-list-link"><a href="news.html?v=0gdv3p">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
     </div>
     </div>
 
     <!-- 🎂 今月と来月の誕生日（js/birthday.js が中身を作る。誕生日は js/data/config.js の "birthday"） -->
     <div id="birthdaySection" class="section-box bday-pc-only" style="display: none;">
         <div class="section-title" style="color:var(--accent-yellow)">🎂 今月と来月の誕生日
-            <a class="bday-year-link" href="birthday.html?v=lls0j3" data-bday-year>📅 年間リスト ›</a>
+            <a class="bday-year-link" href="birthday.html?v=0gdv3p" data-bday-year>📅 年間リスト ›</a>
         </div>
         <div class="bday-message" style="display: none;"></div>
         <div class="bday-groups"></div>
@@ -923,19 +923,19 @@
 
     <div class="section-box" id="member">
         <div class="section-title">👥 メンバー一覧
-            <a href="members.pdf?v=lls0j3" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
+            <a href="members.pdf?v=0gdv3p" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
         </div>
         <div id="allList" class="list-container"></div>
     </div>
 </div>
 
-<script src="js/data/config.js?v=lls0j3"></script>
-<script src="js/data/news.js?v=lls0j3"></script>
-<script src="js/birthday.js?v=lls0j3"></script>
-<script src="js/events.js?v=lls0j3"></script>
-<script src="js/notice-line.js?v=lls0j3"></script>
-<script src="js/news-list.js?v=lls0j3"></script>
-<script src="js/stats-owner.js?v=lls0j3"></script>
+<script src="js/data/config.js?v=0gdv3p"></script>
+<script src="js/data/news.js?v=0gdv3p"></script>
+<script src="js/birthday.js?v=0gdv3p"></script>
+<script src="js/events.js?v=0gdv3p"></script>
+<script src="js/notice-line.js?v=0gdv3p"></script>
+<script src="js/news-list.js?v=0gdv3p"></script>
+<script src="js/stats-owner.js?v=0gdv3p"></script>
 
 <!-- 🧊 3Dスキンビューアー用ライブラリ（ESM配信のみのためmoduleで読み込みwindowに公開） -->
 <script type="module">
@@ -951,7 +951,7 @@ const PROXY_URL = (window.CONFIG?.YOUTUBE_PROXY_URL || '').replace(/\/$/, '');
 const CACHE_DURATION_MS         = window.CONFIG?.CACHE_DURATION_MS          ?? (5  * 60 * 1000);
 const CHANNEL_ICON_CACHE_DURATION_MS = window.CONFIG?.CHANNEL_ICON_CACHE_DURATION_MS ?? (24 * 60 * 60 * 1000);
 // 画像のキャッシュ対策用バージョン番号（コミット時に scripts/bump-asset-version.ps1 が自動更新する）
-const ASSET_VERSION = 'lls0j3';
+const ASSET_VERSION = '0gdv3p';
 let channels = [];
 let reservedVideos = JSON.parse(localStorage.getItem('reserved_videos') || '[]');
 let timeLeft = 600;

@@ -5,7 +5,7 @@
 //   ・開いたまま日付が変わったら取り直す（1分ごと・タブに戻った時に日付を確かめる）。
 //     日付が同じでも、30分たってからタブに戻った時は取り直す（予定を書き足した時に届くように）
 (function () {
-    const MAX_SHOW = 2;
+    const MAX_SHOW = 5; // 1か所で切り替えて出すので、近い順に5件まで
     const DAY = 24 * 60 * 60 * 1000;
     const REFETCH_MS = 30 * 60 * 1000;
     const proxy = ((window.CONFIG && window.CONFIG.YOUTUBE_PROXY_URL) || '').replace(/\/$/, '');
