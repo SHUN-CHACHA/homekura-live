@@ -7,8 +7,8 @@
 
 | ファイル | テーマ | モチーフ | 公開した期間 | Git タグ |
 | --- | --- | --- | --- | --- |
-| （theme.css 本体） | いつもの緑 | 草ブロック | 〜 | `design/2026-autumn-green` |
-| `2026-winter-deep-freeze.css` | 冬「Deep Freeze」 | Minecraft 26.4（氷の洞窟・雪レンガ・方解石） | 未公開（サーバーが 26.4 になったら公開） | — |
+| （theme.css 本体） | いつもの緑 | 草ブロック | 〜 2026/12/08 | `design/2026-autumn-green` |
+| `2026-winter-deep-freeze.css` | 冬「Deep Freeze」 | Minecraft 26.4（氷の洞窟・雪レンガ・方解石） | 2026/12/09 〜 | `design/2026-winter` |
 
 ## 新しいテーマの作り方
 
