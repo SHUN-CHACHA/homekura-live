@@ -10,11 +10,11 @@
     <link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="homeクラ合衆国Season3">
 
-    <link rel="stylesheet" href="shared/birthday.css?v=x4eeyz">
-    <link rel="stylesheet" href="shared/events.css?v=x4eeyz">
-    <link rel="stylesheet" href="shared/notice-line.css?v=x4eeyz">
-    <link rel="stylesheet" href="shared/theme.css?v=x4eeyz">
-    <script src="shared/theme-preview.js?v=x4eeyz"></script>
+    <link rel="stylesheet" href="shared/birthday.css?v=w1lkw3">
+    <link rel="stylesheet" href="shared/events.css?v=w1lkw3">
+    <link rel="stylesheet" href="shared/notice-line.css?v=w1lkw3">
+    <link rel="stylesheet" href="shared/theme.css?v=w1lkw3">
+    <script src="shared/theme-preview.js?v=w1lkw3"></script>
 
     <style>
         body {
@@ -69,9 +69,16 @@
         }
         .days-since[hidden] { display: none; }
         .days-since b { color: var(--text-color); font-size: 17px; margin: 0 1px; }
+        /* 押すと「これまでのイベント」へ。ふだんは下線なし、マウスを乗せると「›」が右へ動く */
+        a.days-since { width: fit-content; text-decoration: none; border-radius: 999px; transition: box-shadow .2s, transform .15s; }
+        a.days-since:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(var(--shadow-rgb), .3); }
+        .days-since .ds-more { color: var(--accent-green); font-weight: bold; }
         @media (max-width: 599px) {
-            .days-since { font-size: 12px; gap: 2px 12px; margin-top: 8px; }
+            .days-since { font-size: 12px; gap: 2px 6px; margin-top: 8px; padding-left: 12px; padding-right: 12px; letter-spacing: -0.02em; }
             .days-since b { font-size: 14px; }
+            /* スマホは場所がないので「›」だけ（行ぜんたいがボタン） */
+            .days-since .ds-more { font-size: 0; }
+            .days-since .ds-more::after { content: "›"; font-size: 16px; line-height: 1; }
         }
 
         .top-buttons-wrapper {
@@ -777,16 +784,17 @@
 
 <div class="banner-container">
     <div class="header-logo-wrap">
-        <img src="img/logo.png?v=x4eeyz" alt="homeクラ" class="header-logo">
-        <img src="img/season3-text.png?v=x4eeyz" alt="Season３" class="header-season">
+        <img src="img/logo.png?v=w1lkw3" alt="homeクラ" class="header-logo">
+        <img src="img/season3-text.png?v=w1lkw3" alt="Season３" class="header-season">
     </div>
 </div>
 
-<!-- 📆 経過日数。数字は js/days-since.js が data-since（日本時間・その日を1日目）から数える -->
-<div id="daysSince" class="days-since" hidden>
+<!-- 📆 経過日数。数字は js/days-since.js が data-since（日本時間・その日を1日目）から数える。押すと「これまでのイベント」（event-history.html） -->
+<a id="daysSince" class="days-since" href="event-history.html?v=w1lkw3" title="これまでのイベントを見る" hidden>
     <span data-since="2025-10-16">🏠 homeクラ 開始から <b class="ds-num"></b>日目</span>
     <span data-since="2026-10-18">🗽 Season3 開幕から <b class="ds-num"></b>日目</span>
-</div>
+    <span class="ds-more">📚 これまでのイベント ›</span>
+</a>
 
 <!-- ロゴの下のお知らせ。js/notice-line.js が1か所にまとめて、4秒ごとに切り替える（PC はイベントだけ・スマホは誕生日も） -->
 <div id="noticeLine" class="notice-line">
@@ -802,13 +810,13 @@
 <div class="top-buttons-wrapper">
     <!-- 世界ご当地キャラ グランプリは 12/13 で終わるので、12/14（日本時間）からは下の script が消す。終わったらこの a ごと消してよい -->
     <a href="https://charagp.full-comi.jp/event/lp/84?chara_event_id=7" class="yurugp-btn" target="_blank" title="世界ご当地キャラ グランプリ" data-show-until="2026-12-13">
-        <img src="img/charagp-icon.jpg?v=x4eeyz" alt="世界ご当地キャラ グランプリ">
+        <img src="img/charagp-icon.jpg?v=w1lkw3" alt="世界ご当地キャラ グランプリ">
     </a>
     <a href="https://github.com/SHUN-CHACHA/minecraft-tools/tree/main" class="yurugp-btn github-btn" target="_blank" title="旬茶オリジナルMInecraft Tools">
-        <img src="img/github-icon.png?v=x4eeyz" alt="旬茶オリジナルMInecraft Tools">
+        <img src="img/github-icon.png?v=w1lkw3" alt="旬茶オリジナルMInecraft Tools">
     </a>
     <a href="https://modrinth.com/user/SHUNCHA" class="yurugp-btn modrinth-btn" target="_blank" title="Modrinth">
-        <img src="img/modrinth-icon.png?v=x4eeyz" alt="Modrinth">
+        <img src="img/modrinth-icon.png?v=w1lkw3" alt="Modrinth">
     </a>
     <script>
     // data-show-until="YYYY-MM-DD" の付いたものは、その日（日本時間）を過ぎたら消す。開きっぱなしでも日付が変わったら消す
@@ -855,8 +863,8 @@
 </div>
 
 <div class="map-link-container">
-    <a href="minecraft_map.html?v=x4eeyz" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
-    <a href="season2/index.html?v=x4eeyz" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
+    <a href="minecraft_map.html?v=w1lkw3" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
+    <a href="season2/index.html?v=w1lkw3" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
 </div>
 
 <div class="main-wrapper">
@@ -893,17 +901,17 @@
     <div class="news-past">
         <div class="news-past-head">📚 これまでの回</div>
         <div id="newsPastList" class="news-past-list"></div>
-        <a class="news-past-all" href="news.html?v=x4eeyz">過去の回一覧 →</a>
+        <a class="news-past-all" href="news.html?v=w1lkw3">過去の回一覧 →</a>
     </div>
     </div>
-    <div class="news-list-link"><a href="news.html?v=x4eeyz">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
+    <div class="news-list-link"><a href="news.html?v=w1lkw3">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
     </div>
     </div>
 
     <!-- 🎂 今月と来月の誕生日（js/birthday.js が中身を作る。誕生日は js/data/config.js の "birthday"） -->
     <div id="birthdaySection" class="section-box bday-pc-only" style="display: none;">
         <div class="section-title" style="color:var(--accent-yellow)">🎂 今月と来月の誕生日
-            <a class="bday-year-link" href="birthday.html?v=x4eeyz" data-bday-year>📅 年間リスト ›</a>
+            <a class="bday-year-link" href="birthday.html?v=w1lkw3" data-bday-year>📅 年間リスト ›</a>
         </div>
         <div class="bday-message" style="display: none;"></div>
         <div class="bday-groups"></div>
@@ -942,20 +950,20 @@
 
     <div class="section-box" id="member">
         <div class="section-title">👥 メンバー一覧
-            <a href="members.pdf?v=x4eeyz" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
+            <a href="members.pdf?v=w1lkw3" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
         </div>
         <div id="allList" class="list-container"></div>
     </div>
 </div>
 
-<script src="js/data/config.js?v=x4eeyz"></script>
-<script src="js/data/news.js?v=x4eeyz"></script>
-<script src="js/birthday.js?v=x4eeyz"></script>
-<script src="js/days-since.js?v=x4eeyz"></script>
-<script src="js/events.js?v=x4eeyz"></script>
-<script src="js/notice-line.js?v=x4eeyz"></script>
-<script src="js/news-list.js?v=x4eeyz"></script>
-<script src="js/stats-owner.js?v=x4eeyz"></script>
+<script src="js/data/config.js?v=w1lkw3"></script>
+<script src="js/data/news.js?v=w1lkw3"></script>
+<script src="js/birthday.js?v=w1lkw3"></script>
+<script src="js/days-since.js?v=w1lkw3"></script>
+<script src="js/events.js?v=w1lkw3"></script>
+<script src="js/notice-line.js?v=w1lkw3"></script>
+<script src="js/news-list.js?v=w1lkw3"></script>
+<script src="js/stats-owner.js?v=w1lkw3"></script>
 
 <!-- 🧊 3Dスキンビューアー用ライブラリ（ESM配信のみのためmoduleで読み込みwindowに公開） -->
 <script type="module">
@@ -971,7 +979,7 @@ const PROXY_URL = (window.CONFIG?.YOUTUBE_PROXY_URL || '').replace(/\/$/, '');
 const CACHE_DURATION_MS         = window.CONFIG?.CACHE_DURATION_MS          ?? (5  * 60 * 1000);
 const CHANNEL_ICON_CACHE_DURATION_MS = window.CONFIG?.CHANNEL_ICON_CACHE_DURATION_MS ?? (24 * 60 * 60 * 1000);
 // 画像のキャッシュ対策用バージョン番号（コミット時に scripts/bump-asset-version.ps1 が自動更新する）
-const ASSET_VERSION = 'x4eeyz';
+const ASSET_VERSION = 'w1lkw3';
 let channels = [];
 let reservedVideos = JSON.parse(localStorage.getItem('reserved_videos') || '[]');
 let timeLeft = 600;

@@ -78,6 +78,9 @@
     -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
     box-shadow: 0 1px 4px rgba(var(--shadow-rgb), .25);
 }
+@media (max-width: 599px) {
+    :root .days-since { padding: 3px 10px; } /* スマホは1行に収まるように左右を詰める */
+}
 :root .ev-item:not(.today) {
     background: rgba(248,251,253,.92);
     -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
@@ -94,6 +97,11 @@
         0 0 18px 5px rgba(120,190,240,.7);
 }
 :root .ev-when { opacity: .9; }
+:root .bday-strip-link { /* スマホの「🎂 誕生日 ›」 */
+    background: rgba(255,249,230,.95);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    box-shadow: 0 1px 6px rgba(var(--shadow-rgb), .25);
+}
 
 /* ===== B-2 ゲームのボタン風：角ばらせて、押すと沈む ===== */
 :root .btn-tool,

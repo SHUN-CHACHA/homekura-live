@@ -44,6 +44,8 @@
 //   KV の中身：{ DEFAULT_NOTICE_DAYS: 7, events: [{ title, date: "YYYY-MM-DD", every?: "year", time?, notice?, url?, icon? }] }
 //     every: "year" … 毎年その月日に出す。date は始まった日で、title の {n} を「何周年」の数字にする
 //   返す内容：{ events: [{ title, date: "YYYY-MM-DD"（今回のイベントの日）, time, url, icon }] }（近い順）
+//   /events?history=1 … これまでのイベント（イベントの日が今日まで・HISTORY_FROM の日から）を新しい順に返す（event-history.html）。
+//     KV の中身の HISTORY_FROM: "YYYY-MM-DD"（今のシーズンが始まった日）。毎年のもの（every）と history: false のものは入れない
 //
 // ■ /channels・/playlistItems・/videos（これまでどおりの中継。キャッシュなし）
 //   古いページ（ブラウザに残っている古いJSなど）が動き続けるように残している。YouTube に渡す項目は決めたものだけ。
@@ -272,10 +274,33 @@ function activeEvents(data, now) {
     return list.sort((a, b) => a.left - b.left).map(({ left, ...rest }) => rest);
 }
 
+// これまでのイベント（今日までのもの）。新しい順
+function pastEvents(data, now) {
+    const today = todayJstUtc(now);
+    const from = /^\d{4}-\d{2}-\d{2}$/.test(data?.HISTORY_FROM || '') ? data.HISTORY_FROM : '0000-00-00';
+    return (Array.isArray(data?.events) ? data.events : [])
+        .filter((ev) => /^\d{4}-\d{2}-\d{2}$/.test(ev?.date || '') && ev.every !== 'year' && ev.history !== false && ev.date >= from)
+        .filter((ev) => {
+            const [y, mo, d] = ev.date.split('-').map(Number);
+            return Date.UTC(y, mo - 1, d) <= today;
+        })
+        .sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')))
+        .map((ev) => ({
+            title: String(ev.title || ''),
+            date: ev.date,
+            time: ev.time || '',
+            url: /^https:\/\//.test(ev.url || '') ? ev.url : '',
+            icon: ev.icon || ''
+        }));
+}
+
 async function handleEvents(request, env) {
     let data = null;
     // KV の読み取りはデータセンターごとに5分覚えておく（予定を書き換えてから最大5分で反映）
     if (env.PORTAL_CACHE) data = await env.PORTAL_CACHE.get(EVENTS_KEY, { type: 'json', cacheTtl: 300 });
+    if (new URL(request.url).searchParams.get('history') === '1') {
+        return json(request, env, { from: data?.HISTORY_FROM || '', events: pastEvents(data, Date.now()) }, 200, { 'Cache-Control': 'public, max-age=300' });
+    }
     return json(request, env, { events: activeEvents(data, Date.now()) }, 200, { 'Cache-Control': 'public, max-age=300' });
 }
 
