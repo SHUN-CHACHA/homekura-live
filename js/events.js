@@ -67,7 +67,9 @@
     async function load() {
         lastFetch = Date.now();
         try {
-            const res = await fetch(`${proxy}/events`);
+            // 関係者のブラウザなら who=owner を付ける（アクセス解析で一般の人と分けるため。js/stats-owner.js）
+            const owner = window.HomekuraStats && window.HomekuraStats.isOwner() ? '?who=owner' : '';
+            const res = await fetch(`${proxy}/events${owner}`);
             if (!res.ok) return;
             const data = await res.json();
             events = Array.isArray(data.events) ? data.events : [];
