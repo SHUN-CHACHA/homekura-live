@@ -245,6 +245,7 @@ window.CONFIG = {
                 "name": "KtR（こーたろー）",
                 "birthday": "11-25",
                 "id": "UCuJVrV6spfu9QUP6Wr4fugA",
+                "id2": "UCxASgalFDAf1hUeIl4tzFOA",
                 "minecraftId": "HAOgame_KtR",
                 "uuid": "54bd9568-8858-46e4-9d6b-1d94779ffd0f",
                 "twitterId": "HAOKtR",
