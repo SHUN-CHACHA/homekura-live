@@ -239,6 +239,60 @@
   }
   .dl-meta b { color: var(--text); }
 
+  /* ダウンロード後の手順 */
+  .dl-steps {
+    list-style: none;
+    margin: 34px auto 0;
+    padding: 0;
+    max-width: 620px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .dl-steps li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.75;
+  }
+  .dl-steps li b { color: var(--text); }
+  .step-num {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #0c2726;
+    background: var(--gold);
+    border-radius: 3px;
+    margin-top: 2px;
+  }
+  .dl-advanced {
+    max-width: 620px;
+    margin: 26px auto 0;
+    text-align: left;
+    font-size: 12px;
+    color: var(--text-dim);
+    border-top: 1px solid var(--stone-line);
+    padding-top: 14px;
+  }
+  .dl-advanced summary { cursor: pointer; }
+  .dl-advanced p { margin: 10px 0 0; line-height: 1.9; }
+  .dl-advanced code { word-break: break-all; color: var(--text); font-size: 11px; }
+  footer .back-to-tools {
+    display: inline-block;
+    color: var(--diamond);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+  footer .back-to-tools:hover { text-decoration: underline; }
+
   .changelog { max-width: 720px; margin: 0 auto; }
   .changelog-entry {
     background: var(--stone-panel);
@@ -389,10 +443,10 @@
       素人が作ったので使いにくいところやご要望が有りましたら”優しく”教えて下さい。
     </p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/tag/orehighlighter-v2.1.5" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-primary" href="#download">
         ⛏ ダウンロード <span class="version-tag">v2.1.5 / Windows</span>
       </a>
-      <a class="btn btn-ghost" href="./使用マニュアル.html?v=6p37zj" target="_blank" rel="noopener noreferrer">使用マニュアルを見る</a>
+      <a class="btn btn-ghost" href="./使用マニュアル.html?v=egcl46" target="_blank" rel="noopener noreferrer">使用マニュアルを見る</a>
     </div>
   </div>
 </header>
@@ -434,7 +488,7 @@
     <p class="section-lead">対象ブロックの登録からリソースパック生成まで、すべて1つの画面で完結します。</p>
     <div class="shots">
       <div class="shot-row">
-        <img src="img/screenshot_source.png?v=6p37zj" alt="読み込みタブの画面">
+        <img src="img/screenshot_source.png?v=egcl46" alt="読み込みタブの画面">
         <div class="shot-text">
           <span class="tag pixel">TAB 01</span>
           <h3>読み込み</h3>
@@ -445,7 +499,7 @@
         </div>
       </div>
       <div class="shot-row reverse">
-        <img src="img/screenshot_block.png?v=6p37zj" alt="ブロックエフェクトタブの画面">
+        <img src="img/screenshot_block.png?v=egcl46" alt="ブロックエフェクトタブの画面">
         <div class="shot-text">
           <span class="tag pixel">TAB 02</span>
           <h3>ブロックエフェクト</h3>
@@ -456,7 +510,7 @@
         </div>
       </div>
       <div class="shot-row">
-        <img src="img/screenshot_icon.png?v=6p37zj" alt="GUIアイコン編集タブの画面">
+        <img src="img/screenshot_icon.png?v=egcl46" alt="GUIアイコン編集タブの画面">
         <div class="shot-text">
           <span class="tag pixel">TAB 03</span>
           <h3>GUIアイコン編集</h3>
@@ -469,7 +523,7 @@
     </div>
 
     <div class="demo-inline">
-      <img src="img/demo_rainbow.gif?v=6p37zj" alt="レインボー＋枠線エフェクトの実際の動作例">
+      <img src="img/demo_rainbow.gif?v=egcl46" alt="レインボー＋枠線エフェクトの実際の動作例">
       <p>
         実際に生成される「レインボー＋枠線」エフェクトの動作例。この見た目のまま、Minecraft内のブロックに反映されます。
       </p>
@@ -656,12 +710,43 @@
       <div class="dl-meta">
         <span>バージョン: <b>v2.1.5</b></span>
         <span>対応OS: <b>Windows</b></span>
+        <span>サイズ: <b>約46MB</b></span>
         <span>ライセンス: <b>MIT License</b></span>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/tag/orehighlighter-v2.1.5" target="_blank" rel="noopener noreferrer">⛏ OreHighlighter.exe をダウンロード</a>
-        <a class="btn btn-ghost" href="./使用マニュアル.html?v=6p37zj" target="_blank" rel="noopener noreferrer">使用マニュアルを見る</a>
+        <!-- 押すとすぐ exe が保存される直接リンク。新しい版を出したら、タグ名とファイル名の両方を書き換える -->
+        <a class="btn btn-primary" href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/download/orehighlighter-v2.1.5/OreHighlighter_v2.1.5.exe">⛏ OreHighlighter.exe をダウンロード</a>
+        <a class="btn btn-ghost" href="./使用マニュアル.html?v=egcl46" target="_blank" rel="noopener noreferrer">使用マニュアルを見る</a>
       </div>
+
+      <ol class="dl-steps">
+        <li>
+          <span class="step-num pixel">1</span>
+          <div><b>ボタンを押すと、すぐにダウンロードが始まります</b><br>
+          保存先はふつう「ダウンロード」フォルダです。好きな場所に移してかまいません（インストールは不要です）。</div>
+        </li>
+        <li>
+          <span class="step-num pixel">2</span>
+          <div><b>ダブルクリックで起動します</b><br>
+          「WindowsによってPCが保護されました」という青い画面が出たら、<b>「詳細情報」→「実行」</b>の順に押してください。
+          個人で作ったアプリでコード署名をしていないため、初回だけ表示されます。</div>
+        </li>
+        <li>
+          <span class="step-num pixel">3</span>
+          <div><b>使い方は「使用マニュアル」へ</b><br>
+          新しい版が出ると、アプリの画面上部にお知らせが出ます。そのときはこのページから新しい版をダウンロードしてください（設定はそのまま引き継がれます）。</div>
+        </li>
+      </ol>
+
+      <details class="dl-advanced">
+        <summary>詳しい方へ（配布元とチェックサム）</summary>
+        <p>
+          exe は GitHub Actions のクリーンな環境でビルドし、GitHub Releases で配布しています。<br>
+          SHA256：<code>cd3a5a7ef7da3a9ddfd0d04bb7aebcfb48987ec72f1d4043912bb4af4d0e2647</code><br>
+          <a href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/tag/orehighlighter-v2.1.5" target="_blank" rel="noopener noreferrer">GitHub のリリースページ</a>
+          ／ <a href="https://github.com/SHUN-CHACHA/minecraft-tools/tree/main/orehighlighter" target="_blank" rel="noopener noreferrer">ソースコード</a>
+        </p>
+      </details>
     </div>
   </div>
 </section>
@@ -670,13 +755,23 @@
 
 <footer>
   <div class="wrap">
+    <a class="back-to-tools" href="../index.html?v=egcl46">⛏ 旬茶のMinecraftツール一覧へ</a><br>
     <span class="license-badge">MIT License</span><br>
     Copyright (c) 2026 旬茶　/　改変・商用利用・再配布は自由です（著作権表示は削除しないでください）
   </div>
 </footer>
 
-<script src="../../js/stats-owner.js?v=6p37zj"></script>
+<script>
+// ツール一覧の「ダウンロードへ」（#download 付き）で開いた時、画面イメージの画像が後から読み込まれて
+// 位置がずれ、ダウンロード欄より手前で止まってしまうので、画像を読み込み終えたらもう一度その場所へ移る
+window.addEventListener('load', () => {
+    if (!location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+});
+</script>
+<script src="../../js/stats-owner.js?v=egcl46"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../../js/pageview.js?v=6p37zj" data-page="ore-highlighter"></script>
+<script src="../../js/pageview.js?v=egcl46" data-page="ore-highlighter"></script>
 </body>
 </html>
