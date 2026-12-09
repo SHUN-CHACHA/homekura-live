@@ -444,9 +444,9 @@
     </p>
     <div class="btn-row">
       <a class="btn btn-primary" href="#download">
-        ⛏ ダウンロード <span class="version-tag">v2.1.7 / Windows</span>
+        ⛏ ダウンロード <span class="version-tag">v2.1.8 / Windows</span>
       </a>
-      <a class="btn btn-ghost" href="./使用マニュアル.html?v=ff8s69" target="_blank" rel="noopener noreferrer">使用マニュアルを見る</a>
+      <a class="btn btn-ghost" href="./使用マニュアル.html?v=p6x0em" target="_blank" rel="noopener noreferrer">使用マニュアルを見る</a>
     </div>
   </div>
 </header>
@@ -470,8 +470,8 @@
       </div>
       <div class="feature-card">
         <span class="chip c-emerald"></span>
-        <h3>体力・満腹度アイコン編集</h3>
-        <p>HUDのハート・満腹度アイコンを9×9ドット絵で自由に描き替え。本物のアイコンと見比べながら編集できます。</p>
+        <h3>体力・満腹度・防具・酸素アイコン編集</h3>
+        <p>HUDのハート・満腹度・防具・酸素の泡アイコンを9×9ドット絵で自由に描き替え。本物のアイコンと見比べながら編集できます。</p>
       </div>
       <div class="feature-card">
         <span class="chip c-redstone"></span>
@@ -488,7 +488,7 @@
     <p class="section-lead">対象ブロックの登録からリソースパック生成まで、すべて1つの画面で完結します。</p>
     <div class="shots">
       <div class="shot-row">
-        <img src="img/screenshot_source.png?v=ff8s69" alt="読み込みタブの画面">
+        <img src="img/screenshot_source.png?v=p6x0em" alt="読み込みタブの画面">
         <div class="shot-text">
           <span class="tag pixel">TAB 01</span>
           <h3>読み込み</h3>
@@ -499,7 +499,7 @@
         </div>
       </div>
       <div class="shot-row reverse">
-        <img src="img/screenshot_block.png?v=ff8s69" alt="ブロックエフェクトタブの画面">
+        <img src="img/screenshot_block.png?v=p6x0em" alt="ブロックエフェクトタブの画面">
         <div class="shot-text">
           <span class="tag pixel">TAB 02</span>
           <h3>ブロックエフェクト</h3>
@@ -510,12 +510,12 @@
         </div>
       </div>
       <div class="shot-row">
-        <img src="img/screenshot_icon.png?v=ff8s69" alt="GUIアイコン編集タブの画面">
+        <img src="img/screenshot_icon.png?v=p6x0em" alt="GUIアイコン編集タブの画面">
         <div class="shot-text">
           <span class="tag pixel">TAB 03</span>
           <h3>GUIアイコン編集</h3>
           <p>
-            体力・満腹度アイコンをドット絵エディタで編集。「保存する」を押すまでは下書き扱いになるので、
+            体力・満腹度・防具・酸素アイコンをドット絵エディタで編集。「保存する」を押すまでは下書き扱いになるので、
             うっかり上書きしてしまう心配がありません。十字キーで1ドット単位の位置調整もできます。
           </p>
         </div>
@@ -523,7 +523,7 @@
     </div>
 
     <div class="demo-inline">
-      <img src="img/demo_rainbow.gif?v=ff8s69" alt="レインボー＋枠線エフェクトの実際の動作例">
+      <img src="img/demo_rainbow.gif?v=p6x0em" alt="レインボー＋枠線エフェクトの実際の動作例">
       <p>
         実際に生成される「レインボー＋枠線」エフェクトの動作例。この見た目のまま、Minecraft内のブロックに反映されます。
       </p>
@@ -539,8 +539,20 @@
 
       <div class="changelog-entry latest">
         <div class="changelog-head">
-          <span class="changelog-version pixel">v2.1.7</span>
+          <span class="changelog-version pixel">v2.1.8</span>
           <span class="changelog-badge">最新</span>
+        </div>
+        <ul>
+          <li><b>マイクラ 26.4 に対応</b>：作ったパックが 26.4 で「古いバージョン用」と表示されていたのを直しました（26.2〜26.4 で同じパックが使えます）</li>
+          <li>GUIアイコン編集で、<b>防具と酸素（水中の泡）</b>のアイコンも描けるように</li>
+          <li>同じ絵を、選んだ複数の状態に<b>まとめて貼り付け</b>られるように（例：「満タン」の絵を点滅版やハードコア版にも。直前の1回は元に戻せます）</li>
+          <li>GUIアイコン編集タブで、画面の幅が狭いと左側の説明が見切れることがあったのを修正</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.7</span>
         </div>
         <ul>
           <li><b>「使うマイクラを選ぶ」を追加</b>：起動するとこのPCのマイクラ（Prism Launcher のインスタンスと公式ランチャー）を自動で探して一覧にします。1つ選ぶだけで、テクスチャの読み込みとパックの入れ先がまとめて決まります</li>
@@ -571,6 +583,15 @@
         <ul>
           <li><b>起動時の新バージョン確認が正しく動くように修正</b>：配布場所の移動に合わせて確認先を変更し、OreHighlighterの正式版だけを見て案内するようにしました（同じ場所で配布している他のツールのリリースやベータ版では案内しません）</li>
           <li>画面に表示されるバージョン番号が実際のバージョンと合っていなかったのを修正</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.4</span>
+        </div>
+        <ul>
+          <li>配布場所を、旬茶のMinecraftツールをまとめた場所（minecraft-tools）に移しました。アプリの中身は v2.1.3 と同じです（画面に表示されるバージョンも 2.1.3 のままでした。v2.1.5 で修正）</li>
         </ul>
       </div>
 
@@ -734,15 +755,15 @@
       <h2>今すぐ試す</h2>
       <p class="section-lead" style="margin-bottom:0;">exe版なのでPython環境は不要。ダウンロードしてダブルクリックで起動できます。</p>
       <div class="dl-meta">
-        <span>バージョン: <b>v2.1.7</b></span>
+        <span>バージョン: <b>v2.1.8</b></span>
         <span>対応OS: <b>Windows</b></span>
         <span>サイズ: <b>約46MB</b></span>
         <span>ライセンス: <b>MIT License</b></span>
       </div>
       <div class="btn-row">
         <!-- 押すとすぐ exe が保存される直接リンク。新しい版を出したら、タグ名とファイル名の両方を書き換える -->
-        <a class="btn btn-primary" href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/download/orehighlighter-v2.1.7/OreHighlighter_v2.1.7.exe">⛏ OreHighlighter.exe をダウンロード</a>
-        <a class="btn btn-ghost" href="./使用マニュアル.html?v=ff8s69" target="_blank" rel="noopener noreferrer">使用マニュアルを見る</a>
+        <a class="btn btn-primary" href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/download/orehighlighter-v2.1.8/OreHighlighter_v2.1.8.exe">⛏ OreHighlighter.exe をダウンロード</a>
+        <a class="btn btn-ghost" href="./使用マニュアル.html?v=p6x0em" target="_blank" rel="noopener noreferrer">使用マニュアルを見る</a>
       </div>
 
       <ol class="dl-steps">
@@ -768,8 +789,8 @@
         <summary>詳しい方へ（配布元とチェックサム）</summary>
         <p>
           exe は GitHub Actions のクリーンな環境でビルドし、GitHub Releases で配布しています。<br>
-          SHA256：<code>2caacad1035c86e2ab7a54302f2871feff5e0c5ffc948a39695cf87fa7f387b1</code><br>
-          <a href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/tag/orehighlighter-v2.1.7" target="_blank" rel="noopener noreferrer">GitHub のリリースページ</a>
+          SHA256：<code>dc88744a53da1d40f7d0f4c440af219b76109086bbdd772dfcbd9f0b778e8380</code><br>
+          <a href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/tag/orehighlighter-v2.1.8" target="_blank" rel="noopener noreferrer">GitHub のリリースページ</a>
           ／ <a href="https://github.com/SHUN-CHACHA/minecraft-tools/tree/main/orehighlighter" target="_blank" rel="noopener noreferrer">ソースコード</a>
         </p>
       </details>
@@ -781,7 +802,7 @@
 
 <footer>
   <div class="wrap">
-    <a class="back-to-tools" href="../index.html?v=ff8s69">⛏ 旬茶のMinecraftツール一覧へ</a><br>
+    <a class="back-to-tools" href="../index.html?v=p6x0em">⛏ 旬茶のMinecraftツール一覧へ</a><br>
     <span class="license-badge">MIT License</span><br>
     Copyright (c) 2026 旬茶　/　改変・商用利用・再配布は自由です（著作権表示は削除しないでください）
   </div>
@@ -796,8 +817,8 @@ window.addEventListener('load', () => {
     if (target) target.scrollIntoView();
 });
 </script>
-<script src="../../js/stats-owner.js?v=ff8s69"></script>
+<script src="../../js/stats-owner.js?v=p6x0em"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../../js/pageview.js?v=ff8s69" data-page="ore-highlighter"></script>
+<script src="../../js/pageview.js?v=p6x0em" data-page="ore-highlighter"></script>
 </body>
 </html>
