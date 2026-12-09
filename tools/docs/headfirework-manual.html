@@ -6,7 +6,7 @@
 <title>HeadFirework 使用説明書｜旬茶のMinecraftツール</title>
 <link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
-<link rel="stylesheet" href="docs.css?v=c0pdqq">
+<link rel="stylesheet" href="docs.css?v=e0u859">
 <!-- このページは scripts/build-tool-docs.py が GitHub の headfirework/docs/HeadFirework_使用説明書_JP.md から作ったもの。直接書き換えず、元の .md を直してから作り直す -->
 </head>
 <body>
@@ -15,7 +15,7 @@
 <main class="wrap">
   <p class="eyebrow">HeadFirework</p>
   <h1>HeadFirework 使用説明書</h1>
-  <nav class="siblings"><span class="on">HeadFirework 使用説明書</span><a href="headfirework-recipes.html?v=c0pdqq">HeadFirework クラフトレシピ集</a></nav>
+  <nav class="siblings"><span class="on">HeadFirework 使用説明書</span><a href="headfirework-recipes.html?v=e0u859">HeadFirework クラフトレシピ集</a></nav>
   <article class="doc">
 <p><strong>HeadFirework</strong>は、専用の花火ロケットを追加するFabric MODです。爆発すると、クラフトに使ったプレイヤーヘッドの持ち主の顔が、爆発した花火の形状に応じたサイズで、小さい状態から拡大しながら出現し、しばらく表示された後にフェードアウトして消えます。</p>
 <ul><li><strong>シングルプレイ</strong>でも<strong>マルチサーバー</strong>でも同じMOD1つで動作します。サーバー(またはシングルプレイの統合サーバー)側にMODを入れるだけでよく、参加するプレイヤー側へのMOD配布は不要です。</li><li><strong>クリエイティブ</strong>・<strong>サバイバル</strong>両モードに対応しています。</li></ul>
@@ -30,7 +30,7 @@
 <h3>2. ロケット花火</h3>
 <p>作業台で以下を組み合わせます(シェイプレス)。</p>
 <ul><li>手順1で作ったプレイヤーヘッド花火の星(<strong>異なるプレイヤーの星を混ぜてOK</strong>。1本のロケットに複数人分の顔をまとめられます。同じプレイヤーの星を複数個使うことも可能です)</li><li>紙(星と同数)</li><li>火薬(1〜3個)</li></ul>
-<p>火薬の個数によって飛翔時間が変わります(バニラの花火ロケットと同じ仕様。1個=短い飛翔、3個=長い飛翔)。詳しい組み合わせ例(本数の計算方法など)は<a href="headfirework-recipes.html?v=c0pdqq">クラフトレシピ集</a>を参照してください。</p>
+<p>火薬の個数によって飛翔時間が変わります(バニラの花火ロケットと同じ仕様。1個=短い飛翔、3個=長い飛翔)。詳しい組み合わせ例(本数の計算方法など)は<a href="headfirework-recipes.html?v=e0u859">クラフトレシピ集</a>を参照してください。</p>
 <h2>爆発時の演出</h2>
 <ol><li>ロケットは通常の花火と同じように打ち上がります。</li><li>爆発の瞬間、星のクラフトに使ったプレイヤーヘッドの持ち主の顔が爆発位置に出現します。複数人分の顔がある場合は、横に並んで同時に表示されます。</li><li>顔は最初小さく表示され、短いアニメーションで<strong>目標サイズまで拡大</strong>します。</li><li>設定された表示時間のあいだ、そのサイズを維持します。</li><li>表示時間の終わり際に、<strong>サイズが0まで縮小</strong>していき消滅します(アイテムディスプレイには透過度の仕組みがないため、スケール変化によるフェードアウト演出として実装しています)。</li></ol>
 <p>表示サイズは花火の形状(小玉/大玉/星型/クリーパー/バースト)ごとに異なり、下記の方法で調整可能です。</p>
@@ -79,8 +79,8 @@ document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', 
     setTimeout(() => { if (!window.closed) location.href = href; }, 300);
 }));
 </script>
-<script src="../../js/stats-owner.js?v=c0pdqq"></script>
+<script src="../../js/stats-owner.js?v=e0u859"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../../js/pageview.js?v=c0pdqq" data-page="tool-doc-headfirework-manual"></script>
+<script src="../../js/pageview.js?v=e0u859" data-page="tool-doc-headfirework-manual"></script>
 </body>
 </html>

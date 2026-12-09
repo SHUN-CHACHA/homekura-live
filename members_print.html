@@ -40,7 +40,7 @@
 <body>
 <div id="sheet"></div>
 
-<script src="js/data/config.js?v=c0pdqq"></script>
+<script src="js/data/config.js?v=e0u859"></script>
 <script>
 (function () {
     // 管理画面で「非公開」にしたメンバー（hidden: true）は載せない
@@ -68,6 +68,7 @@
             ? `<div><b>誕生日</b>${Number(ch.birthday.slice(0, 2))}月${Number(ch.birthday.slice(3))}日</div>` : '';
         let links = bday + link('YouTube', `https://youtube.com/channel/${ch.id}`, `youtube.com/channel/${ch.id}`);
         if (ch.id2)         links += link('サブCh', `https://youtube.com/channel/${ch.id2}`, `youtube.com/channel/${ch.id2}`);
+        if (ch.linkYt && /^https:\/\//.test(ch.linkYt.url || '')) links += link(ch.linkYt.label || 'YouTube', ch.linkYt.url, ch.linkYt.url.replace(/^https?:\/\/(www\.)?/, ''));
         if (ch.twitterId)   links += link('X', `https://x.com/${ch.twitterId}`, `@${ch.twitterId}`);
         if (ch.twitchId)    links += link('Twitch', `https://twitch.tv/${ch.twitchId}`, ch.twitchId);
         if (ch.tiktokId)    links += link('TikTok', `https://www.tiktok.com/@${ch.tiktokId}`, `@${ch.tiktokId}`);
@@ -97,14 +98,14 @@
     const today = new Date();
     document.getElementById("sheet").innerHTML = `
         <div class="pms-header">
-            <img src="img/logo.png?v=c0pdqq" alt="homeクラ">
+            <img src="img/logo.png?v=e0u859" alt="homeクラ">
             <h1>Season３ メンバー一覧（${sorted.length}名）</h1>
             <div class="pms-date">${today.getFullYear()}/${today.getMonth()+1}/${today.getDate()} 時点</div>
         </div>${body}`;
 })();
 </script>
-<script src="js/stats-owner.js?v=c0pdqq"></script>
+<script src="js/stats-owner.js?v=e0u859"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="js/pageview.js?v=c0pdqq" data-page="members-print"></script>
+<script src="js/pageview.js?v=e0u859" data-page="members-print"></script>
 </body>
 </html>

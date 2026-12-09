@@ -245,7 +245,6 @@ window.CONFIG = {
                 "name": "KtR（こーたろー）",
                 "birthday": "11-25",
                 "id": "UCuJVrV6spfu9QUP6Wr4fugA",
-                "id2": "UCxASgalFDAf1hUeIl4tzFOA",
                 "minecraftId": "HAOgame_KtR",
                 "uuid": "54bd9568-8858-46e4-9d6b-1d94779ffd0f",
                 "twitterId": "HAOKtR",
@@ -254,6 +253,7 @@ window.CONFIG = {
                 "instaId": "",
                 "discordUrl": "",
                 "homepageUrl": "https://lit.link/haochktr",
+                "linkYt": { "label": "HAO Game ch", "url": "https://www.youtube.com/@hxaxo_gaming" },
                 "color": "#240f0f",
                 "avatarImg": "avatars/HAOgame_KtR.png",
                 "order": 126
