@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeadFirework 使用説明書｜旬茶のMinecraftツール</title>
+<link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
+<link rel="stylesheet" href="docs.css?v=l028s5">
+<!-- このページは scripts/build-tool-docs.py が GitHub の headfirework/docs/HeadFirework_使用説明書_JP.md から作ったもの。直接書き換えず、元の .md を直してから作り直す -->
+</head>
+<body>
+<!-- ツール一覧から新しいタブで開くので「閉じる」。閉じられない時はツール一覧へ移る -->
+<div class="topbar"><div class="wrap"><a class="js-close" href="../index.html?v=egcl46#mod">✕ このページを閉じる</a></div></div>
+<main class="wrap">
+  <p class="eyebrow">HeadFirework</p>
+  <h1>HeadFirework 使用説明書</h1>
+  <nav class="siblings"><span class="on">HeadFirework 使用説明書</span><a href="headfirework-recipes.html?v=l028s5">HeadFirework クラフトレシピ集</a></nav>
+  <article class="doc">
+<p><strong>HeadFirework</strong>は、専用の花火ロケットを追加するFabric MODです。爆発すると、クラフトに使ったプレイヤーヘッドの持ち主の顔が、爆発した花火の形状に応じたサイズで、小さい状態から拡大しながら出現し、しばらく表示された後にフェードアウトして消えます。</p>
+<ul><li><strong>シングルプレイ</strong>でも<strong>マルチサーバー</strong>でも同じMOD1つで動作します。サーバー(またはシングルプレイの統合サーバー)側にMODを入れるだけでよく、参加するプレイヤー側へのMOD配布は不要です。</li><li><strong>クリエイティブ</strong>・<strong>サバイバル</strong>両モードに対応しています。</li></ul>
+<h2>必要環境</h2>
+<ul><li>Minecraft 26.2</li><li>Fabric Loader</li><li>Fabric API</li></ul>
+<h2>クラフト方法</h2>
+<h3>1. プレイヤーヘッド花火の星</h3>
+<p>作業台で以下を組み合わせます(シェイプレスレシピのため配置は自由です)。</p>
+<div class="table-wrap"><table><thead><tr><th>材料</th><th>必須/任意</th><th>効果</th></tr></thead><tbody><tr><td>火薬</td><td>必須</td><td>基本材料</td></tr><tr><td>染料(1個以上)</td><td>必須</td><td>花火の色を決定。複数個使うと複数色の爆発になる</td></tr><tr><td>プレイヤーヘッド(オーナー情報付き)</td><td>必須</td><td>爆発時に表示される顔。同じプレイヤーの頭であれば複数個まとめて投入できる(頭は消費されず、個数に関わらずできる星は常に1個)</td></tr><tr><td>ファイヤーチャージ / 羽根 / 金塊</td><td>任意・<strong>いずれか1つ</strong></td><td>ファイヤーチャージ→大玉、羽根→星形、金塊→バースト</td></tr><tr><td>ダイヤモンド</td><td>任意</td><td>キラキラ効果を追加</td></tr><tr><td>蓄光石</td><td>任意</td><td>トレイル(尾)効果を追加</td></tr></tbody></table></div>
+<p>ファイヤーチャージ・羽根・金塊のいずれも使わない場合、形状はデフォルトで<strong>小玉</strong>になります。</p>
+<p>プレイヤーヘッドは事前にオーナー(スキン)情報が付いている必要があります。例えば<code>/give &lt;プレイヤー名&gt; minecraft:player_head[minecraft:profile=&quot;&lt;名前&gt;&quot;]</code>で入手したもの、またはプレイヤー設置済みの頭を回収したものが使えます。</p>
+<h3>2. ロケット花火</h3>
+<p>作業台で以下を組み合わせます(シェイプレス)。</p>
+<ul><li>手順1で作ったプレイヤーヘッド花火の星(<strong>異なるプレイヤーの星を混ぜてOK</strong>。1本のロケットに複数人分の顔をまとめられます。同じプレイヤーの星を複数個使うことも可能です)</li><li>紙(星と同数)</li><li>火薬(1〜3個)</li></ul>
+<p>火薬の個数によって飛翔時間が変わります(バニラの花火ロケットと同じ仕様。1個=短い飛翔、3個=長い飛翔)。詳しい組み合わせ例(本数の計算方法など)は<a href="headfirework-recipes.html?v=l028s5">クラフトレシピ集</a>を参照してください。</p>
+<h2>爆発時の演出</h2>
+<ol><li>ロケットは通常の花火と同じように打ち上がります。</li><li>爆発の瞬間、星のクラフトに使ったプレイヤーヘッドの持ち主の顔が爆発位置に出現します。複数人分の顔がある場合は、横に並んで同時に表示されます。</li><li>顔は最初小さく表示され、短いアニメーションで<strong>目標サイズまで拡大</strong>します。</li><li>設定された表示時間のあいだ、そのサイズを維持します。</li><li>表示時間の終わり際に、<strong>サイズが0まで縮小</strong>していき消滅します(アイテムディスプレイには透過度の仕組みがないため、スケール変化によるフェードアウト演出として実装しています)。</li></ol>
+<p>表示サイズは花火の形状(小玉/大玉/星型/クリーパー/バースト)ごとに異なり、下記の方法で調整可能です。</p>
+<p>星・ロケットには、使用したプレイヤーヘッドの持ち主の名前が自動的に付きます(例:「Steve花火」)。頭にオーナー名が無い場合は、名称不明のプレイヤーとして表示されます。</p>
+<h2>顔の向きの設定</h2>
+<p>顔の正面が向く方角(北/東/南/西)は、優先順位の高い順に「<strong>強制モード(管理者)</strong> &gt; <strong>個人設定</strong> &gt; <strong>サーバー既定値(管理者)</strong>」の3段階で決まります。</p>
+<h3>自分の花火の顔の向きを設定する(参加者向け・コマンドのみ)</h3>
+<pre><code>/headfirework myface &lt;north|south|east|west&gt;  … 自分の花火の顔の向きを設定
+/headfirework myface show                     … 現在の自分の設定を確認
+/headfirework myface reset                    … 個人設定を削除し、サーバー既定値(または強制モード)に戻す</code></pre>
+<ul><li><strong>誰でも使えます(オペレーター権限は不要です)</strong></li><li>反映されるのは「爆発した瞬間の、その時点でのあなたの設定」です。花火をクラフトした時点の設定は保存されません(打ち上げてストックしてあった花火でも、爆発時に最新の設定が使われます)</li><li>個人設定をしていない場合は、サーバーの既定値が使われます</li><li>管理者が「強制モード」を有効にしている間は、個人設定より強制モードの向きが優先されます。個人設定のデータ自体は消えないため、強制モードをOFFに戻せば元の個人設定(または既定値)に戻ります</li><li>複数人の星を1本のロケットにまとめて同時に打ち上げた場合も、それぞれの顔がそれぞれの持ち主の設定通りの向きで表示されます</li></ul>
+<h3>ゲーム内GUI(サーバー管理者向け)</h3>
+<p><strong>Ctrl+J</strong>キーでHeadFireworkの管理者設定画面を開けます。<strong>v1.1.4よりオペレーター(ゲームマスター)権限が必須になりました。</strong> 権限を持たないプレイヤーがCtrl+Jを押しても画面は開かず、「この設定画面を開くにはOP権限が必要です。」というメッセージが表示されます。</p>
+<p>画面では以下を調整できます。</p>
+<ul><li>小玉のサイズ</li><li>大玉のサイズ</li><li>星型/バーストのサイズ</li><li>表示時間(tick単位)</li><li>フェードアウト時間(tick単位)</li><li>サーバー既定の顔の向き(facing)</li><li>強制モード(force_facing)のON/OFFと方向</li></ul>
+<p>各スライダーの横には個別の<strong>R</strong>(RESET)ボタンがあり、押すとその項目だけデフォルト値に戻ります(他に変更中の項目はそのまま維持されます)。</p>
+<p>「適用」ボタンを押すとサーバー側にコマンドとして送信され設定が反映されます(裏側は通常のコマンド送信のため、マルチサーバーでも他のプレイヤー側にMODは不要です)。</p>
+<h3>コマンド(オペレーター/ゲームマスター権限が必要)</h3>
+<pre><code>/headfirework config scale &lt;small_ball|large_ball|star|creeper|burst&gt; &lt;値&gt;
+/headfirework config display_duration &lt;tick数&gt;
+/headfirework config animation_duration &lt;tick数&gt;
+/headfirework config fade_duration &lt;tick数&gt;
+/headfirework config facing &lt;north|south|east|west&gt;
+/headfirework config force_facing &lt;north|south|east|west|off&gt;
+/headfirework config show</code></pre>
+<ul><li><code>scale</code> — 指定した爆発形状の表示サイズを設定</li><li><code>display_duration</code> — 顔が表示されている合計時間(tick単位、20tick=1秒)。拡大・フェードアウトの時間も含む</li><li><code>animation_duration</code> — 拡大アニメーションにかかる時間</li><li><code>fade_duration</code> — フェードアウト(縮小)にかかる時間。<code>display_duration</code>の終わりから逆算してこの長さぶん縮小する</li><li><code>facing</code> — サーバー全体の既定の顔の向き(北/南/東/西)を設定。個人設定をしていないプレイヤーに適用される</li><li><code>force_facing</code> — 一時的に<strong>全プレイヤー</strong>の顔の向きを指定方向へ強制統一する。各プレイヤーの個人設定のデータ自体は消えず、<code>off</code>で解除すると元の個人設定(または既定値)にそのまま戻る</li><li><code>show</code> — 現在の設定値を表示</li></ul>
+<p>設定内容は<code>config/headfirework.json</code>に保存され、再起動後も維持されます。</p>
+<h2>言語について</h2>
+<p>MODはMinecraft本体の言語設定(オプション→言語)に自動的に連動します。ゲーム内で<strong>日本語</strong>⇔<strong>English (US)</strong>を切り替えると、MODの設定画面・キーバインド名・コマンドの応答メッセージも連動して切り替わります。MOD内で個別に言語を選ぶ必要はありません。</p>
+<h2>注意点・既知の制限</h2>
+<ul><li>Minecraftのアイテムディスプレイエンティティには透過度(アルファ値)を設定する仕組みが無いため、本当の意味での透過フェードには対応していません。代わりにサイズを0まで縮小することでフェードアウトを表現しています。</li><li>マルチサーバー(専用サーバー)での動作確認はまだ限定的です。シングルプレイ(統合サーバー)では十分に動作確認済みです。</li></ul>
+<h2>バージョン</h2>
+<p>この説明書は<strong>HeadFirework v1.1.4</strong>時点の内容です。</p>
+  </article>
+</main>
+<footer class="wrap">
+  <a class="js-close" href="../index.html?v=egcl46#mod">✕ このページを閉じる</a>
+  <p class="dev">開発者の方へ：<a href="https://github.com/SHUN-CHACHA/minecraft-tools/blob/main/headfirework/docs/HeadFirework_%E4%BD%BF%E7%94%A8%E8%AA%AC%E6%98%8E%E6%9B%B8_JP.md" target="_blank" rel="noopener noreferrer">元の説明書（GitHub）</a></p>
+</footer>
+<script>
+// 「✕ このページを閉じる」：タブを閉じる。閉じられない時（このページを直接開いた時など）はツール一覧へ移る
+document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const href = e.currentTarget.href;
+    window.close();
+    setTimeout(() => { if (!window.closed) location.href = href; }, 300);
+}));
+</script>
+<script src="../../js/stats-owner.js?v=l028s5"></script>
+<!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
+<script src="../../js/pageview.js?v=l028s5" data-page="tool-doc-headfirework-manual"></script>
+</body>
+</html>

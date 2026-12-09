@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyone&#x27;s Favorite Place 使用説明書｜旬茶のMinecraftツール</title>
+<link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
+<link rel="stylesheet" href="docs.css?v=l028s5">
+<!-- このページは scripts/build-tool-docs.py が GitHub の efp/使用説明書.md から作ったもの。直接書き換えず、元の .md を直してから作り直す -->
+</head>
+<body>
+<!-- ツール一覧から新しいタブで開くので「閉じる」。閉じられない時はツール一覧へ移る -->
+<div class="topbar"><div class="wrap"><a class="js-close" href="../index.html?v=egcl46#plugin">✕ このページを閉じる</a></div></div>
+<main class="wrap">
+  <p class="eyebrow">EFP</p>
+  <h1>Everyone&#x27;s Favorite Place 使用説明書</h1>
+  <nav class="siblings"></nav>
+  <article class="doc">
+<h2>これは何？</h2>
+<p>サーバー内の自分の拠点や設備の座標を登録し、公開に設定すれば他の参加者にも共有できるプラグインです。逆に非公開にしておけば、自分だけのメモとして使えます。</p>
+<h2>基本の使い方</h2>
+<h3>1. 拠点を登録する</h3>
+<p>登録したい場所に立って、以下のコマンドを実行します。</p>
+<pre><code>/efp add ホーム</code></pre>
+<p>「ホーム」という名前で、今いる座標が<strong>公開</strong>として登録されます。</p>
+<p>非公開にしたい場合は、末尾に<code>private</code>を付けます。</p>
+<pre><code>/efp add 資材庫 private</code></pre>
+<p>※ 同じ名前で再度<code>/efp add</code>を実行すると、その拠点の座標が上書きされます(引っ越しに便利です)。</p>
+<h3>2. 自分の拠点一覧を見る</h3>
+<pre><code>/efp list</code></pre>
+<p>登録済みの拠点が、名前・ディメンション・座標・公開状態つきで表示されます。</p>
+<h3>3. 公開/非公開を後から変更する</h3>
+<pre><code>/efp public 資材庫
+/efp private ホーム</code></pre>
+<h3>4. 拠点の名前を変える</h3>
+<pre><code>/efp rename ホーム 新居</code></pre>
+<h3>5. 拠点を削除する</h3>
+<pre><code>/efp remove 資材庫</code></pre>
+<h3>6. みんなの拠点を地図で見る</h3>
+<pre><code>/efp gui</code></pre>
+<p>チェスト画面が開き、公開されている拠点が、実際の座標の位置関係に応じてマス目上に並びます。</p>
+<ul><li><strong>上が北、下が南、右が東、左が西</strong></li><li>画面中央のコンパスが、座標(X:0, Z:0)の原点を示します</li><li>拠点のアイコンはその人の顔(プレイヤーヘッド)で、名前・座標がアイテムの説明欄に表示されます</li><li>クリックすると、その場所の詳細がチャットに表示されます</li><li><strong>今自分がいるディメンション(オーバーワールド/ネザー/エンド)の拠点だけ</strong>が表示されます。別のディメンションの拠点を見たい場合は、そのディメンションに移動してから<code>/efp gui</code>を実行してください</li></ul>
+<h2>よくある質問</h2>
+<p><strong>Q. 拠点が多すぎてマス目に収まりきりません</strong> A. 一番遠い拠点に合わせて自動的に縮尺(1マスあたりの距離)が調整されるので、表示しきれなくなることはありません。ただし拠点同士が近いと、同じマスにまとめて表示されることがあります。その場合はそのマスをクリックすると、まとまっている拠点すべての詳細が表示されます。</p>
+<p><strong>Q. 他人の拠点を削除・変更できますか？</strong> A. できません。<code>remove</code>・<code>rename</code>・<code>public</code>・<code>private</code>は、自分が登録した拠点にしか使えません。</p>
+<p><strong>Q. サーバーを再起動したらデータは消えますか？</strong> A. 消えません。登録した拠点はサーバー内の<code>plugins/EveryonesFavoritePlace/locations.yml</code>に保存されます。</p>
+<h2>コマンド一覧(まとめ)</h2>
+<div class="table-wrap"><table><thead><tr><th>コマンド</th><th>説明</th></tr></thead><tbody><tr><td><code>/efp add &lt;拠点名&gt; [public|private]</code></td><td>現在地を登録(省略時は公開)</td></tr><tr><td><code>/efp remove &lt;拠点名&gt;</code></td><td>削除</td></tr><tr><td><code>/efp rename &lt;旧名&gt; &lt;新名&gt;</code></td><td>名前変更</td></tr><tr><td><code>/efp list</code></td><td>自分の拠点一覧</td></tr><tr><td><code>/efp public &lt;拠点名&gt;</code></td><td>公開にする</td></tr><tr><td><code>/efp private &lt;拠点名&gt;</code></td><td>非公開にする</td></tr><tr><td><code>/efp gui</code></td><td>座標マップGUIを開く</td></tr></tbody></table></div>
+  </article>
+</main>
+<footer class="wrap">
+  <a class="js-close" href="../index.html?v=egcl46#plugin">✕ このページを閉じる</a>
+  <p class="dev">開発者の方へ：<a href="https://github.com/SHUN-CHACHA/minecraft-tools/blob/main/efp/%E4%BD%BF%E7%94%A8%E8%AA%AC%E6%98%8E%E6%9B%B8.md" target="_blank" rel="noopener noreferrer">元の説明書（GitHub）</a></p>
+</footer>
+<script>
+// 「✕ このページを閉じる」：タブを閉じる。閉じられない時（このページを直接開いた時など）はツール一覧へ移る
+document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const href = e.currentTarget.href;
+    window.close();
+    setTimeout(() => { if (!window.closed) location.href = href; }, 300);
+}));
+</script>
+<script src="../../js/stats-owner.js?v=l028s5"></script>
+<!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
+<script src="../../js/pageview.js?v=l028s5" data-page="tool-doc-efp-manual"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaLiLib IME 使用説明書｜旬茶のMinecraftツール</title>
+<link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
+<link rel="stylesheet" href="docs.css?v=l028s5">
+<!-- このページは scripts/build-tool-docs.py が GitHub の malilibime/使用説明書.md から作ったもの。直接書き換えず、元の .md を直してから作り直す -->
+</head>
+<body>
+<!-- ツール一覧から新しいタブで開くので「閉じる」。閉じられない時はツール一覧へ移る -->
+<div class="topbar"><div class="wrap"><a class="js-close" href="../index.html?v=egcl46#mod">✕ このページを閉じる</a></div></div>
+<main class="wrap">
+  <p class="eyebrow">MaLiLib IME</p>
+  <h1>MaLiLib IME 使用説明書</h1>
+  <nav class="siblings"></nav>
+  <article class="doc">
+<h2>MaLiLib IME とは</h2>
+<p>MaLiLib IME は、<strong>Litematica・MiniHUD・Tweakeroo などの MaLiLib 系 MOD の入力欄で、日本語入力(IME)を使えるようにするアドオン MOD</strong> です。</p>
+<p>Minecraft 26.1 以降、バニラ(チャット欄など)では日本語入力に標準対応しました。しかし、MaLiLib 系 MOD の画面では、この仕組みがうまく働きません。そのため、次のような状態になっていました。</p>
+<ul><li>入力欄をクリックしても、日本語モードに切り替わらない</li><li>日本語モードにはなるが、変換中の文字が表示されず、確定するまで何を打っているか分からない</li></ul>
+<p>MaLiLib IME を入れると、MaLiLib 系 MOD の入力欄でも、チャット欄と同じように日本語を入力できるようになります。</p>
+<p>このMODは単体では何もしません。<strong>Litematica などの MaLiLib 系 MOD と一緒に入れて使う「アドオン」</strong> です。</p>
+<h2>動作環境</h2>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>Minecraft</td><td>26.2 / 26.3(1つの jar で両方に対応)</td></tr><tr><td>MOD ローダー</td><td>Fabric Loader 0.18.0 以上</td></tr><tr><td>前提 MOD</td><td>MaLiLib(と、Litematica などの MaLiLib 系 MOD)</td></tr><tr><td>Fabric API</td><td>不要</td></tr><tr><td>導入場所</td><td>クライアント(自分の PC)のみ。サーバーへの導入は不要です</td></tr><tr><td>動作確認済み(26.3)</td><td>Windows / Litematica 0.29.0・MaLiLib 0.30.1・MiniHUD 0.41.1</td></tr><tr><td>動作確認済み(26.2)</td><td>Windows / Litematica 0.28.7・MaLiLib 0.29.6・MiniHUD 0.40.7</td></tr></tbody></table></div>
+<h2>ダウンロード</h2>
+<ol><li><a href="../index.html?v=l028s5">GitHub Releases</a> を開きます。</li><li>「MaLiLib IME」のリリースを探し、<code>malilibime-(バージョン).jar</code> をダウンロードします。</li></ol>
+<h2>導入方法</h2>
+<p>ダウンロードした jar ファイルを、<strong>Litematica や MaLiLib の jar が入っているのと同じ <code>mods</code> フォルダ</strong> に置いてください。</p>
+<h3>Prism Launcher の場合</h3>
+<ol><li>使っているインスタンスを選び、「編集」を開きます。</li><li>左側の「MOD」を選びます。</li><li>ダウンロードした jar ファイルを、MOD 一覧にドラッグ&amp;ドロップします。</li></ol>
+<p>「フォルダを開く」から <code>minecraft\mods</code> フォルダを開いて、直接コピーしても大丈夫です。</p>
+<h3>公式ランチャーの場合</h3>
+<ol><li>Windows のエクスプローラーのアドレス欄に <code>%appdata%\.minecraft\mods</code> と入力して開きます。</li><li>ダウンロードした jar ファイルを、そのフォルダにコピーします。</li></ol>
+<h3>導入できたかの確認</h3>
+<p>Mod Menu を入れている場合は、タイトル画面の「MOD」一覧に「MaLiLib IME」が表示されていれば導入できています。</p>
+<h2>使い方</h2>
+<p><strong>特別な設定や操作は必要ありません。</strong> 導入するだけで有効になります。</p>
+<ol><li>Litematica などの画面で、入力欄をクリックします(図面の保存画面のように、最初から入力欄が選ばれている画面もあります)。</li><li>「半角/全角」キーで日本語モードに切り替えて、文字を入力します。</li><li>変換中の文字は、入力欄のすぐ下に緑の枠で表示されます。変換候補は Windows の IME のウィンドウに表示されます。</li><li>Enter で確定すると、入力欄に文字が入ります。</li></ol>
+<p>使える画面の例です。</p>
+<ul><li>Litematica:図面の保存画面、領域エディタの名前欄、各種設定画面</li><li>MiniHUD / Tweakeroo:設定画面の入力欄</li></ul>
+<h2>よくある質問</h2>
+<h3>日本語が入力できない・変換中の文字が表示されない</h3>
+<p>次の点を確認してください。</p>
+<ul><li>MaLiLib IME の jar が、MaLiLib と同じ <code>mods</code> フォルダに入っているか</li><li>Minecraft のバージョンが 26.2 または 26.3 か</li><li>CocoaInput や IMBlocker など、ほかの日本語入力系 MOD を一緒に入れていないか(併用は動作未確認です)</li></ul>
+<h3>バニラのチャット欄や看板に影響はありますか?</h3>
+<p>ありません。MaLiLib IME が手を加えるのは MaLiLib 系 MOD の入力欄だけで、バニラの入力欄の動作は変えていません。</p>
+<h3>サーバーに入れる必要はありますか?</h3>
+<p>ありません。自分の PC(クライアント)に入れるだけで使えます。</p>
+<h3>Mac や Linux でも使えますか?</h3>
+<p>動作確認は Windows のみです。Mac はバニラ側が IME に対応していますが、このMODでの動作は未確認です。Linux はバニラ側の IME 表示が現時点で未対応のため、効果がありません。</p>
+<h2>更新方法</h2>
+<p><code>mods</code> フォルダにある古い <code>malilibime-(バージョン).jar</code> を削除してから、新しい jar を入れてください。古い jar と新しい jar を両方入れたままにしないよう注意してください。</p>
+<h2>削除方法</h2>
+<p><code>mods</code> フォルダから <code>malilibime-(バージョン).jar</code> を削除するだけです。設定ファイルなどは作らないので、ほかに消すものはありません。</p>
+  </article>
+</main>
+<footer class="wrap">
+  <a class="js-close" href="../index.html?v=egcl46#mod">✕ このページを閉じる</a>
+  <p class="dev">開発者の方へ：<a href="https://github.com/SHUN-CHACHA/minecraft-tools/blob/main/malilibime/%E4%BD%BF%E7%94%A8%E8%AA%AC%E6%98%8E%E6%9B%B8.md" target="_blank" rel="noopener noreferrer">元の説明書（GitHub）</a></p>
+</footer>
+<script>
+// 「✕ このページを閉じる」：タブを閉じる。閉じられない時（このページを直接開いた時など）はツール一覧へ移る
+document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const href = e.currentTarget.href;
+    window.close();
+    setTimeout(() => { if (!window.closed) location.href = href; }, 300);
+}));
+</script>
+<script src="../../js/stats-owner.js?v=l028s5"></script>
+<!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
+<script src="../../js/pageview.js?v=l028s5" data-page="tool-doc-malilibime-manual"></script>
+</body>
+</html>

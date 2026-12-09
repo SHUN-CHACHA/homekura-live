@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeadFirework (Paper版) 使用説明書｜旬茶のMinecraftツール</title>
+<link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
+<link rel="stylesheet" href="docs.css?v=l028s5">
+<!-- このページは scripts/build-tool-docs.py が GitHub の headfirework-paper/docs/HeadFireworkPaper_使用説明書_JP.md から作ったもの。直接書き換えず、元の .md を直してから作り直す -->
+</head>
+<body>
+<!-- ツール一覧から新しいタブで開くので「閉じる」。閉じられない時はツール一覧へ移る -->
+<div class="topbar"><div class="wrap"><a class="js-close" href="../index.html?v=egcl46#plugin">✕ このページを閉じる</a></div></div>
+<main class="wrap">
+  <p class="eyebrow">HeadFirework Paper</p>
+  <h1>HeadFirework (Paper版) 使用説明書</h1>
+  <nav class="siblings"><span class="on">HeadFirework (Paper版) 使用説明書</span><a href="headfirework-paper-recipes.html?v=l028s5">HeadFirework クラフトレシピ集</a></nav>
+  <article class="doc">
+<figure><img src="img/headfirework-paper/demo.gif?v=l028s5" alt="デモ" loading="lazy"></figure>
+<p>火薬・染料・プレイヤーヘッドから専用の花火の星を作り、打ち上げると爆発の瞬間にそのプレイヤーの顔が浮かび上がる演出を追加するPaperプラグインです。</p>
+<h2>導入方法</h2>
+<ul><li>サーバーの<code>plugins</code>フォルダに<code>headfirework-paper-*.jar</code>を入れて再起動するだけです</li><li><strong>プレイヤー側(クライアント)への導入は不要</strong>です。バニラクライアントのままで見た目・演出が反映されます</li><li>対応バージョン: Minecraft 26.2 / 26.3(26.3はPaperMCの正式ビルド公開待ちのため実機未確認) / Paper</li></ul>
+<h2>表示言語について(日本語/English)</h2>
+<p>コマンドの応答・GUI(<code>/headfirework gui</code>、<code>/headfirework mygui</code>)・起動時の更新通知は、プレイヤーのMinecraftクライアントの言語設定に応じて自動的に日本語/英語が切り替わります。手動で切り替えるコマンドはありません。</p>
+<ul><li>日本語クライアント → 日本語表示、それ以外(英語を含む)のクライアント → 英語表示</li><li>クラフトして作った花火の星・ロケットのアイテム名だけは例外で、<strong>クラフトした本人のクライアント言語</strong>で名前が決まります(アイテムの性質上、見る人ごとに切り替えることができないため)。あとから別の言語設定の人がそのアイテムを見ても、クラフトした人の言語のまま表示されます</li><li>言語を切り替えた場合、GUIはすでに開いている画面には反映されません。一度閉じてコマンドを実行し直してください</li></ul>
+<h2>クラフト方法</h2>
+<h3>1. 専用の花火の星を作る</h3>
+<p>クラフト台に以下を置きます。</p>
+<div class="table-wrap"><table><thead><tr><th>材料</th><th>個数</th><th>役割</th></tr></thead><tbody><tr><td>火薬</td><td>1個</td><td>必須</td></tr><tr><td>染料</td><td>1個以上(複数色可)</td><td>爆発の色。複数色置くと多色の花火になります</td></tr><tr><td>プレイヤーヘッド(所有者情報付き)</td><td>1個以上(同じプレイヤーのみ)</td><td>誰の顔が表示されるかを決めます。<strong>消費されません</strong>(クラフト後もそのまま手元に残ります)</td></tr></tbody></table></div>
+<p>さらに、以下のいずれか1個を追加すると爆発の形状を変えられます(省略すると小玉になります)。</p>
+<div class="table-wrap"><table><thead><tr><th>追加材料</th><th>形状</th></tr></thead><tbody><tr><td>(なし)</td><td>小玉</td></tr><tr><td>ファイヤーチャージ</td><td>大玉</td></tr><tr><td>羽根</td><td>星形</td></tr><tr><td>金塊</td><td>バースト</td></tr></tbody></table></div>
+<p>演出用の追加材料(任意、各0〜1個):</p>
+<ul><li>ダイヤモンド1個 → キラキラ演出</li><li>蓄光石(グロウストーンダスト)1個 → トレイル(尾)演出</li></ul>
+<p>異なるプレイヤーの頭を同時に置いた場合や、対応外のアイテムが混ざっている場合は成立しません。</p>
+<h3>2. ロケットに仕立てる</h3>
+<p>クラフト台に以下を置きます。</p>
+<div class="table-wrap"><table><thead><tr><th>材料</th><th>個数</th></tr></thead><tbody><tr><td>作った星</td><td>1個以上(複数プレイヤー分の星を混ぜてもOK)</td></tr><tr><td>紙</td><td>星と同じ個数</td></tr><tr><td>火薬</td><td>1〜3個(個数で飛翔時間が変わります)</td></tr></tbody></table></div>
+<p>星N個から、ロケットが<strong>3×N個</strong>できます。複数プレイヤーの星をまとめて入れると、1回の打ち上げで複数人の顔を同時に表示できます。</p>
+<h2>打ち上げ後の演出</h2>
+<p>ロケットを打ち上げて爆発すると、関わったプレイヤーの顔が爆発地点にその場に出現します。</p>
+<ul><li>小さい状態から目標サイズまで拡大 → そのまま維持 → 縮小しながらフェードアウト、という流れで約3秒間表示されます(デフォルト値。設定変更可)</li><li>複数人分の顔がある場合は、横に並んで表示されます</li><li>顔の正面が向く方角(北/東/南/西)は設定で変更できます</li></ul>
+<h2>自分の花火の顔の向きを設定する(参加者向け)</h2>
+<p>管理者でなくても、自分が作った花火に映る自分の顔の向きを個別に設定できます。</p>
+<pre><code>/headfirework myface &lt;north|south|east|west&gt;  … 自分の花火の顔の向きを設定
+/headfirework myface show                     … 現在の自分の設定を確認
+/headfirework myface reset                    … 個人設定を削除し、サーバーの既定値に戻す
+/headfirework mygui                           … 同じ設定をGUI(チェスト画面)で行う</code></pre>
+<ul><li>誰でも使えます(管理者権限は不要です)</li><li>設定すると、<strong>自分の頭を使って作った花火が爆発したとき</strong>、誰が打ち上げたかに関わらず、自分が設定した方向で顔が表示されます(見る側が何か設定する必要はありません)</li><li>反映されるのは「爆発した瞬間の、その時点でのあなたの設定」です。以前と違う設定に変えてから打ち上げれば、以前作ってストックしてあった花火でも新しい設定の向きになります</li><li>複数人の星を1本のロケットにまとめて同時に打ち上げた場合も、それぞれの顔がそれぞれの持ち主の設定通りの向きで表示されます(顔を並べる位置自体はサーバーの既定の向きを基準に揃えられます)</li><li>個人設定をしていない場合は、サーバー全体の既定値(下記の管理者設定)がそのまま使われます</li></ul>
+<h2>設定変更(サーバー管理者向け)</h2>
+<p>サーバー全体のデフォルト設定の変更には<code>headfirework.admin</code>権限(デフォルトではオペレーター)が必要です。</p>
+<h3>コマンドで変更する</h3>
+<pre><code>/headfirework config scale &lt;形状&gt; &lt;値&gt;          … 表示サイズ(形状: small_ball, large_ball, star, creeper, burst)
+/headfirework config display_duration &lt;tick数&gt;  … 表示時間の合計
+/headfirework config animation_duration &lt;tick数&gt; … 拡大にかける時間
+/headfirework config fade_duration &lt;tick数&gt;     … フェードアウトにかける時間
+/headfirework config facing &lt;north|south|east|west&gt; … 顔が向く方角
+/headfirework config update_check &lt;on|off&gt;      … 起動時の更新チェックの有効/無効(デフォルト: on)
+/headfirework config show                       … 現在の設定値を一覧表示</code></pre>
+<p>値を省略すると、その項目だけデフォルト値に戻せます(例: <code>/headfirework config scale large_ball</code>)。20tick=1秒です。</p>
+<h3>GUIで変更する</h3>
+<pre><code>/headfirework gui</code></pre>
+<p>チェストGUIが開き、各項目を−/+ボタンで調整できます。項目ごとに個別のリセットボタンがあり、顔の向きはコンパスアイテムのクリックで循環切り替えができます。<strong>拡大アニメーション時間(animation_duration)と更新チェック(update_check)はGUIには無いため、コマンドで変更してください。</strong></p>
+<h3>起動時の更新チェック</h3>
+<p>サーバー起動時に、GitHub上のリリース一覧を自動的に確認し、Paper版(<code>headfirework-paper-v*</code>)の新しいバージョンが公開されていないかをチェックします。</p>
+<ul><li>新しいバージョンが見つかった場合、サーバーコンソールにログが表示されます</li><li>さらに、<code>headfirework.admin</code>権限を持つプレイヤー(オペレーター)がサーバーに参加すると、チャットでも「新しいバージョンが公開されています」という通知とダウンロードリンクが表示されます(通知文はそのプレイヤーの言語設定に従います)</li><li>チェックはサーバー起動時に1回だけ、非同期(裏側)で行われるため、サーバーの起動や動作が遅くなることはありません</li><li>チェックが完了する前にOPが参加した場合、その回の参加時には通知は表示されません(再起動不要。次回チェック完了後の参加時から通知されます)</li><li>不要な場合は <code>/headfirework config update_check off</code> で無効にできます(デフォルトはon)。変更は次回のサーバー起動時から反映されます</li></ul>
+<h3>デバッグ用コマンド</h3>
+<pre><code>/headfirework testhead &lt;pitch&gt; &lt;roll&gt; &lt;yaw&gt;</code></pre>
+<p>目の前に指定した角度で頭を1つ出せます(5秒で自動消滅)。通常のプレイでは使いません。</p>
+<h2>既知の制限</h2>
+<ul><li>顔のフェードアウトは、標準機能では半透明化ができないため「縮小して消える」演出で代用しています</li><li>マルチサーバー環境での動作確認はまだ行われていません</li></ul>
+  </article>
+</main>
+<footer class="wrap">
+  <a class="js-close" href="../index.html?v=egcl46#plugin">✕ このページを閉じる</a>
+  <p class="dev">開発者の方へ：<a href="https://github.com/SHUN-CHACHA/minecraft-tools/blob/main/headfirework-paper/docs/HeadFireworkPaper_%E4%BD%BF%E7%94%A8%E8%AA%AC%E6%98%8E%E6%9B%B8_JP.md" target="_blank" rel="noopener noreferrer">元の説明書（GitHub）</a></p>
+</footer>
+<script>
+// 「✕ このページを閉じる」：タブを閉じる。閉じられない時（このページを直接開いた時など）はツール一覧へ移る
+document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const href = e.currentTarget.href;
+    window.close();
+    setTimeout(() => { if (!window.closed) location.href = href; }, 300);
+}));
+</script>
+<script src="../../js/stats-owner.js?v=l028s5"></script>
+<!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
+<script src="../../js/pageview.js?v=l028s5" data-page="tool-doc-headfirework-paper-manual"></script>
+</body>
+</html>
