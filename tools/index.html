@@ -22,57 +22,63 @@
   ==========================================================
 -->
 <style>
+  /* 明るい緑のカード風（OreHighlighter の使用マニュアル「まずはここから」と同じ見た目） */
   :root {
-    --stone-dark: #14171b;
-    --stone-mid: #1d2126;
-    --stone-panel: #22262c;
-    --stone-line: #343a42;
-    --diamond: #5fe3e0;
-    --emerald: #4ddb8a;
-    --gold: #f0b93d;
-    --redstone: #e0524f;
-    --amethyst: #a06bf0;
-    --text: #eef1f4;
-    --text-dim: #9aa3ac;
+    --page: #f3f7f4;
+    --band: #e9f3ec;
+    --card: #ffffff;
+    --line: #d7e6dc;
+    --green: #2f9e5b;
+    --green-dark: #1f7a45;
+    --green-light: #eaf6ee;
+    --blue: #2f77d8;
+    --gold: #e0a92f;
+    --purple: #8a5bd6;
+    --text: #23272f;
+    --muted: #5f6b76;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--stone-dark);
+    background: var(--page);
     color: var(--text);
     font-family: "Noto Sans JP", sans-serif;
     line-height: 1.8;
   }
   .pixel { font-family: "Press Start 2P", monospace; }
-  a { color: var(--diamond); }
+  a { color: var(--green-dark); }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
   /* ---------- 上部 ---------- */
   .topbar { padding: 16px 0 0; }
-  .topbar a { color: var(--text-dim); font-size: 15px; text-decoration: none; }
-  .topbar a:hover { color: var(--diamond); }
+  .topbar a { color: var(--muted); font-size: 15px; text-decoration: none; }
+  .topbar a:hover { color: var(--green-dark); }
 
-  .hero { padding: 40px 0 34px; text-align: center; border-bottom: 1px solid var(--stone-line); }
+  .hero {
+    padding: 40px 0 36px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--page) 0%, var(--band) 100%);
+    border-bottom: 1px solid var(--line);
+  }
   .eyebrow {
     display: inline-block;
     font-size: 11px;
     letter-spacing: 0.08em;
-    color: var(--gold);
-    background: rgba(240,185,61,0.1);
-    border: 1px solid rgba(240,185,61,0.35);
+    color: #8a6100;
+    background: #fff4d6;
+    border: 1px solid #f0d48a;
     padding: 6px 12px;
-    border-radius: 3px;
+    border-radius: 20px;
     margin-bottom: 18px;
   }
   .hero h1 {
-    font-size: clamp(22px, 4.6vw, 36px);
-    margin: 0 0 14px;
-    color: var(--diamond);
-    text-shadow: 0 0 16px rgba(95,227,224,0.4);
+    font-size: clamp(24px, 4.6vw, 38px);
+    margin: 0 0 12px;
+    color: var(--green-dark);
     line-height: 1.4;
   }
-  .hero p { margin: 0 auto; max-width: 620px; font-size: 16px; color: var(--text-dim); }
+  .hero p { margin: 0 auto; max-width: 640px; font-size: 16px; color: var(--muted); }
 
   /* ---------- 「どれを選べばいい？」 ---------- */
   .guide {
@@ -83,52 +89,63 @@
   }
   .guide a {
     display: block;
-    background: var(--stone-panel);
-    border: 1px solid var(--stone-line);
-    border-radius: 6px;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 12px;
     padding: 14px 16px;
     text-decoration: none;
     color: var(--text);
     font-size: 15px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     transition: border-color .12s, transform .12s;
   }
-  .guide a:hover { border-color: var(--diamond); transform: translateY(-2px); }
-  .guide .q { display: block; font-weight: 700; margin-bottom: 2px; }
-  .guide .ans { color: var(--text-dim); font-size: 14px; }
+  .guide a:hover { border-color: var(--green); transform: translateY(-2px); }
+  .guide .q { display: block; font-weight: 700; margin-bottom: 2px; font-size: 16px; }
+  .guide .ans { color: var(--green-dark); font-size: 14px; font-weight: 700; }
 
   /* ---------- 区分 ---------- */
   section { padding: 44px 0 10px; }
-  .cat-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
-  .cat-head h2 { font-size: 22px; margin: 0; }
-  .cat-tag { font-size: 11px; color: #0c2726; padding: 3px 8px; border-radius: 3px; font-weight: 700; }
-  .cat-lead { color: var(--text-dim); font-size: 15px; margin: 0 0 20px; }
-  .tag-app { background: var(--diamond); }
-  .tag-mod { background: var(--emerald); }
-  .tag-plugin { background: var(--gold); }
+  .cat-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .cat-head h2 {
+    font-size: 22px;
+    margin: 0;
+    color: var(--green-dark);
+    border-left: 6px solid var(--green);
+    padding-left: 12px;
+    line-height: 1.4;
+  }
+  .cat-tag { font-size: 11px; color: #fff; padding: 3px 10px; border-radius: 20px; font-weight: 700; }
+  .cat-lead { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
+  .tag-app { background: var(--blue); }
+  .tag-mod { background: var(--green); }
+  .tag-plugin { background: var(--gold); color: #3d2a00; }
 
   /* ---------- ツールのカード ---------- */
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
   .card {
-    background: var(--stone-panel);
-    border: 1px solid var(--stone-line);
-    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
     padding: 22px;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
   }
   .card-head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
   .card-icon {
     width: 56px; height: 56px;
-    border-radius: 6px;
+    border-radius: 10px;
     flex-shrink: 0;
     image-rendering: pixelated;
-    background: #2b3037;
+    background: var(--green-light);
+    border: 1px solid var(--line);
     display: flex; align-items: center; justify-content: center;
     font-size: 28px;
   }
   .card h3 { font-size: 19px; margin: 0; line-height: 1.4; }
-  .card .kind { font-size: 12px; color: var(--text-dim); }
-  .card .desc { font-size: 15px; color: var(--text-dim); margin: 0 0 14px; }
+  .card .kind { font-size: 12px; color: var(--muted); }
+  .card .desc { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
   .card .desc b { color: var(--text); }
 
   .versions { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -137,60 +154,65 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    background: #1a1e23;
-    border: 1px solid var(--stone-line);
-    border-radius: 5px;
+    background: #f6faf7;
+    border: 1px solid var(--line);
+    border-radius: 10px;
     padding: 8px 10px 8px 12px;
     font-size: 14px;
   }
-  .versions .mc { color: var(--text-dim); }
+  .versions .mc { color: var(--muted); }
   .versions .mc b { color: var(--text); font-size: 15px; }
-  .beta { font-size: 11px; background: var(--amethyst); color: #fff; padding: 1px 6px; border-radius: 8px; margin-left: 4px; font-weight: 700; }
+  .beta { font-size: 11px; background: var(--purple); color: #fff; padding: 1px 6px; border-radius: 8px; margin-left: 4px; font-weight: 700; }
 
   .dl {
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--emerald);
-    color: #0b2a18;
+    background: var(--green);
+    color: #fff;
     font-weight: 700;
     font-size: 14px;
-    padding: 7px 12px;
-    border-radius: 4px;
+    padding: 7px 14px;
+    border-radius: 8px;
     text-decoration: none;
     white-space: nowrap;
     transition: transform .12s, box-shadow .12s;
   }
-  .dl:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(77,219,138,.35); }
-  .dl.big { font-size: 16px; padding: 11px 18px; background: var(--diamond); color: #0c2726; }
-  .dl.big:hover { box-shadow: 0 6px 16px rgba(95,227,224,.35); }
+  .dl:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(47,158,91,.35); }
+  .dl.big { font-size: 16px; padding: 11px 18px; }
 
   .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; padding-top: 4px; }
-  .links a { color: var(--text-dim); text-decoration: none; border-bottom: 1px dotted var(--stone-line); }
-  .links a:hover { color: var(--diamond); border-color: var(--diamond); }
+  .links a { color: var(--green-dark); text-decoration: none; border-bottom: 1px dotted var(--green); font-weight: 500; }
+  .links a:hover { color: var(--green); border-bottom-style: solid; }
   .links .doc::before { content: "📖 "; } /* 説明書はサイト内のページ（tools/docs/。scripts/build-tool-docs.py で GitHub の .md から作る） */
 
   /* ---------- 導入のしかた ---------- */
   .howto {
     margin-top: 44px;
-    background: var(--stone-mid);
-    border-top: 1px solid var(--stone-line);
-    border-bottom: 1px solid var(--stone-line);
+    background: var(--band);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
     padding: 40px 0;
   }
-  .howto h2 { font-size: 20px; margin: 0 0 16px; }
+  .howto h2 {
+    font-size: 20px;
+    margin: 0 0 16px;
+    color: var(--green-dark);
+    border-left: 6px solid var(--green);
+    padding-left: 12px;
+  }
   .howto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-  .howto-box { background: var(--stone-panel); border: 1px solid var(--stone-line); border-radius: 6px; padding: 18px 20px; }
+  .howto-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
   .howto-box h3 { font-size: 16px; margin: 0 0 8px; }
-  .howto-box ol { margin: 0; padding-left: 20px; font-size: 15px; color: var(--text-dim); }
+  .howto-box ol { margin: 0; padding-left: 20px; font-size: 15px; color: var(--muted); }
   .howto-box li { margin: 4px 0; }
   .howto-box li b { color: var(--text); }
-  .howto-box code { background: #1a1e23; padding: 1px 5px; border-radius: 3px; color: var(--text); font-size: 14px; }
+  .howto-box code { background: #eef1f5; padding: 1px 5px; border-radius: 4px; color: var(--text); font-size: 14px; }
 
-  footer { padding: 36px 0 56px; text-align: center; color: var(--text-dim); font-size: 14px; }
-  footer a { color: var(--text-dim); }
-  footer .home { display: inline-block; color: var(--diamond); font-weight: 700; font-size: 15px; text-decoration: none; margin-bottom: 14px; }
+  footer { padding: 36px 0 56px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); }
+  footer .home { display: inline-block; color: var(--green-dark); font-weight: 700; font-size: 15px; text-decoration: none; margin-bottom: 14px; }
 
   @media (max-width: 420px) {
     .cards { grid-template-columns: 1fr; }
@@ -206,7 +228,7 @@
 <body>
 
 <!-- トップページから新しいタブで開くので「閉じる」。閉じられなかった時（ブラウザが許さない時）はトップページへ移る -->
-<div class="topbar"><div class="wrap"><a class="js-close" href="../index.html?v=h2x5dm">✕ このページを閉じる</a></div></div>
+<div class="topbar"><div class="wrap"><a class="js-close" href="../index.html?v=tmyxpr">✕ このページを閉じる</a></div></div>
 
 <header class="hero">
   <div class="wrap">
@@ -232,7 +254,7 @@
     <div class="cards">
       <article class="card">
         <div class="card-head">
-          <img class="card-icon" src="ore-highlighter/img/demo_rainbow.gif?v=h2x5dm" alt="" width="56" height="56">
+          <img class="card-icon" src="ore-highlighter/img/demo_rainbow.gif?v=tmyxpr" alt="" width="56" height="56">
           <div><h3>OreHighlighter</h3><span class="kind">鉱石視認性向上ツール／Windows</span></div>
         </div>
         <p class="desc">ダイヤ鉱石などが<b>虹色や枠線で光って見えるリソースパック</b>を、画面の操作だけで作れます。鉱石と光り方を選ぶだけの「かんたんモード」つき。体力・満腹度・防具・酸素・照準アイコンのドット絵編集も。</p>
@@ -241,8 +263,8 @@
             <a class="dl" href="ore-highlighter/index.html?v=6p37zj#download">⬇ ダウンロードへ</a></li>
         </ul>
         <div class="links">
-          <a href="ore-highlighter/index.html?v=h2x5dm">紹介ページ</a>
-          <a href="ore-highlighter/使用マニュアル.html?v=h2x5dm">使用マニュアル</a>
+          <a href="ore-highlighter/index.html?v=tmyxpr">紹介ページ</a>
+          <a href="ore-highlighter/使用マニュアル.html?v=tmyxpr">使用マニュアル</a>
         </div>
       </article>
     </div>
@@ -256,7 +278,7 @@
 
       <article class="card">
         <div class="card-head">
-          <img class="card-icon" src="img/headfirework.png?v=h2x5dm" alt="" width="56" height="56">
+          <img class="card-icon" src="img/headfirework.png?v=tmyxpr" alt="" width="56" height="56">
           <div><h3>HeadFirework</h3><span class="kind">MOD（Fabric）</span></div>
         </div>
         <p class="desc">火薬＋染料＋<b>プレイヤーの頭</b>で専用の花火を作れます。打ち上げると、爆発の瞬間にその人の顔が夜空に浮かびます。マルチでも動きます。</p>
@@ -270,14 +292,14 @@
         </ul>
         <div class="links">
           <a href="https://modrinth.com/project/headfirework-mod" target="_blank" rel="noopener noreferrer">Modrinth でも配布中</a>
-          <a class="doc" href="docs/headfirework-manual.html?v=h2x5dm" target="_blank" rel="noopener">使用説明書</a>
-          <a class="doc" href="docs/headfirework-recipes.html?v=h2x5dm" target="_blank" rel="noopener">クラフトレシピ集</a>
+          <a class="doc" href="docs/headfirework-manual.html?v=tmyxpr" target="_blank" rel="noopener">使用説明書</a>
+          <a class="doc" href="docs/headfirework-recipes.html?v=tmyxpr" target="_blank" rel="noopener">クラフトレシピ集</a>
         </div>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <img class="card-icon" src="img/malilibime.png?v=h2x5dm" alt="" width="56" height="56">
+          <img class="card-icon" src="img/malilibime.png?v=tmyxpr" alt="" width="56" height="56">
           <div><h3>MaLiLib IME</h3><span class="kind">MOD（Fabric）／MaLiLibのアドオン</span></div>
         </div>
         <p class="desc">Litematica・MiniHUD・Tweakeroo など<b>MaLiLib系MODの入力欄で日本語入力</b>ができるようにします。「日本語に切り替わらない」「変換中の文字が見えない」を解消します。</p>
@@ -288,13 +310,13 @@
         <p class="desc" style="font-size:14px; margin-top:-6px;">前提MOD：Fabric Loader ／ MaLiLib</p>
         <div class="links">
           <a href="https://modrinth.com/project/malilib-ime" target="_blank" rel="noopener noreferrer">Modrinth でも配布中</a>
-          <a class="doc" href="docs/malilibime-manual.html?v=h2x5dm" target="_blank" rel="noopener">使用説明書</a>
+          <a class="doc" href="docs/malilibime-manual.html?v=tmyxpr" target="_blank" rel="noopener">使用説明書</a>
         </div>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <img class="card-icon" src="img/gamepadlite.png?v=h2x5dm" alt="" width="56" height="56">
+          <img class="card-icon" src="img/gamepadlite.png?v=tmyxpr" alt="" width="56" height="56">
           <div><h3>Gamepad Lite</h3><span class="kind">MOD（Fabric）</span></div>
         </div>
         <p class="desc"><b>ゲームコントローラーでマイクラを遊べる</b>ようにします。移動・視点・ジャンプ・攻撃・ホットバー切り替えなどに対応。コントローラー対応の定番MODが26.3に対応するまでのつなぎです。</p>
@@ -316,7 +338,7 @@
 
       <article class="card">
         <div class="card-head">
-          <img class="card-icon" src="img/headfirework.png?v=h2x5dm" alt="" width="56" height="56">
+          <img class="card-icon" src="img/headfirework.png?v=tmyxpr" alt="" width="56" height="56">
           <div><h3>HeadFirework Paper</h3><span class="kind">プラグイン（Paper）</span></div>
         </div>
         <p class="desc">HeadFirework のサーバー版。顔が浮かぶ花火を、サーバーに入れるだけで全員が楽しめます。画面の言葉は参加者のゲームの言語（日本語／英語）に自動で合わせます。</p>
@@ -328,8 +350,8 @@
         </ul>
         <div class="links">
           <a href="https://modrinth.com/project/headfirework-paper" target="_blank" rel="noopener noreferrer">Modrinth でも配布中</a>
-          <a class="doc" href="docs/headfirework-paper-manual.html?v=h2x5dm" target="_blank" rel="noopener">使用説明書</a>
-          <a class="doc" href="docs/headfirework-paper-recipes.html?v=h2x5dm" target="_blank" rel="noopener">クラフトレシピ集</a>
+          <a class="doc" href="docs/headfirework-paper-manual.html?v=tmyxpr" target="_blank" rel="noopener">使用説明書</a>
+          <a class="doc" href="docs/headfirework-paper-recipes.html?v=tmyxpr" target="_blank" rel="noopener">クラフトレシピ集</a>
         </div>
       </article>
 
@@ -344,7 +366,7 @@
             <a class="dl" href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/download/efp-v1.0.0/efp-1.0.0.jar">⬇ jar</a></li>
         </ul>
         <div class="links">
-          <a class="doc" href="docs/efp-manual.html?v=h2x5dm" target="_blank" rel="noopener">使用説明書</a>
+          <a class="doc" href="docs/efp-manual.html?v=tmyxpr" target="_blank" rel="noopener">使用説明書</a>
         </div>
       </article>
 
@@ -379,7 +401,7 @@
 
 <footer>
   <div class="wrap">
-    <a class="home js-close" href="../index.html?v=h2x5dm">✕ このページを閉じる</a><br>
+    <a class="home js-close" href="../index.html?v=tmyxpr">✕ このページを閉じる</a><br>
     すべて MIT License（改変・再配布は自由です。著作権表示は残してください）<br>
     開発者の方へ：<a href="https://github.com/SHUN-CHACHA/minecraft-tools" target="_blank" rel="noopener noreferrer">ソースコード（GitHub）</a>
   </div>
@@ -394,8 +416,8 @@ document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', 
     setTimeout(() => { if (!window.closed) location.href = href; }, 300);
 }));
 </script>
-<script src="../js/stats-owner.js?v=h2x5dm"></script>
+<script src="../js/stats-owner.js?v=tmyxpr"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../js/pageview.js?v=h2x5dm" data-page="tools"></script>
+<script src="../js/pageview.js?v=tmyxpr" data-page="tools"></script>
 </body>
 </html>
