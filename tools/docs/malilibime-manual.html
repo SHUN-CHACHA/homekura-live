@@ -6,7 +6,7 @@
 <title>MaLiLib IME 使用説明書｜旬茶のMinecraftツール</title>
 <link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
-<link rel="stylesheet" href="docs.css?v=l7j4fq">
+<link rel="stylesheet" href="docs.css?v=i73ufg">
 <!-- このページは scripts/build-tool-docs.py が GitHub の malilibime/使用説明書.md から作ったもの。直接書き換えず、元の .md を直してから作り直す -->
 </head>
 <body>
@@ -24,9 +24,9 @@
 <p>MaLiLib IME を入れると、MaLiLib 系 MOD の入力欄でも、チャット欄と同じように日本語を入力できるようになります。</p>
 <p>このMODは単体では何もしません。<strong>Litematica などの MaLiLib 系 MOD と一緒に入れて使う「アドオン」</strong> です。</p>
 <h2>動作環境</h2>
-<div class="table-wrap"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>Minecraft</td><td>26.2 / 26.3(1つの jar で両方に対応)</td></tr><tr><td>MOD ローダー</td><td>Fabric Loader 0.18.0 以上</td></tr><tr><td>前提 MOD</td><td>MaLiLib(と、Litematica などの MaLiLib 系 MOD)</td></tr><tr><td>Fabric API</td><td>不要</td></tr><tr><td>導入場所</td><td>クライアント(自分の PC)のみ。サーバーへの導入は不要です</td></tr><tr><td>動作確認済み(26.3)</td><td>Windows / Litematica 0.29.0・MaLiLib 0.30.1・MiniHUD 0.41.1</td></tr><tr><td>動作確認済み(26.2)</td><td>Windows / Litematica 0.28.7・MaLiLib 0.29.6・MiniHUD 0.40.7</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>Minecraft</td><td>26.4 は v1.2.0 / 26.2・26.3 は v1.1.1(1つの jar で両方に対応)</td></tr><tr><td>MOD ローダー</td><td>Fabric Loader 0.20.0 以上(v1.2.0)/ 0.18.0 以上(v1.1.1)</td></tr><tr><td>前提 MOD</td><td>MaLiLib(と、Litematica などの MaLiLib 系 MOD)</td></tr><tr><td>Fabric API</td><td>不要</td></tr><tr><td>導入場所</td><td>クライアント(自分の PC)のみ。サーバーへの導入は不要です</td></tr><tr><td>動作確認済み(26.4)</td><td>Windows / Litematica 0.30.0・MaLiLib 0.31.0・MiniHUD 0.42.0</td></tr><tr><td>動作確認済み(26.3)</td><td>Windows / Litematica 0.29.0・MaLiLib 0.30.1・MiniHUD 0.41.1</td></tr><tr><td>動作確認済み(26.2)</td><td>Windows / Litematica 0.28.7・MaLiLib 0.29.6・MiniHUD 0.40.7</td></tr></tbody></table></div>
 <h2>ダウンロード</h2>
-<ol><li><a href="../index.html?v=l7j4fq">GitHub Releases</a> を開きます。</li><li>「MaLiLib IME」のリリースを探し、<code>malilibime-(バージョン).jar</code> をダウンロードします。</li></ol>
+<ol><li><a href="../index.html?v=i73ufg">GitHub Releases</a> を開きます。</li><li>「MaLiLib IME」のリリースを探し、<code>malilibime-(バージョン).jar</code> をダウンロードします。</li></ol>
 <h2>導入方法</h2>
 <p>ダウンロードした jar ファイルを、<strong>Litematica や MaLiLib の jar が入っているのと同じ <code>mods</code> フォルダ</strong> に置いてください。</p>
 <h3>Prism Launcher の場合</h3>
@@ -44,7 +44,7 @@
 <h2>よくある質問</h2>
 <h3>日本語が入力できない・変換中の文字が表示されない</h3>
 <p>次の点を確認してください。</p>
-<ul><li>MaLiLib IME の jar が、MaLiLib と同じ <code>mods</code> フォルダに入っているか</li><li>Minecraft のバージョンが 26.2 または 26.3 か</li><li>CocoaInput や IMBlocker など、ほかの日本語入力系 MOD を一緒に入れていないか(併用は動作未確認です)</li></ul>
+<ul><li>MaLiLib IME の jar が、MaLiLib と同じ <code>mods</code> フォルダに入っているか</li><li>Minecraft のバージョンと MaLiLib IME のバージョンが合っているか(26.4 は v1.2.0、26.2・26.3 は v1.1.1)</li><li>CocoaInput や IMBlocker など、ほかの日本語入力系 MOD を一緒に入れていないか(併用は動作未確認です)</li></ul>
 <h3>バニラのチャット欄や看板に影響はありますか?</h3>
 <p>ありません。MaLiLib IME が手を加えるのは MaLiLib 系 MOD の入力欄だけで、バニラの入力欄の動作は変えていません。</p>
 <h3>サーバーに入れる必要はありますか?</h3>
@@ -70,8 +70,8 @@ document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', 
     setTimeout(() => { if (!window.closed) location.href = href; }, 300);
 }));
 </script>
-<script src="../../js/stats-owner.js?v=l7j4fq"></script>
+<script src="../../js/stats-owner.js?v=i73ufg"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../../js/pageview.js?v=l7j4fq" data-page="tool-doc-malilibime-manual"></script>
+<script src="../../js/pageview.js?v=i73ufg" data-page="tool-doc-malilibime-manual"></script>
 </body>
 </html>
