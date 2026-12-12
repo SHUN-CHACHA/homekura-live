@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>homeクラ合衆国Season3</title>
+<link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
+<link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
+<link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="homeクラ合衆国Season3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* 明るい緑のカード風（使用マニュアル「まずはここから」・ツール一覧と同じ見た目） */
+  :root {
+    --page: #f3f7f4;
+    --band: #e9f3ec;
+    --card: #ffffff;
+    --line: #d7e6dc;
+    --green: #2f9e5b;
+    --green-dark: #1f7a45;
+    --green-light: #eaf6ee;
+    --blue: #2f77d8;
+    --gold: #e0a92f;
+    --text: #23272f;
+    --muted: #5f6b76;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.85;
+  }
+  .pixel { font-family: "Press Start 2P", monospace; }
+  a { color: var(--green-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 一番上 ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffffff 0%, var(--band) 100%);
+    padding: 80px 0 64px;
+    border-bottom: 1px solid var(--line);
+  }
+  /* 背景の鉱石のマス（うすく） */
+  .ore-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 3px;
+    padding: 3px;
+    opacity: 0.35;
+    z-index: 0;
+  }
+  .cell { background: #e4ebe6; border: 1px solid #d5ddd8; border-radius: 3px; }
+  .cell.diamond  { background: #c9f1ef; }
+  .cell.emerald  { background: #c8efd6; }
+  .cell.gold     { background: #f7e3b0; }
+  .cell.redstone { background: #f5c9c8; }
+  .cell.highlight {
+    position: relative;
+    animation: pulse-glow 1.6s ease-in-out infinite;
+    border: 2px solid var(--green);
+    z-index: 1;
+  }
+  .cell.highlight::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 2px solid transparent;
+    border-image: linear-gradient(90deg, #ff5f5f, #f0b93d, #4ddb8a, #5fe3e0, #a06bf0, #ff5f5f) 1;
+    animation: spin-hue 3s linear infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 8px rgba(47,158,91,0.5); }
+    50%      { box-shadow: 0 0 18px rgba(47,158,91,0.9); }
+  }
+  @keyframes spin-hue {
+    0%   { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cell.highlight, .cell.highlight::after { animation: none; }
+  }
+  .hero-inner { position: relative; z-index: 2; text-align: center; }
+  /* 右上の英語の説明へのリンク */
+  .lang-switch {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 2;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-dark, #1f7a45);
+    background: #fff;
+    border: 1px solid #b9dcc5;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+  .lang-switch:hover { background: #eef7f1; }
+  .former-name { margin: -6px 0 14px; font-size: 13px; color: var(--muted, #6b7a70); }
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #8a6100;
+    background: #fff4d6;
+    border: 1px solid #f0d48a;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 52px);
+    margin: 0 0 18px;
+    color: var(--green-dark);
+    letter-spacing: 0.02em;
+  }
+  .hero p.tagline {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .hero p.promise {
+    font-size: clamp(17px, 2.6vw, 22px);
+    font-weight: 900;
+    margin: 0 0 12px;
+    color: var(--text);
+  }
+  .hero p.promise em {
+    font-style: normal;
+    color: #fff;
+    background: var(--green);
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 1.15em;
+    margin: 0 2px;
+  }
+  .hero p.sub {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 20px;
+  }
+  .hero-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 24px;
+    display: flex;
+    gap: 8px 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .hero-points li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 3px 12px;
+  }
+  .hero-points li::before { content: "✔ "; color: var(--green); font-weight: 700; }
+  .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(47,158,91,0.35); }
+  .btn-ghost { background: var(--card); color: var(--green-dark); border-color: var(--green); }
+  .btn-ghost:hover { transform: translateY(-2px); background: var(--green-light); }
+  .version-tag { font-size: 11px; opacity: 0.85; margin-left: 4px; }
+
+  /* ---------- 区切り ---------- */
+  section { padding: 64px 0; }
+  section.alt { background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 {
+    font-size: 24px;
+    margin: 0 0 8px;
+    color: var(--green-dark);
+    border-left: 6px solid var(--green);
+    padding-left: 12px;
+    line-height: 1.45;
+  }
+  h2 .accent { color: var(--green); }
+  .section-lead { color: var(--muted); margin: 0 0 32px; font-size: 15px; }
+
+  /* ---------- 4ステップ ---------- */
+  .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 18px 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .step-card .num {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: #fff;
+    background: var(--green);
+    border-radius: 50%;
+  }
+  .step-card h3 { font-size: 17px; margin: 0; line-height: 1.5; }
+  .step-card p { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .step-card .step-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #d7dde5;
+  }
+  .finish {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 28px;
+    align-items: center;
+    margin-top: 24px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  @media (max-width: 760px) { .finish { grid-template-columns: 1fr; } }
+  .finish h3 { margin: 0 0 8px; font-size: 20px; color: #fff; }
+  .finish p { margin: 0 0 10px; font-size: 15px; }
+  .finish p.small { font-size: 13px; opacity: 0.92; }
+  .finish a { color: #fff; font-weight: 700; }
+  .finish video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 3px solid rgba(255,255,255,0.85);
+    background: #000;
+  }
+  .finish figcaption { font-size: 12px; margin-top: 6px; opacity: 0.92; }
+  .demo-inline {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 22px;
+    margin-top: 20px;
+  }
+  .demo-inline img { width: 88px; height: 88px; border-radius: 8px; flex-shrink: 0; image-rendering: pixelated; }
+  .demo-inline p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* ---------- くわしく設定 ---------- */
+  .detail-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .detail-cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .detail-cards { grid-template-columns: 1fr; } }
+  a.detail-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.12s ease, transform 0.12s ease;
+  }
+  a.detail-card:hover { border-color: var(--green); transform: translateY(-2px); }
+  .detail-card .pic {
+    flex-shrink: 0;
+    width: 60px; height: 60px;
+    border-radius: 10px;
+    image-rendering: pixelated;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background: var(--green-light);
+    border: 1px solid var(--line);
+  }
+  .detail-card h3 { font-size: 15px; margin: 0 0 4px; line-height: 1.5; }
+  .detail-card p { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  .detail-card .more { font-size: 12px; color: var(--green-dark); font-weight: 700; }
+  .mode-note {
+    margin-top: 22px;
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--card);
+    border-left: 5px solid var(--green);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .mode-note b { color: var(--text); }
+  .sub-h { font-size: 19px; margin: 56px 0 6px; color: var(--green-dark); }
+
+  /* ---------- くわしく設定の画面 ---------- */
+  .shots { display: flex; flex-direction: column; gap: 36px; }
+  .shot-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .shot-row.reverse { grid-template-columns: 1fr 1.1fr; }
+  .shot-row.reverse .shot-text { order: 2; }
+  .shot-row img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #d7dde5;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+  .shot-text .tag {
+    display: inline-block;
+    color: #fff;
+    background: var(--blue);
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+  }
+  .shot-text h3 { margin: 8px 0 8px; font-size: 19px; }
+  .shot-text p { color: var(--muted); font-size: 14px; margin: 0; }
+  @media (max-width: 760px) {
+    .shot-row, .shot-row.reverse { grid-template-columns: 1fr; gap: 16px; }
+    .shot-row.reverse .shot-text { order: 0; }
+  }
+
+  /* ---------- よくある質問 ---------- */
+  .faq { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .faq details {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .faq details[open] { border-color: var(--green); }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+  .faq summary::marker { color: var(--green); }
+  .faq details p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+  .faq details p b { color: var(--text); }
+
+  /* ---------- ダウンロード ---------- */
+  .dl-panel {
+    background: var(--card);
+    border: 2px solid var(--green);
+    border-radius: 14px;
+    padding: 40px;
+    text-align: center;
+  }
+  .dl-panel h2 { margin-bottom: 6px; display: inline-block; text-align: left; }
+  .dl-meta {
+    display: flex;
+    justify-content: center;
+    gap: 10px 22px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 22px 0 30px;
+  }
+  .dl-meta b { color: var(--text); }
+  .dl-steps {
+    list-style: none;
+    margin: 34px auto 0;
+    padding: 0;
+    max-width: 620px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .dl-steps li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .dl-steps li b { color: var(--text); }
+  .step-num {
+    flex-shrink: 0;
+    width: 30px; height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    color: #fff;
+    background: var(--green);
+    border-radius: 50%;
+    margin-top: 1px;
+  }
+  .dl-advanced {
+    max-width: 620px;
+    margin: 26px auto 0;
+    text-align: left;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .dl-advanced summary { cursor: pointer; }
+  .dl-advanced p { margin: 10px 0 0; line-height: 1.9; }
+  .dl-advanced code { word-break: break-all; color: var(--text); font-size: 11px; }
+
+  /* ---------- 更新履歴 ---------- */
+  .changelog { max-width: 720px; margin: 0 auto; }
+  .changelog-entry {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .changelog-entry.latest { border: 2px solid var(--green); }
+  .changelog-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .changelog-version { font-family: "Press Start 2P", monospace; font-size: 12px; color: var(--green-dark); }
+  .changelog-badge {
+    font-size: 11px;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+  .changelog-entry ul { margin: 0; padding-left: 20px; }
+  .changelog-entry li { font-size: 13px; color: var(--muted); margin: 4px 0; }
+  .changelog-entry li b { color: var(--text); }
+  .older-log summary {
+    cursor: pointer;
+    text-align: center;
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 14px;
+    margin: 6px 0 16px;
+  }
+
+  /* ---------- 一番下 ---------- */
+  footer {
+    padding: 40px 0 60px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  footer a { color: var(--muted); text-decoration: underline; }
+  footer .back-to-tools {
+    display: inline-block;
+    color: var(--green-dark);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  footer .back-to-tools:hover { text-decoration: underline; }
+  footer .license-badge {
+    display: inline-block;
+    font-size: 11px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 560px) {
+    section { padding: 44px 0; }
+    .dl-panel { padding: 26px 18px; }
+    .hero { padding: 56px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="ore-grid">
+      <div class="cell stone"></div>
+      <div class="cell gold"></div>
+      <div class="cell stone"></div>
+      <div class="cell emerald"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell emerald highlight"></div>
+      <div class="cell emerald"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell gold"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell gold"></div>
+      <div class="cell gold"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell redstone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell emerald"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell gold"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell gold"></div>
+      <div class="cell stone"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell emerald"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell redstone"></div>
+      <div class="cell gold"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+  </div>
+
+  <a class="lang-switch" href="#english" lang="en">🌐 English</a>
+
+  <div class="wrap hero-inner">
+    <span class="eyebrow pixel">SHUN-CHA'S MINECRAFT TOOL</span>
+    <h1 class="pixel">Prism Ore</h1>
+    <p class="former-name">旧名 OreHighlighter（v2.3.1 で名前を変えました）</p>
+    <p class="tagline">見えにくい鉱石を、見える化する。</p>
+    <p class="promise">選んで押すだけ。<em>4ステップ</em>で、鉱石が光るリソースパックが完成。</p>
+    <p class="sub">
+      ダイヤ鉱石などが光って見えるリソースパックを、コマンドもプログラミングも使わずに作れるWindowsアプリです。
+    </p>
+    <ul class="hero-points">
+      <li>無料</li>
+      <li>インストール不要</li>
+      <li>マイクラの場所は自動で見つける</li>
+      <li>できたパックはそのままマイクラへ</li>
+      <li>English OK</li>
+    </ul>
+    <p class="sub" style="font-size:15px; font-weight:700; color: var(--text);">
+      素人が作ったので使いにくいところやご要望が有りましたら”優しく”教えて下さい。
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#download">
+        ⛏ ダウンロード <span class="version-tag">v2.3.1 / Windows</span>
+      </a>
+      <a class="btn btn-ghost" href="#easy">4ステップの作り方を見る ↓</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="easy">
+  <div class="wrap">
+    <h2>かんたんモードなら、<span class="accent">4ステップ</span>で完成</h2>
+    <p class="section-lead">アプリを起動すると、まずこの画面が開きます。上から順に選んで、最後に緑のボタンを押すだけです。</p>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-head"><span class="num pixel">1</span><h3>使うマイクラを選ぶ</h3></div>
+        <p>このPCで見つかったマイクラが一覧に出ます。いつも遊んでいるマイクラを選ぶだけ。</p>
+        <img class="step-shot" src="img/easy_step1.png?v=0lybj3" alt="ステップ1：使うマイクラを選ぶ画面" loading="lazy">
+      </div>
+      <div class="step-card">
+        <div class="step-head"><span class="num pixel">2</span><h3>新しく作る？ 今あるパックを直す？</h3></div>
+        <p>はじめてなら「新しいパックを作る」。名前は自由に付けられます。前に作ったパックを直すこともできます。</p>
+        <img class="step-shot" src="img/easy_step2.png?v=0lybj3" alt="ステップ2：新しく作るか直すかを選ぶ画面" loading="lazy">
+      </div>
+      <div class="step-card">
+        <div class="step-head"><span class="num pixel">3</span><h3>光らせたい鉱石を選ぶ</h3></div>
+        <p>ダイヤ・金・鉄など10種類からチェックするだけ。深層岩の鉱石もいっしょに光ります。</p>
+        <img class="step-shot" src="img/easy_step3.png?v=0lybj3" alt="ステップ3：光らせたい鉱石を選ぶ画面" loading="lazy">
+      </div>
+      <div class="step-card">
+        <div class="step-head"><span class="num pixel">4</span><h3>光り方を選んで、緑のボタン</h3></div>
+        <p>「虹色＋枠線」「枠線だけ」「点滅」から選んで、緑のボタンを押すと、パックができてマイクラに入ります。ほかの光り方も見本で見られて、「くわしく設定」で選べます。</p>
+        <img class="step-shot" src="img/easy_step4.png?v=0lybj3" alt="ステップ4：光り方を選んでボタンを押す画面" loading="lazy">
+      </div>
+    </div>
+
+    <div class="finish">
+      <div>
+        <h3>✔ 最後にマイクラで有効にすれば完成！</h3>
+        <p>マイクラを起動して「設定 → リソースパック」を開き、できたパックを右側（使用中）に移せば、鉱石が光って見えます。</p>
+        <p class="small">右の動画は、実際にかんたんモードで「オリジナルリソースパック」を作る様子です。うまくいかないときは<a href="./使用マニュアル.html?v=h2x5dm#easy-mode" target="_blank" rel="noopener noreferrer">使用マニュアル</a>も見てください。</p>
+      </div>
+      <figure style="margin:0;">
+        <video src="img/easy_mode.mp4?v=h2x5dm" controls muted playsinline preload="metadata" width="1300" height="1128"></video>
+        <figcaption>かんたんモードで作る様子（約30秒・音声なし）</figcaption>
+      </figure>
+    </div>
+    <div class="demo-inline" style="margin-top:20px;">
+      <img src="img/demo_rainbow.gif?v=0lybj3" alt="レインボー＋枠線エフェクトの実際の動作例">
+      <p>
+        実際に生成される「レインボー＋枠線」エフェクトの動作例。この見た目のまま、Minecraft内のブロックに反映されます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="detail">
+  <div class="wrap">
+    <h2>もっとこだわりたい人は「<span class="accent">くわしく設定</span>」</h2>
+    <p class="section-lead">画面の一番上で「くわしく設定」に切り替えると、こんなこともできます。カードを押すと、使用マニュアルの説明が開きます。</p>
+    <div class="detail-cards">
+      <a class="detail-card" href="./使用マニュアル.html?v=h2x5dm#block" target="_blank" rel="noopener noreferrer">
+        <img class="pic" src="img/demo_rainbow.gif?v=0lybj3" alt="">
+        <div><h3>好きなブロックを光らせる</h3>
+        <p>鉱石以外のブロックも1つずつ選べます。光り方は「中身」と「枠線」を組み合わせて15通り。太さ・色・明るさ・速さも細かく調整。</p>
+        <span class="more">使い方を見る →</span></div>
+      </a>
+      <a class="detail-card" href="./使用マニュアル.html?v=h2x5dm#icon" target="_blank" rel="noopener noreferrer">
+        <img class="pic" src="img/detail_icon.png?v=0lybj3" alt="">
+        <div><h3>ハートや照準のアイコンを描く</h3>
+        <p>体力・満腹度・防具・酸素の泡・画面中央の照準を、ドット絵で自由に描き替え。</p>
+        <span class="more">使い方を見る →</span></div>
+      </a>
+      <a class="detail-card" href="./使用マニュアル.html?v=h2x5dm#item" target="_blank" rel="noopener noreferrer">
+        <img class="pic" src="img/detail_item.png?v=0lybj3" alt="">
+        <div><h3>アイテムの見た目を変える</h3>
+        <p>ツルハシや剣などを虹色にしたり点滅させたり、好きな画像に差し替えたり。</p>
+        <span class="more">使い方を見る →</span></div>
+      </a>
+      <a class="detail-card" href="./使用マニュアル.html?v=h2x5dm#output" target="_blank" rel="noopener noreferrer">
+        <span class="pic">📦</span>
+        <div><h3>パックの名前・説明・アイコン</h3>
+        <p>マイクラのリソースパック画面に出る名前や説明文、パックの絵を決められます。</p>
+        <span class="more">使い方を見る →</span></div>
+      </a>
+      <a class="detail-card" href="./使用マニュアル.html?v=h2x5dm#project-share" target="_blank" rel="noopener noreferrer">
+        <span class="pic">🤝</span>
+        <div><h3>パックを譲る・もらって直す</h3>
+        <p>このツールで作ったパックは、別のPCでも開いて続きを編集できます。友だちと見た目を共有するときに。</p>
+        <span class="more">使い方を見る →</span></div>
+      </a>
+      <a class="detail-card" href="./使用マニュアル.html?v=h2x5dm#source" target="_blank" rel="noopener noreferrer">
+        <span class="pic">🧩</span>
+        <div><h3>MODや別のパックの絵も使える</h3>
+        <p>マイクラ本体の絵のほか、リソースパックやMODの絵を読み込んで光らせることもできます。</p>
+        <span class="more">使い方を見る →</span></div>
+      </a>
+    </div>
+    <p class="mode-note"><b>途中で切り替えても大丈夫。</b>かんたんモードで選んだ内容は、くわしく設定にもそのまま引き継がれます。「かんたん」と「くわしく設定」は、画面の一番上でいつでも切り替えられます。</p>
+
+    <h3 class="sub-h">くわしく設定の画面</h3>
+    <p class="section-lead">対象ブロックの登録からアイコン・アイテムの編集まで、タブを切り替えて使います。</p>
+    <div class="shots">
+      <div class="shot-row">
+        <img src="img/screenshot_source.png?v=0lybj3" alt="読み込みタブの画面">
+        <div class="shot-text">
+          <span class="tag pixel">TAB 01</span>
+          <h3>読み込み</h3>
+          <p>
+            使うマイクラを選ぶと、絵の読み込みとパックの入れ先がまとめて決まります。
+            リソースパックやMODの絵、前に作ったパックの読み込みもここから。
+            画面の上で「新しいパックを作る」か「今あるパックを直す」かを選べて、直したパックは自動でバックアップされます。
+          </p>
+        </div>
+      </div>
+      <div class="shot-row reverse">
+        <img src="img/screenshot_block.png?v=0lybj3" alt="ブロックエフェクトタブの画面">
+        <div class="shot-text">
+          <span class="tag pixel">TAB 02</span>
+          <h3>ブロックエフェクト</h3>
+          <p>
+            光らせたいブロックを一覧から選び、ブロックごとに光り方を決めます。
+            光り方は「中身の光り方」と「枠線」を別々に選んで組み合わせるので、「点滅＋枠線」のような見た目も作れます。
+            選ぶとすぐに、動く見本で仕上がりを確かめられます。
+          </p>
+        </div>
+      </div>
+      <div class="shot-row">
+        <img src="img/screenshot_icon.png?v=0lybj3" alt="GUIアイコン編集タブの画面">
+        <div class="shot-text">
+          <span class="tag pixel">TAB 03</span>
+          <h3>GUIアイコン編集</h3>
+          <p>
+            体力・満腹度・防具・酸素・照準のアイコンを、ドット絵で描き替えます。
+            「保存する」を押すまでは下書きなので、失敗しても元に戻せます。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>はじめての方へ（よくある質問）</h2>
+    <p class="section-lead">気になるところを押すと、答えが開きます。</p>
+    <div class="faq">
+      <details>
+        <summary>お金はかかりますか？</summary>
+        <p><b>無料です。</b>登録もいりません。</p>
+      </details>
+      <details>
+        <summary>マイクラやワールドが壊れたりしませんか？</summary>
+        <p>このアプリが作るのは<b>リソースパック（見た目を変えるファイル）だけ</b>です。ワールドやマイクラ本体は書き換えません。
+        いらなくなったら、マイクラの「設定 → リソースパック」でパックを外せば、元の見た目に戻ります。</p>
+      </details>
+      <details>
+        <summary>ほかの人にも光って見えますか？</summary>
+        <p>いいえ。光って見えるのは、<b>このパックを入れた人の画面だけ</b>です。</p>
+      </details>
+      <details>
+        <summary>どのパソコン・どのマイクラで使えますか？</summary>
+        <p><b>Windows</b> のパソコンで、<b>Java版</b>のマイクラ用です（Mac・スマホ・統合版では使えません）。
+        公式ランチャーと Prism Launcher のマイクラは、自動で見つけます。</p>
+      </details>
+      <details>
+        <summary>英語や、ほかの言語で使えますか？</summary>
+        <p><b>英語（English）に対応しています</b>（v2.3.0〜）。画面の右上の 🌐 で「日本語」「English」を選べます。
+        ほかの言語は、言語パック（翻訳のファイル）を作って足せます。作り方は<a href="#english">下の English の説明</a>と、使用マニュアルの 9-1 にあります。</p>
+      </details>
+      <details>
+        <summary>使い方が分からなくなったら？</summary>
+        <p><a href="./使用マニュアル.html?v=0lybj3" target="_blank" rel="noopener noreferrer">使用マニュアル</a>に、画面の写真つきで説明があります。
+        かんたんモードの動画も<a href="#easy">このページの上</a>で見られます。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="english" lang="en">
+  <div class="wrap">
+    <h2>In English</h2>
+    <p class="section-lead">Prism Ore (formerly OreHighlighter) is a free Windows app that makes a Minecraft (Java Edition) resource pack where ores such as diamond ore glow, so they are easy to spot. No commands or programming needed.</p>
+    <ul>
+      <li><b>Switch to English:</b> choose <b>English</b> with 🌐 at the top right of the app. It restarts and shows everything in English, including block names.</li>
+      <li><b>Easy mode:</b> choose your Minecraft, choose new pack or edit, choose the ores, choose how they glow, then press the green button. The pack goes straight into your Minecraft.</li>
+      <li><b>Your own language:</b> in the <b>Other</b> tab, press <b>Export translation template...</b>, rename the file to your language code (e.g. <code>ko_kr.json</code>), rewrite the English text, and put it in the language pack folder (<code>%APPDATA%\PrismOre\lang</code>). Restart the app and it appears in the 🌐 list. Untranslated text is shown in English.</li>
+      <li>Download it from the green button below. The user manual is in Japanese only.</li>
+    </ul>
+    <figure class="shot">
+      <img src="img/screenshot_english.png?v=0lybj3" alt="Prism Ore easy mode in English" loading="lazy" style="max-width:100%; height:auto; border-radius:12px; border:1px solid #d5e8d5;">
+    </figure>
+  </div>
+</section>
+
+<section class="alt" id="download">
+  <div class="wrap">
+    <div class="dl-panel">
+      <span class="eyebrow pixel">DOWNLOAD</span>
+      <h2>今すぐ試す</h2>
+      <p class="section-lead" style="margin-bottom:0;">exe版なのでPython環境は不要。ダウンロードしてダブルクリックで起動できます。</p>
+      <div class="dl-meta">
+        <span>バージョン: <b>v2.3.1</b></span>
+        <span>対応OS: <b>Windows</b></span>
+        <span>サイズ: <b>約46MB</b></span>
+        <span>ライセンス: <b>MIT License</b></span>
+      </div>
+      <div class="btn-row">
+        <!-- 押すとすぐ exe が保存される直接リンク。新しい版を出したら、タグ名とファイル名の両方を書き換える -->
+        <a class="btn btn-primary" href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/download/prismore-v2.3.1/PrismOre_v2.3.1.exe">⛏ Prism Ore をダウンロード</a>
+        <a class="btn btn-ghost" href="./使用マニュアル.html?v=0lybj3" target="_blank" rel="noopener noreferrer">使用マニュアルを見る</a>
+      </div>
+
+      <ol class="dl-steps">
+        <li>
+          <span class="step-num pixel">1</span>
+          <div><b>ボタンを押すと、すぐにダウンロードが始まります</b><br>
+          保存先はふつう「ダウンロード」フォルダです。好きな場所に移してかまいません（インストールは不要です）。</div>
+        </li>
+        <li>
+          <span class="step-num pixel">2</span>
+          <div><b>ダブルクリックで起動します</b><br>
+          「WindowsによってPCが保護されました」という青い画面が出たら、<b>「詳細情報」→「実行」</b>の順に押してください。
+          個人で作ったアプリでコード署名をしていないため、初回だけ表示されます。</div>
+        </li>
+        <li>
+          <span class="step-num pixel">3</span>
+          <div><b>使い方は「使用マニュアル」へ</b><br>
+          新しい版が出ると、アプリの画面上部にお知らせが出ます。そのときはこのページから新しい版をダウンロードしてください（設定はそのまま引き継がれます）。</div>
+        </li>
+      </ol>
+
+      <details class="dl-advanced">
+        <summary>詳しい方へ（配布元とチェックサム）</summary>
+        <p>
+          exe は GitHub Actions のクリーンな環境でビルドし、GitHub Releases で配布しています。<br>
+          SHA256：<code>4f34681dae1a8dffe1ae1442d5ba3e3b2ee04de33d85c823529d1d607f294add</code><br>
+          <a href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/tag/prismore-v2.3.1" target="_blank" rel="noopener noreferrer">GitHub のリリースページ</a>
+          ／ <a href="https://github.com/SHUN-CHACHA/minecraft-tools/tree/main/orehighlighter" target="_blank" rel="noopener noreferrer">ソースコード</a>
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="wrap">
+    <h2>更新履歴</h2>
+    <p class="section-lead">バージョンごとの主な変更点です。</p>
+    <div class="changelog">
+
+      <div class="changelog-entry latest">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.3.1</span>
+          <span class="changelog-badge">最新</span>
+        </div>
+        <ul>
+          <li><b>名前を「Prism Ore」に変えました</b>（旧 OreHighlighter。Modrinth に同じ名前のリソースパックがあったため）。exe の名前・新しく作るパックの最初の名前も PrismOre に。設定・バックアップ・言語パックの置き場所は <code>%APPDATA%\PrismOre</code> になり、前の <code>%APPDATA%\OreHighlighter</code> の中身は初めて起動したときに自動で引き継ぎます。前に作ったパックもそのまま開けます</li>
+          <li><b>不具合の修正</b>：絵の入ったアイテムを、もう一度「ドット絵エディタで編集する」で開くと、アプリが落ちていたのを直しました</li>
+          <li>英語の画面で、「Advanced」など選んだボタンの文字の端が欠けていたのを直しました。ウィンドウが狭いときは、上の説明の末尾が「…」になります（マウスを載せると全文）</li>
+        </ul>
+      </div>
+
+      <details class="older-log">
+        <summary>以前の更新履歴を見る</summary>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.3.0</span>
+        </div>
+        <ul>
+          <li><b>英語に対応</b>（English）。画面の右上の 🌐 で「日本語」「English」を選べます（アプリを起動し直すと切り替わります）。ブロックの名前も英語になります</li>
+          <li><b>言語パック</b>：「その他」タブの「翻訳用のひな形を書き出す」で書き出したファイルを自分の言語に書き換えると、その言語でも使えます。訳していない文は英語で表示されます</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.2.0</span>
+        </div>
+        <ul>
+          <li><b>「新しく作る」と「今あるパックを直す」の決まりを、かんたんモードとくわしく設定で同じに</b>。新しいパックは、もうある名前では作れません（前のパックを上書きしないように）。「直す」で開いたパックは、作るとそのパックが作り直されます</li>
+          <li>ダウンロードなど、ほかの場所のパックを開いたときは、選んだマイクラに新しいパックとして入ります（元のパックはそのまま）</li>
+          <li><b>自動バックアップ</b>：「直す」で作り直す前のパックを、パックごとに5個まで残します。「バックアップから戻す」で前の状態に戻せます</li>
+          <li>パックを開くと、今の内容は開いたパックの中身に置き換わるように（足し合わせはなくなりました）。作業中の内容が消えるときは確認します</li>
+          <li>くわしく設定で細かく直したパックをかんたんモードで開いたときは、鉱石と光り方の選び直しを止めて、中身のまま作り直すように</li>
+          <li><b>文字の大きさを「標準・大きめ・特大」から選べるように</b>（画面の右上）。説明の小さい文字も大きくしました</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.14</span>
+        </div>
+        <ul>
+          <li>新しいバージョンのお知らせを<b>バージョンごとに1回だけ</b>に。閉じたお知らせは、次の起動からは出ません</li>
+          <li>お知らせの「ダウンロードページを開く」で、このページが開くように</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.13</span>
+        </div>
+        <ul>
+          <li>ブロックの光り方を<b>「中身の光り方」と「枠線」の2つに分けて選ぶ</b>形に。「点滅＋枠線」「斜めグラデ＋枠線」など、今まで作れなかった組み合わせも含めて15通りから選べます。全部の見本は<a href="./使用マニュアル.html#block">使用マニュアル6章</a>の表で見られます</li>
+          <li>今までの光り方は見た目も変わらず、前に作ったパックや設定もそのまま使えます</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.12</span>
+        </div>
+        <ul>
+          <li>かんたんモードの「光り方」の下に、<b>ほかの光り方（レインボー・斜めグラデ・好きな色の枠線）の見本</b>を表示。「くわしく設定で選ぶ →」を押すと、選んだ鉱石のまま、くわしく設定の「ブロックエフェクト」タブが開きます</li>
+          <li>くわしく設定でほかの光り方にしたパックを、かんたんモードで直すときは<b>「今の光り方のまま」</b>が選ばれるように。以前は「虹色＋枠線」に変わってしまうことがありました</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.11</span>
+        </div>
+        <ul>
+          <li>アイテムテクスチャ編集で、<b>枠線系のエフェクト（レインボー＋枠線・枠線・枠線（レインボー））を選べないように</b>：枠線は画像の外周に描くため、剣などのアイテムでは絵の周りに四角い枠が浮いて見えていました。枠線系はブロック専用になります</li>
+          <li>前のバージョンでアイテムに枠線系を付けていた場合は、読み込むときに「レインボー＋枠線」は「レインボー」に、「枠線」「枠線（レインボー）」は「なし」に置き換わります</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.10</span>
+        </div>
+        <ul>
+          <li><b>かんたんモードを追加</b>：起動するとまず開く1画面だけの作り方。「使うマイクラ → 新しく作るか、今あるパックを直すか → 光らせたい鉱石 → 光り方」を選んで、緑のボタンを押すだけでパックができてマイクラに入ります（使用マニュアルに動画があります）。今までの画面は「くわしく設定」として、いつでも切り替えて使えます</li>
+          <li>かんたんモードの「今あるパックを直す」で、前に作ったパックを選んで鉱石を足したり光り方を変えたりできるように。ほかの場所のパックは、ドラッグ＆ドロップで開けます</li>
+          <li>起動したときに、どの画面もスクロールせずに全部見える大きさでウィンドウを開くように</li>
+          <li>見出しを大きな太字にして見やすく。読み込みタブの「① 使うマイクラを選ぶ」を目立たせました</li>
+          <li><b>不具合修正</b>：一覧を一番下までスクロールしても、最後の行が少し隠れることがあったのを修正</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.9</span>
+        </div>
+        <ul>
+          <li>GUIアイコン編集で、<b>照準（画面中央の十字）</b>を描き替えられるように。照準は 15×15 なので、選ぶとキャンバスの大きさが切り替わります</li>
+          <li>照準は、マイクラが後ろの景色の色を反転して描くため、塗った色はそのままは出ません（白＝よく見える、黒＝見えない）。形や太さを変えるのに向いています。照準を選ぶと、この注意が画面に出ます</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.8</span>
+        </div>
+        <ul>
+          <li><b>マイクラ 26.4 に対応</b>：作ったパックが 26.4 で「古いバージョン用」と表示されていたのを直しました（26.2〜26.4 で同じパックが使えます）</li>
+          <li>GUIアイコン編集で、<b>防具と酸素（水中の泡）</b>のアイコンも描けるように</li>
+          <li>同じ絵を、選んだ複数の状態に<b>まとめて貼り付け</b>られるように（例：「満タン」の絵を点滅版やハードコア版にも。直前の1回は元に戻せます）</li>
+          <li>GUIアイコン編集タブで、画面の幅が狭いと左側の説明が見切れることがあったのを修正</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.7</span>
+        </div>
+        <ul>
+          <li><b>「使うマイクラを選ぶ」を追加</b>：起動するとこのPCのマイクラ（Prism Launcher のインスタンスと公式ランチャー）を自動で探して一覧にします。1つ選ぶだけで、テクスチャの読み込みとパックの入れ先がまとめて決まります</li>
+          <li>パックの入れ先を、フォルダではなく「サバイバル 26.3」のようなマイクラの名前で選べるように（公式ランチャーも選べます）</li>
+          <li>パックができたら、マイクラで有効にする手順と「フォルダを開く」ボタンを表示するように</li>
+          <li><b>不具合修正</b>：パックアイコンの「デフォルトに戻す」を押してもアイコンが出ず、作ったパックにアイコンが付かなかったのを修正</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.6</span>
+        </div>
+        <ul>
+          <li><b>プレビューが自動で表示されるように</b>：ブロックもアイテムも、選ぶだけ・設定を変えるだけで見た目がその場で変わります（プレビューボタンを押す必要がなくなりました）</li>
+          <li><b>「⛏ 鉱石をまとめて追加」ボタンを追加</b>：よく使う鉱石（深層岩の鉱石も含む）をワンクリックで対象に追加できます</li>
+          <li>ブロック一覧をダブルクリックでも追加できるように。よく使うブロックを先に並べ、日本語名（例: ダイヤ）でも検索できるようにしました</li>
+          <li>エフェクトの設定欄に、選んでいるエフェクトで使う項目だけが表示されるようにしました</li>
+          <li>「リソースパックを生成」ボタンを緑色にして見つけやすくしました</li>
+          <li>画面上部の「生成予定」の件数が、すぐ更新されるように修正</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.5</span>
+        </div>
+        <ul>
+          <li><b>起動時の新バージョン確認が正しく動くように修正</b>：配布場所の移動に合わせて確認先を変更し、OreHighlighterの正式版だけを見て案内するようにしました（同じ場所で配布している他のツールのリリースやベータ版では案内しません）</li>
+          <li>画面に表示されるバージョン番号が実際のバージョンと合っていなかったのを修正</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.4</span>
+        </div>
+        <ul>
+          <li>配布場所を、旬茶のMinecraftツールをまとめた場所（minecraft-tools）に移しました。アプリの中身は v2.1.3 と同じです（画面に表示されるバージョンも 2.1.3 のままでした。v2.1.5 で修正）</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.1.3</span>
+        </div>
+        <ul>
+          <li><b>「読み込み」タブを新設</b>：jar・フォルダ・ランチャーの自動検出、既存プロジェクト、既存パックのGUIアイコンなど、各タブに散らばっていた読み込み操作を1つのタブに集約しました</li>
+          <li><b>エフェクトの名前を整理</b>：「レインボー + 枠線」→「レインボー＋枠線」など、短く分かりやすい表記に統一。過去に保存した設定・配布済みのパックはそのまま読み込めます</li>
+          <li><b>アイテムテクスチャでも、ブロックと同じ6種類のエフェクトが使えるように</b>：「レインボー＋枠線」「枠線」「枠線（レインボー）」を追加しました</li>
+          <li>アイテムの「レインボー（斜めグラデ）」で帯の本数・透過度の設定が効かなかった不具合を修正</li>
+          <li>ブロックエフェクトタブのテクスチャ一覧をウィンドウの高さいっぱいまで表示するように変更</li>
+          <li>アイテムテクスチャ編集タブのアニメーションプレビューを中央の列に移動し、設定を変えながら結果を確認しやすくしました</li>
+          <li>アイテムの外部PNG画像に関する注意事項を、プレビュー横の「⚠ 注意事項」ボタンにまとめ、マウスオーバー時のみ表示するように変更</li>
+          <li>GUIアイコン編集タブの「外部PNGをインポート...」を、保存する/コピー・ペーストのボタン群のすぐ下に移動</li>
+          <li>GUIアイコンのバックアップ書き出しが、保存に失敗しても前回のzipを壊さない安全な方式になりました</li>
+          <li>アイテムの外部PNG注意事項に、Minecraftのテクスチャが基本的に「2のべき乗の正方形」であることの参考情報を追加</li>
+          <li><b>GUIアイコン編集タブの色選択を軽量化</b>：QColorDialogを丸ごと埋め込む方式から、プリセットのスウォッチ＋「他の色を選ぶ...」の方式に変更し、ウィンドウを小さく保ったまま使えるようにしました</li>
+          <li><b>設定の自動保存先を変更</b>：実行ファイルと同じフォルダから、Windows標準のユーザーデータ置き場（%APPDATA%）へ移動。新しいバージョンをダウンロードしてフォルダを入れ替えても、設定が消えなくなりました（旧バージョンの設定は初回起動時に自動で引き継がれます）</li>
+          <li>ウィンドウのタイトルバーに「OreHighlighter（バージョン）」を表示するように変更</li>
+          <li><b>起動時に新しいバージョンが無いか自動で確認する機能を追加</b>：GitHubの最新版より古い場合、画面上部に案内バナーが表示されます。バージョン確認以外の情報は送信されず、オフラインでもエラーは出ません</li>
+          <li><b>アイテムテクスチャ編集の「ドット絵エディタ」をGUIアイコン編集タブと同じ操作感に統一</b>：色パレット・実寸に近い編集中プレビュー・オニオンスキン表示を追加しました</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.0.2</span>
+        </div>
+        <ul>
+          <li>「既存のプロジェクトを開く」で読み込んだ場所を、次回「リソースパックを生成」時の出力先・パック名として自動的に引き継ぐように変更</li>
+          <li>「リソースパックを生成」時、出力先に同名のパックが既にある場合は上書きしてよいか確認するように変更（これまでは確認なしに上書きしていました）</li>
+          <li>GUIアイコン編集タブの「フォルダから読み込む／zipから読み込む」の初期フォルダが、直近で開いたプロジェクトの場所に揃うように変更</li>
+          <li>アイテムテクスチャ編集タブに、画像を反映・解除するたびに一言表示するフィードバック欄を追加</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v2.0.1</span>
+        </div>
+        <ul>
+          <li>リソースパックの完全な持ち出しに対応：パックのzipだけを別PCに持って行っても、ブロック・GUIアイコン・アイテムテクスチャの設定（外部PNG画像やエフェクトも含む）をまとめて復元できるようになりました</li>
+          <li>「既存のプロジェクトを開く」が、対象ブロックが0件のプロジェクトにも対応</li>
+          <li>マージ／全部置き換えの選択が、GUIアイコン・アイテムテクスチャにも適用されるように変更</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v1.2.5</span>
+        </div>
+        <ul>
+          <li>ブロックエフェクト「枠線のみ」で、枠線の色を自由に選べるように変更（従来は赤で固定）</li>
+          <li>新エフェクト「枠線のみ（レインボー）」を追加：ブロック本体はそのままに、枠線だけが虹色に変化します</li>
+          <li>新エフェクト「レインボーのみ（斜めグラデーション）」を追加：右下→左上方向に虹色の帯が流れます</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v1.2.4</span>
+        </div>
+        <ul>
+          <li>リソースパックの生成に失敗したとき、作りかけのフォルダが出力先に残ってしまう不具合を修正</li>
+          <li>生成に失敗しても、前回生成したリソースパックが壊れずにそのまま残るように変更</li>
+          <li>生成に失敗したときのメッセージに、出力先の状態を分かりやすく表示するように変更</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v1.2.3</span>
+        </div>
+        <ul>
+          <li>各タブの候補一覧に「編集済みのみ表示」「未編集のみ表示」フィルタを追加</li>
+          <li>GUIアイコン編集の「このバリアントを消去」を「選択を削除」に統一し、複数選択での一括削除に対応</li>
+          <li>ドラッグ&amp;ドロップに対応しているタブに、対応形式を明記したバッジを追加</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v1.2.2</span>
+        </div>
+        <ul>
+          <li>各タブに件数・進捗表示、生成ボタン付近に生成予定サマリーを追加</li>
+          <li>GUIアイコン編集の状態一覧に、検索ボックスと「未編集のみ表示」フィルタを追加</li>
+          <li>ドット絵エディタに取り消し（Undo・Ctrl+Z）機能を追加</li>
+          <li>アイテムテクスチャ編集タブで、複数選択時にエフェクト設定を一括適用できるように変更</li>
+          <li>jar・フォルダ・zip・PNG画像のドラッグ&amp;ドロップ読み込みに対応</li>
+          <li>ヘッダーの注意書きの背景色を無くし、共有に関する案内文を追加</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v1.2.1</span>
+        </div>
+        <ul>
+          <li>リソースパックの生成・バックアップを、フォルダ出力からzip出力に変更</li>
+          <li>GUIアイコン編集で、状態一覧の右クリックから「複製元にする／貼り付け」ができるように変更</li>
+          <li>お絵かきキャンバスの透明マスの市松模様を、薄いグレー単色表示に変更</li>
+          <li>使用マニュアルに更新履歴を追加</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v1.2.0</span>
+        </div>
+        <ul>
+          <li><b>アイテムテクスチャ編集タブを追加</b>：ツルハシ・トーテム・剣などのアイテムアイコンを、外部PNG画像への差し替えやレインボー・点滅アニメーションで加工できます</li>
+          <li>ドット絵エディタを追加：ゼロから描くことも、取り込んだ外部PNG画像をそのまま手直しすることもできます</li>
+          <li>外部PNG画像は「正方形・64×64px以下」のみ受け付け、輪郭のにじみは自動で補正（手持ち表示の崩れ対策）</li>
+          <li>「レインボー（斜めグラデーション）」エフェクトを追加（バニラのエンチャント光沢に近い見た目）</li>
+          <li>加工したアイテムは自分の画面でしか見えない旨を、全タブ共通のヘッダーで常時案内</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v1.1.2</span>
+        </div>
+        <ul>
+          <li>「レインボーのみ」エフェクトが正常に動作しない不具合を修正</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v1.1.0</span>
+        </div>
+        <ul>
+          <li>既存のOreHighlighterパックを開いて設定を引き継げる「プロジェクトを開く」機能を追加（ブロック・GUIアイコン両方）</li>
+          <li>「公式ランチャーから探す」「Prism Launcherから探す」のワンクリック自動検索ボタンを追加</li>
+          <li>パックアイコン（pack.png）を設定可能に</li>
+          <li>GUIアイコン編集に「保存する／元に戻す」、十字キーでの1ドット移動、編集中プレビューを追加</li>
+          <li>独自のアプリアイコンを追加</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-head">
+          <span class="changelog-version pixel">v1.0.0</span>
+        </div>
+        <ul>
+          <li>初回リリース：ブロックへのレインボー／枠線／点滅エフェクト、体力・満腹度アイコンのドット絵編集</li>
+        </ul>
+      </div>
+
+      </details>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="back-to-tools" href="../index.html?v=0lybj3">⛏ 旬茶のMinecraftツール一覧へ</a><br>
+    <span class="license-badge">MIT License</span><br>
+    Copyright (c) 2026 旬茶　/　改変・商用利用・再配布は自由です（著作権表示は削除しないでください）
+  </div>
+</footer>
+
+<script>
+// ツール一覧の「ダウンロードへ」（#download 付き）で開いた時、画面イメージの画像が後から読み込まれて
+// 位置がずれ、ダウンロード欄より手前で止まってしまうので、画像を読み込み終えたらもう一度その場所へ移る
+window.addEventListener('load', () => {
+    if (!location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+});
+</script>
+<script src="../../js/stats-owner.js?v=0lybj3"></script>
+<!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
+<script src="../../js/pageview.js?v=0lybj3" data-page="ore-highlighter"></script>
+</body>
+</html>
