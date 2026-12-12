@@ -6,7 +6,7 @@
 <title>MaLiLib IME 使用説明書｜旬茶のMinecraftツール</title>
 <link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
-<link rel="stylesheet" href="docs.css?v=fgqnt5">
+<link rel="stylesheet" href="docs.css?v=88t7jb">
 <!-- このページは scripts/build-tool-docs.py が GitHub の malilibime/使用説明書.md から作ったもの。直接書き換えず、元の .md を直してから作り直す -->
 </head>
 <body>
@@ -22,11 +22,12 @@
 <p>Minecraft 26.1 以降、バニラ(チャット欄など)では日本語入力に標準対応しました。しかし、MaLiLib 系 MOD の画面では、この仕組みがうまく働きません。そのため、次のような状態になっていました。</p>
 <ul><li>入力欄をクリックしても、日本語モードに切り替わらない</li><li>日本語モードにはなるが、変換中の文字が表示されず、確定するまで何を打っているか分からない</li></ul>
 <p>MaLiLib IME を入れると、MaLiLib 系 MOD の入力欄でも、チャット欄と同じように日本語を入力できるようになります。</p>
+<figure><img src="img/malilibime/ime_litematica.png?v=88t7jb" alt="Litematica の図面の保存画面で、名前の入力欄に「テスト」と日本語を入力しているところ" loading="lazy"></figure>
 <p>このMODは単体では何もしません。<strong>Litematica などの MaLiLib 系 MOD と一緒に入れて使う「アドオン」</strong> です。</p>
 <h2>動作環境</h2>
 <div class="table-wrap"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>Minecraft</td><td>26.4 は v1.2.0 / 26.2・26.3 は v1.1.1(1つの jar で両方に対応)</td></tr><tr><td>MOD ローダー</td><td>Fabric Loader 0.20.0 以上(v1.2.0)/ 0.18.0 以上(v1.1.1)</td></tr><tr><td>前提 MOD</td><td>MaLiLib(と、Litematica などの MaLiLib 系 MOD)</td></tr><tr><td>Fabric API</td><td>不要</td></tr><tr><td>導入場所</td><td>クライアント(自分の PC)のみ。サーバーへの導入は不要です</td></tr><tr><td>動作確認済み(26.4)</td><td>Windows / Litematica 0.30.0・MaLiLib 0.31.0・MiniHUD 0.42.0</td></tr><tr><td>動作確認済み(26.3)</td><td>Windows / Litematica 0.29.0・MaLiLib 0.30.1・MiniHUD 0.41.1</td></tr><tr><td>動作確認済み(26.2)</td><td>Windows / Litematica 0.28.7・MaLiLib 0.29.6・MiniHUD 0.40.7</td></tr></tbody></table></div>
 <h2>ダウンロード</h2>
-<ol><li><a href="../index.html?v=fgqnt5">GitHub Releases</a> を開きます。</li><li>「MaLiLib IME」のリリースを探し、<code>malilibime-(バージョン).jar</code> をダウンロードします。</li></ol>
+<ol><li><a href="../index.html?v=88t7jb">GitHub Releases</a> を開きます。</li><li>「MaLiLib IME」のリリースを探し、<code>malilibime-(バージョン).jar</code> をダウンロードします。</li></ol>
 <h2>導入方法</h2>
 <p>ダウンロードした jar ファイルを、<strong>Litematica や MaLiLib の jar が入っているのと同じ <code>mods</code> フォルダ</strong> に置いてください。</p>
 <h3>Prism Launcher の場合</h3>
@@ -39,6 +40,7 @@
 <h2>使い方</h2>
 <p><strong>特別な設定や操作は必要ありません。</strong> 導入するだけで有効になります。</p>
 <ol><li>Litematica などの画面で、入力欄をクリックします(図面の保存画面のように、最初から入力欄が選ばれている画面もあります)。</li><li>「半角/全角」キーで日本語モードに切り替えて、文字を入力します。</li><li>変換中の文字は、入力欄のすぐ下に緑の枠で表示されます。変換候補は Windows の IME のウィンドウに表示されます。</li><li>Enter で確定すると、入力欄に文字が入ります。</li></ol>
+<figure><img src="img/malilibime/ime_minihud.png?v=88t7jb" alt="MiniHUD の設定画面の検索欄で、変換中の「テスト」が入力欄のすぐ下に緑の枠で表示されているところ" loading="lazy"></figure>
 <p>使える画面の例です。</p>
 <ul><li>Litematica:図面の保存画面、領域エディタの名前欄、各種設定画面</li><li>MiniHUD / Tweakeroo:設定画面の入力欄</li></ul>
 <h2>よくある質問</h2>
@@ -70,8 +72,8 @@ document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', 
     setTimeout(() => { if (!window.closed) location.href = href; }, 300);
 }));
 </script>
-<script src="../../js/stats-owner.js?v=fgqnt5"></script>
+<script src="../../js/stats-owner.js?v=88t7jb"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../../js/pageview.js?v=fgqnt5" data-page="tool-doc-malilibime-manual"></script>
+<script src="../../js/pageview.js?v=88t7jb" data-page="tool-doc-malilibime-manual"></script>
 </body>
 </html>
