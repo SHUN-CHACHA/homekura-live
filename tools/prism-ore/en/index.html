@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism Ore — Make a glowing-ore resource pack for Minecraft (free Windows app)</title>
+<meta name="description" content="Prism Ore is a free Windows app that makes a Minecraft Java Edition resource pack where diamond, gold, iron and other ores glow, so they are easy to spot. Choose and click in 4 steps. No commands or coding. Not an X-ray tool.">
+<link rel="canonical" href="https://shun-chacha.github.io/homekura-live/tools/prism-ore/en/">
+<link rel="alternate" hreflang="en" href="https://shun-chacha.github.io/homekura-live/tools/prism-ore/en/">
+<link rel="alternate" hreflang="ja" href="https://shun-chacha.github.io/homekura-live/tools/prism-ore/">
+<link rel="alternate" hreflang="x-default" href="https://shun-chacha.github.io/homekura-live/tools/prism-ore/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prism Ore — glowing ores for Minecraft in 4 clicks">
+<meta property="og:description" content="Prism Ore is a free Windows app that makes a Minecraft Java Edition resource pack where diamond, gold, iron and other ores glow, so they are easy to spot. Choose and click in 4 steps. No commands or coding. Not an X-ray tool.">
+<meta property="og:url" content="https://shun-chacha.github.io/homekura-live/tools/prism-ore/en/">
+<meta property="og:image" content="https://shun-chacha.github.io/homekura-live/tools/prism-ore/img/screenshot_english.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
+<link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
+<link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Prism Ore">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* 明るい緑のカード風（使用マニュアル「まずはここから」・ツール一覧と同じ見た目） */
+  :root {
+    --page: #f3f7f4;
+    --band: #e9f3ec;
+    --card: #ffffff;
+    --line: #d7e6dc;
+    --green: #2f9e5b;
+    --green-dark: #1f7a45;
+    --green-light: #eaf6ee;
+    --blue: #2f77d8;
+    --gold: #e0a92f;
+    --text: #23272f;
+    --muted: #5f6b76;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.85;
+  }
+  .pixel { font-family: "Press Start 2P", monospace; }
+  a { color: var(--green-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 一番上 ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffffff 0%, var(--band) 100%);
+    padding: 80px 0 64px;
+    border-bottom: 1px solid var(--line);
+  }
+  /* 背景の鉱石のマス（うすく） */
+  .ore-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 3px;
+    padding: 3px;
+    opacity: 0.35;
+    z-index: 0;
+  }
+  .cell { background: #e4ebe6; border: 1px solid #d5ddd8; border-radius: 3px; }
+  .cell.diamond  { background: #c9f1ef; }
+  .cell.emerald  { background: #c8efd6; }
+  .cell.gold     { background: #f7e3b0; }
+  .cell.redstone { background: #f5c9c8; }
+  .cell.highlight {
+    position: relative;
+    animation: pulse-glow 1.6s ease-in-out infinite;
+    border: 2px solid var(--green);
+    z-index: 1;
+  }
+  .cell.highlight::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 2px solid transparent;
+    border-image: linear-gradient(90deg, #ff5f5f, #f0b93d, #4ddb8a, #5fe3e0, #a06bf0, #ff5f5f) 1;
+    animation: spin-hue 3s linear infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 8px rgba(47,158,91,0.5); }
+    50%      { box-shadow: 0 0 18px rgba(47,158,91,0.9); }
+  }
+  @keyframes spin-hue {
+    0%   { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cell.highlight, .cell.highlight::after { animation: none; }
+  }
+  .hero-inner { position: relative; z-index: 2; text-align: center; }
+  /* 右上の英語の説明へのリンク */
+  .lang-switch {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 2;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-dark, #1f7a45);
+    background: #fff;
+    border: 1px solid #b9dcc5;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+  .lang-switch:hover { background: #eef7f1; }
+  .former-name { margin: -6px 0 14px; font-size: 13px; color: var(--muted, #6b7a70); }
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #8a6100;
+    background: #fff4d6;
+    border: 1px solid #f0d48a;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 52px);
+    margin: 0 0 18px;
+    color: var(--green-dark);
+    letter-spacing: 0.02em;
+  }
+  .hero p.tagline {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .hero p.promise {
+    font-size: clamp(17px, 2.6vw, 22px);
+    font-weight: 900;
+    margin: 0 0 12px;
+    color: var(--text);
+  }
+  .hero p.promise em {
+    font-style: normal;
+    color: #fff;
+    background: var(--green);
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 1.15em;
+    margin: 0 2px;
+  }
+  .hero p.sub {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 20px;
+  }
+  .hero-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 24px;
+    display: flex;
+    gap: 8px 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .hero-points li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 3px 12px;
+  }
+  .hero-points li::before { content: "✔ "; color: var(--green); font-weight: 700; }
+  .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(47,158,91,0.35); }
+  .btn-ghost { background: var(--card); color: var(--green-dark); border-color: var(--green); }
+  .btn-ghost:hover { transform: translateY(-2px); background: var(--green-light); }
+  .version-tag { font-size: 11px; opacity: 0.85; margin-left: 4px; }
+
+  /* ---------- 区切り ---------- */
+  section { padding: 64px 0; }
+  section.alt { background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 {
+    font-size: 24px;
+    margin: 0 0 8px;
+    color: var(--green-dark);
+    border-left: 6px solid var(--green);
+    padding-left: 12px;
+    line-height: 1.45;
+  }
+  h2 .accent { color: var(--green); }
+  .section-lead { color: var(--muted); margin: 0 0 32px; font-size: 15px; }
+
+  /* ---------- 4ステップ ---------- */
+  .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 18px 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .step-card .num {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: #fff;
+    background: var(--green);
+    border-radius: 50%;
+  }
+  .step-card h3 { font-size: 17px; margin: 0; line-height: 1.5; }
+  .step-card p { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .step-card .step-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #d7dde5;
+  }
+  .finish {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 28px;
+    align-items: center;
+    margin-top: 24px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  @media (max-width: 760px) { .finish { grid-template-columns: 1fr; } }
+  .finish h3 { margin: 0 0 8px; font-size: 20px; color: #fff; }
+  .finish p { margin: 0 0 10px; font-size: 15px; }
+  .finish p.small { font-size: 13px; opacity: 0.92; }
+  .finish a { color: #fff; font-weight: 700; }
+  .finish video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 3px solid rgba(255,255,255,0.85);
+    background: #000;
+  }
+  .finish figcaption { font-size: 12px; margin-top: 6px; opacity: 0.92; }
+  .demo-inline {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 22px;
+    margin-top: 20px;
+  }
+  .demo-inline img { width: 88px; height: 88px; border-radius: 8px; flex-shrink: 0; image-rendering: pixelated; }
+  .demo-inline p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* ---------- くわしく設定 ---------- */
+  .detail-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .detail-cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .detail-cards { grid-template-columns: 1fr; } }
+  .detail-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.12s ease, transform 0.12s ease;
+  }
+  a.detail-card:hover { border-color: var(--green); transform: translateY(-2px); }
+  .detail-card .pic {
+    flex-shrink: 0;
+    width: 60px; height: 60px;
+    border-radius: 10px;
+    image-rendering: pixelated;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background: var(--green-light);
+    border: 1px solid var(--line);
+  }
+  .detail-card h3 { font-size: 15px; margin: 0 0 4px; line-height: 1.5; }
+  .detail-card p { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  .detail-card .more { font-size: 12px; color: var(--green-dark); font-weight: 700; }
+  .mode-note {
+    margin-top: 22px;
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--card);
+    border-left: 5px solid var(--green);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .mode-note b { color: var(--text); }
+  .sub-h { font-size: 19px; margin: 56px 0 6px; color: var(--green-dark); }
+
+  /* ---------- くわしく設定の画面 ---------- */
+  .shots { display: flex; flex-direction: column; gap: 36px; }
+  .shot-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .shot-row.reverse { grid-template-columns: 1fr 1.1fr; }
+  .shot-row.reverse .shot-text { order: 2; }
+  .shot-row img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #d7dde5;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+  .shot-text .tag {
+    display: inline-block;
+    color: #fff;
+    background: var(--blue);
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+  }
+  .shot-text h3 { margin: 8px 0 8px; font-size: 19px; }
+  .shot-text p { color: var(--muted); font-size: 14px; margin: 0; }
+  @media (max-width: 760px) {
+    .shot-row, .shot-row.reverse { grid-template-columns: 1fr; gap: 16px; }
+    .shot-row.reverse .shot-text { order: 0; }
+  }
+
+  /* ---------- よくある質問 ---------- */
+  .faq { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .faq details {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .faq details[open] { border-color: var(--green); }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+  .faq summary::marker { color: var(--green); }
+  .faq details p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+  .faq details p b { color: var(--text); }
+
+  /* ---------- ダウンロード ---------- */
+  .dl-panel {
+    background: var(--card);
+    border: 2px solid var(--green);
+    border-radius: 14px;
+    padding: 40px;
+    text-align: center;
+  }
+  .dl-panel h2 { margin-bottom: 6px; display: inline-block; text-align: left; }
+  .dl-meta {
+    display: flex;
+    justify-content: center;
+    gap: 10px 22px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 22px 0 30px;
+  }
+  .dl-meta b { color: var(--text); }
+  .dl-steps {
+    list-style: none;
+    margin: 34px auto 0;
+    padding: 0;
+    max-width: 620px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .dl-steps li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .dl-steps li b { color: var(--text); }
+  .step-num {
+    flex-shrink: 0;
+    width: 30px; height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    color: #fff;
+    background: var(--green);
+    border-radius: 50%;
+    margin-top: 1px;
+  }
+  .dl-advanced {
+    max-width: 620px;
+    margin: 26px auto 0;
+    text-align: left;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .dl-advanced summary { cursor: pointer; }
+  .dl-advanced p { margin: 10px 0 0; line-height: 1.9; }
+  .dl-advanced code { word-break: break-all; color: var(--text); font-size: 11px; }
+
+  /* ---------- 更新履歴 ---------- */
+  .changelog { max-width: 720px; margin: 0 auto; }
+  .changelog-entry {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .changelog-entry.latest { border: 2px solid var(--green); }
+  .changelog-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .changelog-version { font-family: "Press Start 2P", monospace; font-size: 12px; color: var(--green-dark); }
+  .changelog-badge {
+    font-size: 11px;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+  .changelog-entry ul { margin: 0; padding-left: 20px; }
+  .changelog-entry li { font-size: 13px; color: var(--muted); margin: 4px 0; }
+  .changelog-entry li b { color: var(--text); }
+  .older-log summary {
+    cursor: pointer;
+    text-align: center;
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 14px;
+    margin: 6px 0 16px;
+  }
+
+  /* ---------- 一番下 ---------- */
+  footer {
+    padding: 40px 0 60px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  footer a { color: var(--muted); text-decoration: underline; }
+  footer .back-to-tools {
+    display: inline-block;
+    color: var(--green-dark);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  footer .back-to-tools:hover { text-decoration: underline; }
+  footer .license-badge {
+    display: inline-block;
+    font-size: 11px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 560px) {
+    section { padding: 44px 0; }
+    .dl-panel { padding: 26px 18px; }
+    .hero { padding: 56px 0 48px; }
+  }
+  .not-xray {
+    margin: 22px 0 0;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: #fffbea;
+    border: 1px solid #f0d98a;
+    color: var(--text, #23332a);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .not-xray b { color: #8a5a00; }
+  .steps .step-shot { max-width: 100%; height: auto; }
+  code { font-family: Consolas, 'Courier New', monospace; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="ore-grid">
+      <div class="cell stone"></div>
+      <div class="cell gold"></div>
+      <div class="cell stone"></div>
+      <div class="cell emerald"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell emerald highlight"></div>
+      <div class="cell emerald"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell gold"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell gold"></div>
+      <div class="cell gold"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell redstone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell emerald"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell gold"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell gold"></div>
+      <div class="cell stone"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell emerald"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell stone"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+      <div class="cell redstone"></div>
+      <div class="cell gold"></div>
+      <div class="cell diamond"></div>
+      <div class="cell stone"></div>
+  </div>
+
+
+  <a class="lang-switch" href="../index.html?v=l5k1pa" lang="ja" hreflang="ja">🌐 日本語</a>
+
+  <div class="wrap hero-inner">
+    <span class="eyebrow pixel">SHUN-CHA'S MINECRAFT TOOL</span>
+    <h1 class="pixel">Prism Ore</h1>
+    <p class="former-name">Formerly “OreHighlighter” (renamed in v2.3.1)</p>
+    <p class="tagline">Make hard-to-see ores easy to spot.</p>
+    <p class="promise">Just choose and click. A glowing-ore resource pack in <em>4 steps</em>.</p>
+    <p class="sub">
+      A Windows app that makes a Minecraft (Java Edition) resource pack where diamond ore and other ores glow — no commands, no coding.
+    </p>
+    <ul class="hero-points">
+      <li>Free</li>
+      <li>No install needed</li>
+      <li>Finds your Minecraft automatically</li>
+      <li>The pack goes straight into Minecraft</li>
+      <li>Not an X-ray tool</li>
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#download">
+        ⛏ Download <span class="version-tag">v2.3.1 / Windows</span>
+      </a>
+      <a class="btn btn-ghost" href="#easy">See the 4 steps ↓</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="easy">
+  <div class="wrap">
+    <h2>Easy mode: done in <span class="accent">4 steps</span></h2>
+    <p class="section-lead">This is the first screen you see. Choose from top to bottom, then press the green button.</p>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-head"><span class="num pixel">1</span><h3>Choose your Minecraft</h3></div>
+        <p>The Minecraft installations found on your PC are listed (official launcher and Prism Launcher). Pick the one you play.</p>
+        <img class="step-shot" src="../img/en_step1.png?v=l5k1pa" alt="Step 1: choose your Minecraft" loading="lazy">
+      </div>
+      <div class="step-card">
+        <div class="step-head"><span class="num pixel">2</span><h3>New pack, or edit one you have?</h3></div>
+        <p>First time? Choose “Make a new pack” and give it any name. You can also edit a pack you made before.</p>
+        <img class="step-shot" src="../img/en_step2.png?v=l5k1pa" alt="Step 2: make a new pack or edit one you have" loading="lazy">
+      </div>
+      <div class="step-card">
+        <div class="step-head"><span class="num pixel">3</span><h3>Choose the ores to light up</h3></div>
+        <p>Tick any of the 10 ores, such as diamond, gold and iron. Deepslate ores glow too.</p>
+        <img class="step-shot" src="../img/en_step3.png?v=l5k1pa" alt="Step 3: choose the ores to light up" loading="lazy">
+      </div>
+      <div class="step-card">
+        <div class="step-head"><span class="num pixel">4</span><h3>Choose how they glow, press the green button</h3></div>
+        <p>Pick “Rainbow + border”, “Border only” or “Blink”. Press the green button and the pack is made and put into your Minecraft.</p>
+        <img class="step-shot" src="../img/en_step4.png?v=l5k1pa" alt="Step 4: choose how the ores glow" loading="lazy">
+      </div>
+    </div>
+
+    <div class="finish">
+      <div>
+        <h3>✔ Turn it on in Minecraft and you're done!</h3>
+        <p>Start Minecraft, open <b>Options → Resource Packs</b>, and move the new pack to the right side (Selected). The ores now glow.</p>
+      </div>
+      <figure style="margin:0;">
+        <img src="../img/demo_rainbow.gif?v=l5k1pa" alt="Diamond ore with the Rainbow + border effect, animated" style="width:100%; max-width:320px; image-rendering:pixelated; border-radius:12px;">
+        <figcaption>“Rainbow + border” — this is how it looks on the block in Minecraft.</figcaption>
+      </figure>
+    </div>
+
+    <p class="not-xray"><b>Not an X-ray tool.</b> Prism Ore only changes how ore blocks look — you still can't see through walls. Some servers don't allow texture packs like this, so please check the server rules first. Only you see the glow; other players don't.</p>
+  </div>
+</section>
+
+<section class="alt" id="detail">
+  <div class="wrap">
+    <h2>Want more? Switch to “<span class="accent">Advanced</span>”</h2>
+    <p class="section-lead">Switch to Advanced at the top of the app to do much more. What you chose in Easy mode carries over.</p>
+    <div class="detail-cards">
+      <div class="detail-card">
+        <img class="pic" src="../img/demo_rainbow.gif?v=l5k1pa" alt="">
+        <div><h3>Make any block glow</h3>
+        <p>Not just ores — choose any block. Combine a fill effect and a border for 15 looks, and adjust thickness, color, brightness and speed.</p></div>
+      </div>
+      <div class="detail-card">
+        <img class="pic" src="../img/detail_icon.png?v=l5k1pa" alt="">
+        <div><h3>Draw your own HUD icons</h3>
+        <p>Redraw hearts, hunger, armor, air bubbles and the crosshair in a pixel-art editor.</p></div>
+      </div>
+      <div class="detail-card">
+        <img class="pic" src="../img/detail_item.png?v=l5k1pa" alt="">
+        <div><h3>Change how items look</h3>
+        <p>Make pickaxes and swords rainbow or blink, or replace them with your own picture.</p></div>
+      </div>
+      <div class="detail-card">
+        <span class="pic">🧩</span>
+        <div><h3>Use textures from mods and packs</h3>
+        <p>Load textures from other resource packs or mods and make those glow too.</p></div>
+      </div>
+      <div class="detail-card">
+        <span class="pic">🤝</span>
+        <div><h3>Share and keep editing</h3>
+        <p>Packs made with Prism Ore can be opened on another PC and edited further.</p></div>
+      </div>
+      <div class="detail-card">
+        <span class="pic">🌐</span>
+        <div><h3>Add your own language</h3>
+        <p>In the <b>Other</b> tab, press <b>Export translation template...</b>, translate the file (e.g. <code>ko_kr.json</code>) and put it in <code>%APPDATA%\PrismOre\lang</code>.</p></div>
+      </div>
+    </div>
+    <figure class="shot" style="margin-top:24px;">
+      <img src="../img/screenshot_english.png?v=l5k1pa" alt="Prism Ore easy mode screen in English" loading="lazy" style="max-width:100%; height:auto; border-radius:12px; border:1px solid #d5e8d5;">
+    </figure>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Is it free?</summary>
+        <p><b>Yes.</b> No sign-up either. It's open source under the MIT License.</p>
+      </details>
+      <details>
+        <summary>Is this X-ray? Will I get banned?</summary>
+        <p>It is <b>not X-ray</b>: it only recolors ore textures, so you can't see ores through stone. Still, some servers forbid ore-highlighting packs, so check the rules before using it on a server.</p>
+      </details>
+      <details>
+        <summary>Can it break my Minecraft or worlds?</summary>
+        <p>No. It only makes a <b>resource pack</b> (files that change how things look). It never touches your worlds or the game. Remove the pack in Options → Resource Packs to go back to normal.</p>
+      </details>
+      <details>
+        <summary>Which PCs and Minecraft versions?</summary>
+        <p><b>Windows</b> only, for <b>Minecraft: Java Edition</b> (not Mac, phones or Bedrock). Minecraft from the official launcher and Prism Launcher is found automatically.</p>
+      </details>
+      <details>
+        <summary>Windows says “Windows protected your PC”.</summary>
+        <p>The app is made by an individual and isn't code-signed, so Windows shows this the first time. Press <b>More info → Run anyway</b>. The exe is built on GitHub Actions; you can check the SHA256 below.</p>
+      </details>
+      <details>
+        <summary>How do I use it in English?</summary>
+        <p>Choose <b>English</b> with 🌐 at the top right of the app. It restarts in English, including block names. The detailed user manual is in Japanese only.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="download">
+  <div class="wrap">
+    <div class="dl-panel">
+      <span class="eyebrow pixel">DOWNLOAD</span>
+      <h2>Try it now</h2>
+      <p class="section-lead" style="margin-bottom:0;">A single exe — no Python needed. Download it and double-click.</p>
+      <div class="dl-meta">
+        <span>Version: <b>v2.3.1</b></span>
+        <span>OS: <b>Windows</b></span>
+        <span>Size: <b>about 46 MB</b></span>
+        <span>License: <b>MIT</b></span>
+      </div>
+      <div class="btn-row">
+        <!-- 新しい版を出したら、日本語ページと同じくタグ名・ファイル名・SHA256 を書き換える -->
+        <a class="btn btn-primary" href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/download/prismore-v2.3.1/PrismOre_v2.3.1.exe">⛏ Download Prism Ore</a>
+      </div>
+      <ol class="dl-steps">
+        <li>
+          <span class="step-num pixel">1</span>
+          <div><b>The download starts right away</b><br>
+          It usually goes to your Downloads folder. Move it anywhere you like — no install needed.</div>
+        </li>
+        <li>
+          <span class="step-num pixel">2</span>
+          <div><b>Double-click to start</b><br>
+          If you see “Windows protected your PC”, press <b>More info → Run anyway</b>. This only appears the first time.</div>
+        </li>
+        <li>
+          <span class="step-num pixel">3</span>
+          <div><b>Updates</b><br>
+          When a new version is out, a notice appears at the top of the app. Download it from this page; your settings carry over.</div>
+        </li>
+      </ol>
+      <details class="dl-advanced">
+        <summary>For advanced users (source and checksum)</summary>
+        <p>
+          The exe is built on a clean GitHub Actions runner and published on GitHub Releases.<br>
+          SHA256: <code>4f34681dae1a8dffe1ae1442d5ba3e3b2ee04de33d85c823529d1d607f294add</code><br>
+          <a href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/tag/prismore-v2.3.1" target="_blank" rel="noopener noreferrer">GitHub release page</a>
+          / <a href="https://github.com/SHUN-CHACHA/minecraft-tools/tree/main/orehighlighter" target="_blank" rel="noopener noreferrer">Source code</a>
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="license-badge">MIT License</span><br>
+    Copyright (c) 2026 Shun-cha (旬茶) / Free to modify, use commercially and redistribute (please keep the copyright notice).<br>
+    Prism Ore is an unofficial fan-made tool. Not affiliated with Mojang or Microsoft.
+  </div>
+</footer>
+
+<script>
+window.addEventListener('load', () => {
+    if (!location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+});
+</script>
+<script src="../../../js/stats-owner.js?v=l5k1pa"></script>
+<!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
+<script src="../../../js/pageview.js?v=l5k1pa" data-page="prism-ore-en"></script>
+</body>
+</html>
