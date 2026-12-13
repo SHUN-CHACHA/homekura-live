@@ -105,6 +105,8 @@
 
         function spawn() {
             if (document.hidden) return;
+            // メンバーの誕生日のお祝い（js/birthday.js がアイコンを下から浮かべている間）は、主役を目立たせるため降らせない
+            if (document.querySelector('.bday-float-layer')) return;
             var phone = window.innerWidth < 600;
             var max = phone ? 3 : 6;
             if (layer.childElementCount >= max) return;
@@ -128,7 +130,8 @@
             layer.appendChild(item);
         }
 
-        spawn();
+        // 最初の1つは少し待ってから（誕生日のお祝いが始まるのを先に待つため）
+        setTimeout(spawn, 1500);
         setInterval(spawn, 2600);
     }
 })();
