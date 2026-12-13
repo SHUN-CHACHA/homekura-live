@@ -1,0 +1,124 @@
+/* ===== ページ全体の背景：お正月柄（門松・鏡餅・鶴・だるま・梅など）の絵（img/themes/2027-newyear-bg.webp）をタイル状に並べる =====
+   冬テーマの氷の洞窟の代わりに使う。上に白っぽい膜を1枚かけて、背景に直接のる文字が読めるようにしている（.5 の数字で濃さを調整） */
+:root body {
+    background-color: #f6efe2;
+    background-image:
+        linear-gradient(rgba(255,252,245,.5), rgba(255,252,245,.5)),
+        url("../../img/themes/2027-newyear-bg.webp");
+    background-size: auto, 768px auto;
+    background-repeat: repeat;
+}
+
+/* ==========================================================
+   homeクラ お正月の飾り（毎年 1/1〜1/7 の松の内に自動で ON）
+   今の季節テーマの上に重ねる「上乗せ」テーマです。色トークンは変えず、飾りだけを足します。
+   ON / OFF と期間は shared/holiday.js が決めます（日本時間で判定）。
+   お試し表示：ページの URL に ?holiday=newyear を付けると、期間外でもこの見た目になります（?holiday=off で消す）。
+   鏡餅・小判・梅の花・羽根・お年玉・羊の顔が降るのは、トップページ（index.html）だけです。
+========================================================== */
+
+/* ===== しめ縄：ロゴの帯の下の端に、ねじった縄と白い紙垂（しで）を下げる ===== */
+:root .banner-container > .ny-shimenawa {
+    position: absolute;
+    left: 0; right: 0; bottom: -18px;
+    height: 36px;
+    z-index: 3;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' shape-rendering='crispEdges'%3E%3Crect x='0' y='1' width='48' height='7' fill='%23d9b25a'/%3E%3Crect x='0' y='1' width='48' height='1' fill='%23f0d58a'/%3E%3Crect x='0' y='7' width='48' height='1' fill='%238f6a22'/%3E%3Cpolygon points='-6%2C2 -3%2C2 1%2C7 -2%2C7' fill='%23a8802e'/%3E%3Cpolygon points='0%2C2 3%2C2 7%2C7 4%2C7' fill='%23a8802e'/%3E%3Cpolygon points='6%2C2 9%2C2 13%2C7 10%2C7' fill='%23a8802e'/%3E%3Cpolygon points='12%2C2 15%2C2 19%2C7 16%2C7' fill='%23a8802e'/%3E%3Cpolygon points='18%2C2 21%2C2 25%2C7 22%2C7' fill='%23a8802e'/%3E%3Cpolygon points='24%2C2 27%2C2 31%2C7 28%2C7' fill='%23a8802e'/%3E%3Cpolygon points='30%2C2 33%2C2 37%2C7 34%2C7' fill='%23a8802e'/%3E%3Cpolygon points='36%2C2 39%2C2 43%2C7 40%2C7' fill='%23a8802e'/%3E%3Cpolygon points='42%2C2 45%2C2 49%2C7 46%2C7' fill='%23a8802e'/%3E%3Crect x='10' y='8' width='5' height='4' fill='%23ffffff'/%3E%3Crect x='10' y='11' width='5' height='1' fill='%23aab4c0'/%3E%3Crect x='12' y='12' width='5' height='4' fill='%23ffffff'/%3E%3Crect x='12' y='15' width='5' height='1' fill='%23aab4c0'/%3E%3Crect x='10' y='16' width='5' height='4' fill='%23ffffff'/%3E%3Crect x='10' y='19' width='5' height='1' fill='%23aab4c0'/%3E%3Crect x='12' y='20' width='5' height='4' fill='%23ffffff'/%3E%3Crect x='12' y='23' width='5' height='1' fill='%23aab4c0'/%3E%3Crect x='34' y='8' width='5' height='4' fill='%23ffffff'/%3E%3Crect x='34' y='11' width='5' height='1' fill='%23aab4c0'/%3E%3Crect x='36' y='12' width='5' height='4' fill='%23ffffff'/%3E%3Crect x='36' y='15' width='5' height='1' fill='%23aab4c0'/%3E%3Crect x='34' y='16' width='5' height='4' fill='%23ffffff'/%3E%3Crect x='34' y='19' width='5' height='1' fill='%23aab4c0'/%3E%3Crect x='36' y='20' width='5' height='4' fill='%23ffffff'/%3E%3Crect x='36' y='23' width='5' height='1' fill='%23aab4c0'/%3E%3C/svg%3E") repeat-x;
+    background-size: 72px 36px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 2px 2px rgba(40,30,10,.3));
+}
+
+/* しめ縄を下げている間は、冬テーマのつららを隠す（白い紙垂と見分けにくいため） */
+:root .banner-container::after { display: none; }
+
+/* ===== カードの上の辺：紅白を縦に区切った帯（紅白幕のように）と金の細い線 ===== */
+:root .card::before,
+:root .news-banner::before,
+:root .pinned-card::before,
+:root .episode-card::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 5px;
+    z-index: 6;
+    pointer-events: none;
+    background: repeating-linear-gradient(90deg, #d6312b 0 12px, #ffffff 12px 24px);
+    border-bottom: 1px solid #e0b43a;
+}
+
+/* ===== カードにマウスを乗せたとき：金色と朱色で光る ===== */
+:root .card::after,
+:root .news-banner::after,
+:root .pinned-card::after,
+:root .episode-card::after {
+    box-shadow:
+        inset 0 0 0 2px #fff4cc,
+        inset 0 0 18px 5px rgba(255,214,120,.7);
+}
+:root .card:hover,
+:root .news-banner:hover,
+:root .pinned-card:hover,
+:root .episode-card:hover {
+    border-color: #e0b43a !important;
+    box-shadow:
+        0 0 0 2px #d6312b,
+        0 0 20px 6px rgba(240,190,60,.6);
+}
+:root a.ev-item:hover,
+:root a.ev-item.today:hover {
+    box-shadow:
+        inset 0 0 0 2px #fff4cc,
+        0 0 0 2px #d6312b,
+        0 0 18px 5px rgba(240,190,60,.6);
+}
+
+/* ===== 右下の「更新」ボタン：朱色に金のふち ===== */
+:root .float-refresh button {
+    background: #d6312b;
+    border-color: #f2c230;
+    color: #ffffff;
+    box-shadow: 0 0 0 2px #ffffff, 0 4px 12px rgba(90,20,10,.35);
+}
+:root .float-refresh.busy button {
+    background: #fffaf0;
+    color: #d6312b;
+    border-color: #f2c230;
+}
+
+/* ===== 経過日数の板：紅と金のふち ===== */
+:root .days-since {
+    box-shadow: 0 0 0 2px #d6312b, 0 0 0 4px #e0b43a, 0 2px 8px rgba(var(--shadow-rgb), .3);
+}
+/* しめ縄の紙垂と重ならないように、少し下げる */
+html.holiday-newyear .days-since { margin-top: 22px; }
+
+/* ===== 降ってくる鏡餅・小判・梅の花・羽根・お年玉・羊の顔（トップページだけ。shared/holiday.js が作る） ===== */
+.holiday-fall-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 900;
+}
+.holiday-fall {
+    position: absolute;
+    top: 0;
+    will-change: transform;
+    animation: holiday-fall linear forwards;
+}
+.holiday-fall img {
+    display: block;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 2px 2px rgba(60,30,10,.3));
+    animation: holiday-sway ease-in-out infinite alternate;
+}
+@keyframes holiday-fall {
+    from { transform: translateY(-80px); }
+    to   { transform: translateY(calc(100vh + 80px)); }
+}
+@keyframes holiday-sway {
+    from { transform: translateX(-18px) rotate(-12deg); }
+    to   { transform: translateX(18px)  rotate(12deg); }
+}
