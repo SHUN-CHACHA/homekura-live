@@ -1,0 +1,142 @@
+/* ==========================================================
+   homeクラ クリスマスの飾り（毎年 12/18〜12/25 に自動で ON）
+   冬テーマ「Deep Freeze」の上に重ねる「上乗せ」テーマです。色トークンは変えず、飾りだけを足します。
+   ON / OFF と期間は shared/holiday.js が決めます（日本時間で判定）。
+   お試し表示：ページの URL に ?holiday=christmas を付けると、期間外でもこの見た目になります（?holiday=off で消す）。
+   サンタ・トナカイ・プレゼントが降るのは、トップページ（index.html）だけです。
+========================================================== */
+
+/* ===== 電飾：ロゴの帯の下の端に、丸い電球を並べて交互に光らせる ===== */
+:root .banner-container > .xmas-lights {
+    position: absolute;
+    left: 0; right: 0; bottom: -4px;
+    height: 24px;
+    z-index: 3;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M0 2Q12 8 24 2Q36 8 48 2' fill='none' stroke='%231d4d2c' stroke-width='1.5'/%3E%3Crect x='5' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='6.5' cy='8.5' r='3.5' fill='%239b2b2b'/%3E%3Crect x='17' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='18.5' cy='8.5' r='3.5' fill='%23a68a2a'/%3E%3Crect x='29' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='30.5' cy='8.5' r='3.5' fill='%232a7a45'/%3E%3Crect x='41' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='42.5' cy='8.5' r='3.5' fill='%232a6a99'/%3E%3C/svg%3E") repeat-x;
+    background-size: 72px 24px;
+}
+:root .banner-container > .xmas-lights::before,
+:root .banner-container > .xmas-lights::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat-x;
+    background-size: 72px 24px;
+    animation: xmas-blink 1.4s steps(1) infinite;
+}
+:root .banner-container > .xmas-lights::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Ccircle cx='6.5' cy='8.5' r='6' fill='%23ff4d4d' fill-opacity='.35'/%3E%3Crect x='5' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='6.5' cy='8.5' r='3.5' fill='%23ff4d4d'/%3E%3Ccircle cx='5.3' cy='7.3' r='1' fill='white' fill-opacity='.85'/%3E%3Ccircle cx='30.5' cy='8.5' r='6' fill='%233ddc6a' fill-opacity='.35'/%3E%3Crect x='29' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='30.5' cy='8.5' r='3.5' fill='%233ddc6a'/%3E%3Ccircle cx='29.3' cy='7.3' r='1' fill='white' fill-opacity='.85'/%3E%3C/svg%3E"); }
+:root .banner-container > .xmas-lights::after  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Ccircle cx='18.5' cy='8.5' r='6' fill='%23ffd23f' fill-opacity='.35'/%3E%3Crect x='17' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='18.5' cy='8.5' r='3.5' fill='%23ffd23f'/%3E%3Ccircle cx='17.3' cy='7.3' r='1' fill='white' fill-opacity='.85'/%3E%3Ccircle cx='42.5' cy='8.5' r='6' fill='%234db8ff' fill-opacity='.35'/%3E%3Crect x='41' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='42.5' cy='8.5' r='3.5' fill='%234db8ff'/%3E%3Ccircle cx='41.3' cy='7.3' r='1' fill='white' fill-opacity='.85'/%3E%3C/svg%3E"); animation-delay: -.7s; }
+@keyframes xmas-blink {
+    0%   { opacity: 1; }
+    50%  { opacity: 0; }
+}
+
+/* ===== 電飾：カードの上の辺にも、小さめの電球を並べる =====
+   カードは ::after を霜（光る縁）に使っているので、電飾は ::before に描く。
+   1つの層しか使えないので、絵ごと入れ替えて交互に光らせる。 */
+:root .card::before,
+:root .news-banner::before,
+:root .pinned-card::before,
+:root .episode-card::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: -3px;
+    height: 18px;
+    z-index: 6;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Ccircle cx='6.5' cy='8.5' r='6' fill='%23ff4d4d' fill-opacity='.35'/%3E%3Crect x='5' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='6.5' cy='8.5' r='3.5' fill='%23ff4d4d'/%3E%3Ccircle cx='5.3' cy='7.3' r='1' fill='white' fill-opacity='.85'/%3E%3Ccircle cx='30.5' cy='8.5' r='6' fill='%233ddc6a' fill-opacity='.35'/%3E%3Crect x='29' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='30.5' cy='8.5' r='3.5' fill='%233ddc6a'/%3E%3Ccircle cx='29.3' cy='7.3' r='1' fill='white' fill-opacity='.85'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M0 2Q12 8 24 2Q36 8 48 2' fill='none' stroke='%231d4d2c' stroke-width='1.5'/%3E%3Crect x='5' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='6.5' cy='8.5' r='3.5' fill='%239b2b2b'/%3E%3Crect x='17' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='18.5' cy='8.5' r='3.5' fill='%23a68a2a'/%3E%3Crect x='29' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='30.5' cy='8.5' r='3.5' fill='%232a7a45'/%3E%3Crect x='41' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='42.5' cy='8.5' r='3.5' fill='%232a6a99'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 54px 18px;
+    background-position: 6px 0;
+    animation: xmas-card-blink 1.4s steps(1) infinite;
+}
+@keyframes xmas-card-blink {
+    0%   { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Ccircle cx='6.5' cy='8.5' r='6' fill='%23ff4d4d' fill-opacity='.35'/%3E%3Crect x='5' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='6.5' cy='8.5' r='3.5' fill='%23ff4d4d'/%3E%3Ccircle cx='5.3' cy='7.3' r='1' fill='white' fill-opacity='.85'/%3E%3Ccircle cx='30.5' cy='8.5' r='6' fill='%233ddc6a' fill-opacity='.35'/%3E%3Crect x='29' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='30.5' cy='8.5' r='3.5' fill='%233ddc6a'/%3E%3Ccircle cx='29.3' cy='7.3' r='1' fill='white' fill-opacity='.85'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M0 2Q12 8 24 2Q36 8 48 2' fill='none' stroke='%231d4d2c' stroke-width='1.5'/%3E%3Crect x='5' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='6.5' cy='8.5' r='3.5' fill='%239b2b2b'/%3E%3Crect x='17' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='18.5' cy='8.5' r='3.5' fill='%23a68a2a'/%3E%3Crect x='29' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='30.5' cy='8.5' r='3.5' fill='%232a7a45'/%3E%3Crect x='41' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='42.5' cy='8.5' r='3.5' fill='%232a6a99'/%3E%3C/svg%3E"); }
+    50%  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Ccircle cx='18.5' cy='8.5' r='6' fill='%23ffd23f' fill-opacity='.35'/%3E%3Crect x='17' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='18.5' cy='8.5' r='3.5' fill='%23ffd23f'/%3E%3Ccircle cx='17.3' cy='7.3' r='1' fill='white' fill-opacity='.85'/%3E%3Ccircle cx='42.5' cy='8.5' r='6' fill='%234db8ff' fill-opacity='.35'/%3E%3Crect x='41' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='42.5' cy='8.5' r='3.5' fill='%234db8ff'/%3E%3Ccircle cx='41.3' cy='7.3' r='1' fill='white' fill-opacity='.85'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M0 2Q12 8 24 2Q36 8 48 2' fill='none' stroke='%231d4d2c' stroke-width='1.5'/%3E%3Crect x='5' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='6.5' cy='8.5' r='3.5' fill='%239b2b2b'/%3E%3Crect x='17' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='18.5' cy='8.5' r='3.5' fill='%23a68a2a'/%3E%3Crect x='29' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='30.5' cy='8.5' r='3.5' fill='%232a7a45'/%3E%3Crect x='41' y='3' width='3' height='2' fill='%233b4a3f'/%3E%3Ccircle cx='42.5' cy='8.5' r='3.5' fill='%232a6a99'/%3E%3C/svg%3E"); }
+}
+@media (prefers-reduced-motion: reduce) {
+    :root .card::before,
+    :root .news-banner::before,
+    :root .pinned-card::before,
+    :root .episode-card::before { animation: none; }
+}
+
+/* ===== カードにマウスを乗せたとき：氷の光の代わりに、あたたかい金色と赤で光る ===== */
+:root .card::after,
+:root .news-banner::after,
+:root .pinned-card::after,
+:root .episode-card::after {
+    box-shadow:
+        inset 0 0 0 2px #fff4cc,
+        inset 0 0 18px 5px rgba(255,214,120,.75);
+}
+:root .card:hover,
+:root .news-banner:hover,
+:root .pinned-card:hover,
+:root .episode-card:hover {
+    border-color: #e0b43a !important;
+    box-shadow:
+        0 0 0 2px #d42a2a,
+        0 0 20px 6px rgba(240,190,60,.6);
+}
+:root a.ev-item:hover,
+:root a.ev-item.today:hover {
+    box-shadow:
+        inset 0 0 0 2px #fff4cc,
+        0 0 0 2px #d42a2a,
+        0 0 18px 5px rgba(240,190,60,.6);
+}
+
+/* ===== 右下の「更新」ボタン：赤いふちの緑（クリスマスカラー） ===== */
+:root .float-refresh button {
+    background: #1f8a4c;
+    border-color: #d42a2a;
+    color: #ffffff;
+    box-shadow: 0 0 0 2px #ffffff, 0 4px 12px rgba(20,60,30,.35);
+}
+:root .float-refresh.busy button {
+    background: #f7fbf8;
+    color: #1f8a4c;
+    border-color: #d42a2a;
+}
+
+/* ===== 経過日数の板：赤と緑のふちどり（クリスマスリボン風） ===== */
+:root .days-since {
+    box-shadow: 0 0 0 2px #d42a2a, 0 0 0 4px #1f8a4c, 0 2px 8px rgba(var(--shadow-rgb), .3);
+}
+
+/* ===== 降ってくるサンタ・トナカイ・プレゼント（トップページだけ。shared/holiday.js が作る） ===== */
+.xmas-fall-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 900;
+}
+.xmas-fall {
+    position: absolute;
+    top: 0;
+    will-change: transform;
+    animation: xmas-fall linear forwards;
+}
+.xmas-fall img {
+    display: block;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 2px 2px rgba(20,40,80,.35));
+    animation: xmas-sway ease-in-out infinite alternate;
+}
+@keyframes xmas-fall {
+    from { transform: translateY(-80px); }
+    to   { transform: translateY(calc(100vh + 80px)); }
+}
+@keyframes xmas-sway {
+    from { transform: translateX(-18px) rotate(-12deg); }
+    to   { transform: translateX(18px)  rotate(12deg); }
+}
+/* 「視差効果を減らす」設定の人には、電飾の点滅を止める（降るものは holiday.js が出さない） */
+@media (prefers-reduced-motion: reduce) {
+    :root .banner-container > .xmas-lights::before,
+    :root .banner-container > .xmas-lights::after { animation: none; }
+    :root .banner-container > .xmas-lights::after { opacity: 0; }
+}
