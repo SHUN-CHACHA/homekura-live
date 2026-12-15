@@ -10,12 +10,12 @@
     <link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="homeクラ合衆国Season3">
 
-    <link rel="stylesheet" href="shared/birthday.css?v=plc7ye">
-    <link rel="stylesheet" href="shared/events.css?v=plc7ye">
-    <link rel="stylesheet" href="shared/notice-line.css?v=plc7ye">
-    <link rel="stylesheet" href="shared/theme.css?v=plc7ye">
-    <script src="shared/theme-preview.js?v=plc7ye"></script>
-    <script src="shared/holiday.js?v=plc7ye" data-fall></script>
+    <link rel="stylesheet" href="shared/birthday.css?v=8km0pa">
+    <link rel="stylesheet" href="shared/events.css?v=8km0pa">
+    <link rel="stylesheet" href="shared/notice-line.css?v=8km0pa">
+    <link rel="stylesheet" href="shared/theme.css?v=8km0pa">
+    <script src="shared/theme-preview.js?v=8km0pa"></script>
+    <script src="shared/holiday.js?v=8km0pa" data-fall></script>
 
     <style>
         body {
@@ -636,6 +636,27 @@
             color: #bbb; font-size: 12px; pointer-events: none;
         }
         #skin3d-controls { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+        /* 🗿 トーテム用の画像（PC だけ。スマホでは Prism Ore を使えないので出さない） */
+        .skin3d-totem { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-color); }
+        .skin3d-totem-title { font-size: 13px; font-weight: bold; color: var(--accent-green); margin-bottom: 8px; }
+        .skin3d-totem-row { display: flex; gap: 10px; justify-content: center; }
+        .skin3d-totem-btn {
+            display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; cursor: pointer;
+            border: 1px solid var(--border-color); border-radius: 10px; background: var(--container-bg);
+            font-size: 13px; font-weight: bold; color: var(--text-color); text-align: left;
+        }
+        .skin3d-totem-btn:hover { border-color: var(--accent-green); background: var(--accent-green-light); }
+        .skin3d-totem-btn canvas {
+            width: 48px; height: 48px; image-rendering: pixelated; border-radius: 6px;
+            background: repeating-conic-gradient(#e6e9ee 0 25%, #ffffff 0 50%) 0 0 / 12px 12px;   /* 透明が分かる市松模様 */
+        }
+        .skin3d-totem-btn small { display: block; font-size: 11px; font-weight: normal; color: var(--secondary-text); }
+        .skin3d-totem-note { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--secondary-text); }
+        .skin3d-totem-fail { display: none; margin: 8px 0 0; font-size: 11px; color: var(--accent-red); }
+        .skin3d-totem.loading .skin3d-totem-btn { opacity: .5; pointer-events: none; }
+        .skin3d-totem.failed .skin3d-totem-row, .skin3d-totem.failed .skin3d-totem-note { display: none; }
+        .skin3d-totem.failed .skin3d-totem-fail { display: block; }
+        @media (max-width: 599px) { .skin3d-totem { display: none; } }
         .skin3d-anim-btn {
             font-size: 12px; font-weight: bold; padding: 6px 12px;
             border-radius: 16px; border: 1px solid var(--border-color);
@@ -782,13 +803,13 @@
 
 <div class="banner-container">
     <div class="header-logo-wrap">
-        <img src="img/logo.png?v=plc7ye" alt="homeクラ" class="header-logo">
-        <img src="img/season3-text.png?v=plc7ye" alt="Season３" class="header-season">
+        <img src="img/logo.png?v=8km0pa" alt="homeクラ" class="header-logo">
+        <img src="img/season3-text.png?v=8km0pa" alt="Season３" class="header-season">
     </div>
 </div>
 
 <!-- 📆 経過日数。数字は js/days-since.js が data-since（日本時間・その日を1日目）から数える。押すと「これまでのイベント」（event-history.html） -->
-<a id="daysSince" class="days-since" href="event-history.html?v=plc7ye" target="_blank" rel="noopener" title="これまでのイベントを見る（新しいタブで開きます）" hidden>
+<a id="daysSince" class="days-since" href="event-history.html?v=8km0pa" target="_blank" rel="noopener" title="これまでのイベントを見る（新しいタブで開きます）" hidden>
     <span data-since="2025-10-16">🏠 homeクラ 開始から <b class="ds-num"></b>日目</span>
     <span data-since="2026-10-18">🗽 Season3 開幕から <b class="ds-num"></b>日目</span>
     <span class="ds-more">📚 これまでのイベント ›</span>
@@ -807,11 +828,11 @@
 
 <div class="top-buttons-wrapper">
     <!-- 旬茶のMinecraftツール一覧（tools/index.html）。絵はドット絵のつるはし（img/tools-icon.svg）。スマホでは出さない（MOD などは PC でしか使えないため） -->
-    <a href="tools/index.html?v=plc7ye" class="yurugp-btn tools-btn" target="_blank" title="旬茶のMinecraftツール">
-        <img src="img/tools-icon.svg?v=plc7ye" alt="旬茶のMinecraftツール">
+    <a href="tools/index.html?v=8km0pa" class="yurugp-btn tools-btn" target="_blank" title="旬茶のMinecraftツール">
+        <img src="img/tools-icon.svg?v=8km0pa" alt="旬茶のMinecraftツール">
     </a>
     <a href="https://modrinth.com/user/SHUNCHA" class="yurugp-btn modrinth-btn" target="_blank" title="Modrinth">
-        <img src="img/modrinth-icon.png?v=plc7ye" alt="Modrinth">
+        <img src="img/modrinth-icon.png?v=8km0pa" alt="Modrinth">
     </a>
     <script>
     // data-show-until="YYYY-MM-DD" の付いたものは、その日（日本時間）を過ぎたら消す。開きっぱなしでも日付が変わったら消す
@@ -858,8 +879,8 @@
 </div>
 
 <div class="map-link-container">
-    <a href="minecraft_map.html?v=plc7ye" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
-    <a href="season2/index.html?v=plc7ye" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
+    <a href="minecraft_map.html?v=8km0pa" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
+    <a href="season2/index.html?v=8km0pa" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
 </div>
 
 <div class="main-wrapper">
@@ -896,17 +917,17 @@
     <div class="news-past">
         <div class="news-past-head">📚 これまでの回</div>
         <div id="newsPastList" class="news-past-list"></div>
-        <a class="news-past-all" href="news.html?v=plc7ye">過去の回一覧 →</a>
+        <a class="news-past-all" href="news.html?v=8km0pa">過去の回一覧 →</a>
     </div>
     </div>
-    <div class="news-list-link"><a href="news.html?v=plc7ye">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
+    <div class="news-list-link"><a href="news.html?v=8km0pa">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
     </div>
     </div>
 
     <!-- 🎂 今月と来月の誕生日（js/birthday.js が中身を作る。誕生日は js/data/config.js の "birthday"） -->
     <div id="birthdaySection" class="section-box bday-pc-only" style="display: none;">
         <div class="section-title" style="color:var(--accent-yellow)">🎂 今月と来月の誕生日
-            <a class="bday-year-link" href="birthday.html?v=plc7ye" data-bday-year>📅 年間リスト ›</a>
+            <a class="bday-year-link" href="birthday.html?v=8km0pa" data-bday-year>📅 年間リスト ›</a>
         </div>
         <div class="bday-message" style="display: none;"></div>
         <div class="bday-groups"></div>
@@ -945,7 +966,7 @@
 
     <div class="section-box" id="member">
         <div class="section-title">👥 メンバー一覧
-            <a href="members.pdf?v=plc7ye" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
+            <a href="members.pdf?v=8km0pa" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
         </div>
         <div id="allList" class="list-container"></div>
     </div>
@@ -954,14 +975,14 @@
 <!-- 📱 スマホだけ：ツール一覧・Modrinth のボタンは出さないので、PC で見られることだけ案内する -->
 <p class="pc-tools-note">🛠️ 旬茶のMinecraftツール（MOD・アプリ）は、PC でこのページを開くと<br>上のつるはしのボタンから見られます</p>
 
-<script src="js/data/config.js?v=plc7ye"></script>
-<script src="js/data/news.js?v=plc7ye"></script>
-<script src="js/birthday.js?v=plc7ye"></script>
-<script src="js/days-since.js?v=plc7ye"></script>
-<script src="js/events.js?v=plc7ye"></script>
-<script src="js/notice-line.js?v=plc7ye"></script>
-<script src="js/news-list.js?v=plc7ye"></script>
-<script src="js/stats-owner.js?v=plc7ye"></script>
+<script src="js/data/config.js?v=8km0pa"></script>
+<script src="js/data/news.js?v=8km0pa"></script>
+<script src="js/birthday.js?v=8km0pa"></script>
+<script src="js/days-since.js?v=8km0pa"></script>
+<script src="js/events.js?v=8km0pa"></script>
+<script src="js/notice-line.js?v=8km0pa"></script>
+<script src="js/news-list.js?v=8km0pa"></script>
+<script src="js/stats-owner.js?v=8km0pa"></script>
 
 <!-- 🧊 3Dスキンビューアー用ライブラリ（ESM配信のみのためmoduleで読み込みwindowに公開） -->
 <script type="module">
@@ -977,7 +998,7 @@ const PROXY_URL = (window.CONFIG?.YOUTUBE_PROXY_URL || '').replace(/\/$/, '');
 const CACHE_DURATION_MS         = window.CONFIG?.CACHE_DURATION_MS          ?? (5  * 60 * 1000);
 const CHANNEL_ICON_CACHE_DURATION_MS = window.CONFIG?.CHANNEL_ICON_CACHE_DURATION_MS ?? (24 * 60 * 60 * 1000);
 // 画像のキャッシュ対策用バージョン番号（コミット時に scripts/bump-asset-version.ps1 が自動更新する）
-const ASSET_VERSION = 'plc7ye';
+const ASSET_VERSION = '8km0pa';
 let channels = [];
 let reservedVideos = JSON.parse(localStorage.getItem('reserved_videos') || '[]');
 let timeLeft = 600;
@@ -1435,6 +1456,7 @@ function renderGrids(chInfoMap, vItems, newsItems = [], twitchLive = [], twitchA
         const canShow3D = rawUuid !== "";
         const safeUuidAttr = rawUuid.replace(/'/g, "&#39;");
         const safeNameAttr = ch.name.replace(/'/g, "&#39;");
+        const safeMcIdAttr = rawMcId.replace(/[^A-Za-z0-9_]/g, '');
 
         // Twitch で配信中か（config.js の twitchId で照らし合わせる）。
         // YouTube でも配信中なら YouTube のカードに「Twitch」の印を付けて1枠にまとめ、Twitch だけの時は Twitch のカードを作る
@@ -1449,7 +1471,7 @@ function renderGrids(chInfoMap, vItems, newsItems = [], twitchLive = [], twitchA
                 <div class="btn-area">
                     <button class="btn btn-detail" onclick='openSnsModal(${chJson})'>🔗 詳細</button>
                     <a href="#member" class="btn btn-member">👥 一覧</a>
-                    ${canShow3D ? `<button class="btn btn-detail" onclick="openSkin3DModal('${safeUuidAttr}', '${safeNameAttr}')">🧊 3Dスキン</button>` : ''}
+                    ${canShow3D ? `<button class="btn btn-detail" onclick="openSkin3DModal('${safeUuidAttr}', '${safeNameAttr}', '${safeMcIdAttr}')">🧊 3Dスキン</button>` : ''}
                     ${extra}
                 </div>`;
 
@@ -1513,7 +1535,7 @@ function renderGrids(chInfoMap, vItems, newsItems = [], twitchLive = [], twitchA
                 <div class="btn-area">
                     <button class="btn btn-detail" onclick='openSnsModal(${chJson})'>🔗 詳細</button>
                     <a href="#member" class="btn btn-member">👥 一覧</a>
-                    ${canShow3D ? `<button class="btn btn-detail" onclick="openSkin3DModal('${safeUuidAttr}', '${safeNameAttr}')">🧊 3Dスキン</button>` : ''}
+                    ${canShow3D ? `<button class="btn btn-detail" onclick="openSkin3DModal('${safeUuidAttr}', '${safeNameAttr}', '${safeMcIdAttr}')">🧊 3Dスキン</button>` : ''}
                     ${(isUpcoming && startTime) ? `<button class="btn btn-reserve ${isReserved?'active':''}" onclick="toggleReserve('${lastV.id}', '${ch.name}', '${startTime}')">🔔 ${isReserved?'予約中':'通知予約'}</button>` : ''}
                 </div>
             </div>`;
@@ -1594,7 +1616,7 @@ function renderGrids(chInfoMap, vItems, newsItems = [], twitchLive = [], twitchA
         }
 
         const resolvedImg = imgPath !== "" ? `${imgPath}?v=${ASSET_VERSION}` : "avatars/fallback.svg";
-        const mcHeadHtml = `<div class="mc-head-box ${canShow3D ? 'mc-head-clickable' : ''}" style="border-color:${ch.color || 'var(--border-color)'}" ${canShow3D ? `onclick="openSkin3DModal('${safeUuidAttr}', '${safeNameAttr}')" title="3Dスキンを見る"` : ''}>
+        const mcHeadHtml = `<div class="mc-head-box ${canShow3D ? 'mc-head-clickable' : ''}" style="border-color:${ch.color || 'var(--border-color)'}" ${canShow3D ? `onclick="openSkin3DModal('${safeUuidAttr}', '${safeNameAttr}', '${safeMcIdAttr}')" title="3Dスキンを見る"` : ''}>
             <img class="mc-head-img" src="${resolvedImg}" alt="${ch.name}"
                  onerror="this.onerror=null; this.src='avatars/fallback.svg';">
         </div>`;
@@ -1809,7 +1831,7 @@ function closeSnsModal() {
 // ==========================================================
 let skin3DViewer = null;
 
-function openSkin3DModal(uuid, memberName) {
+function openSkin3DModal(uuid, memberName, mcId) {
     if (!uuid) return;
     const modal = document.getElementById('skin3d-modal');
     const loading = document.getElementById('skin3d-loading');
@@ -1819,6 +1841,7 @@ function openSkin3DModal(uuid, memberName) {
     modal.classList.add('open');
 
     const skinUrl = `https://api.mineatar.io/skin/${encodeURIComponent(uuid)}`;
+    prepareTotemImages(skinUrl, mcId);
 
     if (typeof skinview3d === 'undefined') {
         loading.textContent = '3D表示ライブラリの読み込みに失敗しました';
@@ -1868,6 +1891,145 @@ function setSkin3DAnimation(type) {
     } else if (type === 'run') {
         skin3DViewer.animation = new skinview3d.RunningAnimation();
     }
+}
+
+// ==========================================================
+// 🗿 トーテム用の画像（Prism Ore のアイテムテクスチャ編集で、トーテムの「外部PNG」に使う）
+//   3Dの画面を撮るのではなく、スキンPNGの正面の面（頭・体・腕・足）をドットのまま切り出して並べる。
+//   ・ちびキャラ 16×16：頭 8×8 をそのまま、体・腕・足は縦を縮めて、持ち物の枠でも顔が分かる形
+//   ・等身 32×32　　　：幅16（細い腕は14）×高さ32の直立の姿を、32×32 の真ん中に置く
+//   Prism Ore に合わせて、透明は 0 か 255 だけ（半透明なし）、大きさは 64px 以下、透過PNG で保存する。
+//   内側のレイヤーはマイクラと同じく不透明として描き、外側のレイヤー（帽子・上着など）を重ねる。
+// ==========================================================
+let totemImages = null;   // { chibi: canvas, full: canvas, mcId }
+let totemToken = 0;       // 別のメンバーを開き直したとき、古い読み込み結果を使わないため
+
+function loadSkinImage(url) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = url;
+    });
+}
+
+function readSkinFaces(img) {
+    const legacy = img.height * 2 === img.width;           // 昔の 64×32 のスキン
+    const W = 64, H = legacy ? 32 : 64;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;                         // 高解像度スキンも 64 マスに合わせる
+    g.drawImage(img, 0, 0, W, H);
+    const data = g.getImageData(0, 0, W, H).data;
+    const px = (x, y) => { const i = (y * W + x) * 4; return [data[i], data[i + 1], data[i + 2], data[i + 3]]; };
+    const rect = (x, y, w, h) => Array.from({ length: h }, (_, r) => Array.from({ length: w }, (_, q) => px(x + q, y + r)));
+    const flip = (f) => f.map(row => row.slice().reverse());
+    // 細い腕（3px）のスキン：右腕の右端の列（x=54〜55, y=20〜31）が透明
+    let slim = false;
+    if (!legacy) {
+        slim = true;
+        for (let y = 20; y < 32 && slim; y++) for (let x = 54; x < 56; x++) if (px(x, y)[3] !== 0) { slim = false; break; }
+    }
+    const aw = slim ? 3 : 4;
+    // 内側は不透明にしてから、外側を重ねる（外側は アルファ128以上だけ使う）
+    const merge = (inner, outer) => inner.map((row, r) => row.map((p, q) => {
+        const o = outer && outer[r][q];
+        return (o && o[3] >= 128) ? [o[0], o[1], o[2], 255] : [p[0], p[1], p[2], 255];
+    }));
+    const rArm = rect(44, 20, aw, 12), rLeg = rect(4, 20, 4, 12);
+    return {
+        aw,
+        head: merge(rect(8, 8, 8, 8), rect(40, 8, 8, 8)),
+        body: merge(rect(20, 20, 8, 12), legacy ? null : rect(20, 36, 8, 12)),
+        // 正面から見て左に「右腕・右足」、右に「左腕・左足」が来る
+        rArm: merge(rArm, legacy ? null : rect(44, 36, aw, 12)),
+        lArm: legacy ? merge(flip(rArm), null) : merge(rect(36, 52, aw, 12), rect(52, 52, aw, 12)),
+        rLeg: merge(rLeg, legacy ? null : rect(4, 36, 4, 12)),
+        lLeg: legacy ? merge(flip(rLeg), null) : merge(rect(20, 52, 4, 12), rect(4, 52, 4, 12)),
+    };
+}
+
+// face を (x, y) に置く。rows / cols を渡すと、その行・列だけを使って縮める（最近傍）
+function putFace(img, face, x, y, rows, cols) {
+    rows = rows || face.map((_, i) => i);
+    cols = cols || face[0].map((_, i) => i);
+    rows.forEach((r, j) => cols.forEach((q, i) => {
+        const p = face[r][q], k = ((y + j) * img.width + (x + i)) * 4;
+        img.data[k] = p[0]; img.data[k + 1] = p[1]; img.data[k + 2] = p[2]; img.data[k + 3] = 255;
+    }));
+}
+const pickRows = (from, to) => Array.from({ length: to }, (_, i) => Math.floor((i + 0.5) * from / to));
+
+function makeTotemCanvas(f, mode) {
+    const size = mode === 'chibi' ? 16 : 32;
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    const g = c.getContext('2d');
+    const img = g.createImageData(size, size);   // はじめは全部透明
+    if (mode === 'chibi') {
+        const body5 = pickRows(12, 5), leg3 = pickRows(12, 3), arm2 = pickRows(f.aw, 2);
+        putFace(img, f.head, 4, 0);
+        putFace(img, f.body, 4, 8, body5);
+        putFace(img, f.rArm, 2, 8, body5, arm2);
+        putFace(img, f.lArm, 12, 8, body5, arm2);
+        putFace(img, f.rLeg, 4, 13, leg3);
+        putFace(img, f.lLeg, 8, 13, leg3);
+    } else {
+        const x0 = (32 - (8 + f.aw * 2)) / 2;   // ふつうの腕 8、細い腕 9
+        putFace(img, f.head, x0 + f.aw, 0);
+        putFace(img, f.rArm, x0, 8);
+        putFace(img, f.body, x0 + f.aw, 8);
+        putFace(img, f.lArm, x0 + f.aw + 8, 8);
+        putFace(img, f.rLeg, x0 + f.aw, 20);
+        putFace(img, f.lLeg, x0 + f.aw + 4, 20);
+    }
+    g.putImageData(img, 0, 0);
+    return c;
+}
+
+function prepareTotemImages(skinUrl, mcId) {
+    const token = ++totemToken;
+    totemImages = null;
+    const box = document.getElementById('skin3d-totem');
+    if (!box) return;
+    box.classList.add('loading');
+    box.classList.remove('failed');
+    ['chibi', 'full'].forEach(m => {
+        const prev = document.getElementById('totem-prev-' + m);
+        prev.getContext('2d').clearRect(0, 0, prev.width, prev.height);
+    });
+    loadSkinImage(skinUrl).then(img => {
+        if (token !== totemToken) return;
+        const faces = readSkinFaces(img);
+        totemImages = { chibi: makeTotemCanvas(faces, 'chibi'), full: makeTotemCanvas(faces, 'full'), mcId: mcId || 'skin' };
+        ['chibi', 'full'].forEach(m => {
+            const prev = document.getElementById('totem-prev-' + m);
+            const g = prev.getContext('2d');
+            g.imageSmoothingEnabled = false;
+            g.clearRect(0, 0, prev.width, prev.height);
+            g.drawImage(totemImages[m], 0, 0, prev.width, prev.height);
+        });
+        box.classList.remove('loading');
+    }).catch(() => {
+        if (token !== totemToken) return;
+        box.classList.remove('loading');
+        box.classList.add('failed');
+    });
+}
+
+function saveTotemImage(mode) {
+    if (!totemImages) return;
+    totemImages[mode].toBlob(blob => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `totem_${totemImages.mcId}_${mode === 'chibi' ? 'chibi16' : 'full32'}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, 'image/png');
 }
 
 function closeSkin3DModal() {
@@ -1927,6 +2089,21 @@ document.addEventListener('DOMContentLoaded', () => {
             <button class="skin3d-anim-btn" data-anim="idle" onclick="setSkin3DAnimation('idle')">🧍 静止</button>
             <button class="skin3d-anim-btn" data-anim="walk" onclick="setSkin3DAnimation('walk')">🚶 歩く</button>
             <button class="skin3d-anim-btn" data-anim="run" onclick="setSkin3DAnimation('run')">🏃 走る</button>
+        </div>
+        <div id="skin3d-totem" class="skin3d-totem">
+            <div class="skin3d-totem-title">🗿 トーテム用の画像を保存</div>
+            <div class="skin3d-totem-row">
+                <button type="button" class="skin3d-totem-btn" onclick="saveTotemImage('chibi')" title="持ち物の枠でも顔が分かる、頭の大きい形">
+                    <canvas id="totem-prev-chibi" width="64" height="64"></canvas>
+                    <span>ちびキャラ<small>16×16</small></span>
+                </button>
+                <button type="button" class="skin3d-totem-btn" onclick="saveTotemImage('full')" title="スキンの形そのままの、直立した姿">
+                    <canvas id="totem-prev-full" width="64" height="64"></canvas>
+                    <span>等身<small>32×32</small></span>
+                </button>
+            </div>
+            <p class="skin3d-totem-note"><a href="tools/prism-ore/index.html?v=8km0pa" target="_blank" rel="noopener">Prism Ore</a> の「アイテムテクスチャ編集」で、<br>トーテムの外部PNGに選ぶと使えます</p>
+            <p class="skin3d-totem-fail">スキンが読み込めなかったので、作れませんでした</p>
         </div>
         <button id="skin3d-close-btn" onclick="closeSkin3DModal()">閉じる</button>
     </div>
