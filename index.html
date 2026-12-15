@@ -10,12 +10,12 @@
     <link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="homeクラ合衆国Season3">
 
-    <link rel="stylesheet" href="shared/birthday.css?v=2fcd9s">
-    <link rel="stylesheet" href="shared/events.css?v=2fcd9s">
-    <link rel="stylesheet" href="shared/notice-line.css?v=2fcd9s">
-    <link rel="stylesheet" href="shared/theme.css?v=2fcd9s">
-    <script src="shared/theme-preview.js?v=2fcd9s"></script>
-    <script src="shared/holiday.js?v=2fcd9s" data-fall></script>
+    <link rel="stylesheet" href="shared/birthday.css?v=802riu">
+    <link rel="stylesheet" href="shared/events.css?v=802riu">
+    <link rel="stylesheet" href="shared/notice-line.css?v=802riu">
+    <link rel="stylesheet" href="shared/theme.css?v=802riu">
+    <script src="shared/theme-preview.js?v=802riu"></script>
+    <script src="shared/holiday.js?v=802riu" data-fall></script>
 
     <style>
         body {
@@ -657,6 +657,28 @@
         .skin3d-totem.failed .skin3d-totem-row, .skin3d-totem.failed .skin3d-totem-note { display: none; }
         .skin3d-totem.failed .skin3d-totem-fail { display: block; }
         @media (max-width: 599px) { .skin3d-totem { display: none; } }
+        /* トーテムの画像を保存する前の確認（3Dスキンの画面の上に重ねる） */
+        #totem-confirm {
+            display: none; position: fixed; inset: 0; z-index: 9999;
+            background: rgba(0,0,0,0.45); align-items: center; justify-content: center;
+        }
+        #totem-confirm.open { display: flex; }
+        #totem-confirm-inner {
+            background: #fff; border-radius: 16px; padding: 18px 22px; text-align: center; max-width: 92vw;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: modalIn 0.2s ease;
+        }
+        #totem-confirm-inner h3 { margin: 0 0 12px; font-size: 15px; color: var(--accent-green); }
+        #totem-confirm-img {
+            width: 192px; height: 192px; image-rendering: pixelated; border-radius: 8px; border: 1px solid var(--border-color);
+            background: repeating-conic-gradient(#e6e9ee 0 25%, #ffffff 0 50%) 0 0 / 24px 24px;
+        }
+        .totem-confirm-kind { margin-top: 8px; font-size: 13px; color: var(--text-color); }
+        .totem-confirm-name { font-size: 12px; font-family: Consolas, monospace; color: var(--secondary-text); margin-top: 2px; }
+        .totem-confirm-where { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--secondary-text); max-width: 260px; }
+        .totem-confirm-btns { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+        .totem-confirm-btns button { font-size: 13px; font-weight: bold; padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+        .totem-confirm-save { background: var(--accent-green); color: #fff; border: none; }
+        .totem-confirm-cancel { background: var(--container-bg); color: var(--text-color); border: 1px solid var(--border-color); }
         .skin3d-anim-btn {
             font-size: 12px; font-weight: bold; padding: 6px 12px;
             border-radius: 16px; border: 1px solid var(--border-color);
@@ -803,13 +825,13 @@
 
 <div class="banner-container">
     <div class="header-logo-wrap">
-        <img src="img/logo.png?v=2fcd9s" alt="homeクラ" class="header-logo">
-        <img src="img/season3-text.png?v=2fcd9s" alt="Season３" class="header-season">
+        <img src="img/logo.png?v=802riu" alt="homeクラ" class="header-logo">
+        <img src="img/season3-text.png?v=802riu" alt="Season３" class="header-season">
     </div>
 </div>
 
 <!-- 📆 経過日数。数字は js/days-since.js が data-since（日本時間・その日を1日目）から数える。押すと「これまでのイベント」（event-history.html） -->
-<a id="daysSince" class="days-since" href="event-history.html?v=2fcd9s" target="_blank" rel="noopener" title="これまでのイベントを見る（新しいタブで開きます）" hidden>
+<a id="daysSince" class="days-since" href="event-history.html?v=802riu" target="_blank" rel="noopener" title="これまでのイベントを見る（新しいタブで開きます）" hidden>
     <span data-since="2025-10-16">🏠 homeクラ 開始から <b class="ds-num"></b>日目</span>
     <span data-since="2026-10-18">🗽 Season3 開幕から <b class="ds-num"></b>日目</span>
     <span class="ds-more">📚 これまでのイベント ›</span>
@@ -828,11 +850,11 @@
 
 <div class="top-buttons-wrapper">
     <!-- 旬茶のMinecraftツール一覧（tools/index.html）。絵はドット絵のつるはし（img/tools-icon.svg）。スマホでは出さない（MOD などは PC でしか使えないため） -->
-    <a href="tools/index.html?v=2fcd9s" class="yurugp-btn tools-btn" target="_blank" title="旬茶のMinecraftツール">
-        <img src="img/tools-icon.svg?v=2fcd9s" alt="旬茶のMinecraftツール">
+    <a href="tools/index.html?v=802riu" class="yurugp-btn tools-btn" target="_blank" title="旬茶のMinecraftツール">
+        <img src="img/tools-icon.svg?v=802riu" alt="旬茶のMinecraftツール">
     </a>
     <a href="https://modrinth.com/user/SHUNCHA" class="yurugp-btn modrinth-btn" target="_blank" title="Modrinth">
-        <img src="img/modrinth-icon.png?v=2fcd9s" alt="Modrinth">
+        <img src="img/modrinth-icon.png?v=802riu" alt="Modrinth">
     </a>
     <script>
     // data-show-until="YYYY-MM-DD" の付いたものは、その日（日本時間）を過ぎたら消す。開きっぱなしでも日付が変わったら消す
@@ -879,8 +901,8 @@
 </div>
 
 <div class="map-link-container">
-    <a href="minecraft_map.html?v=2fcd9s" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
-    <a href="season2/index.html?v=2fcd9s" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
+    <a href="minecraft_map.html?v=802riu" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
+    <a href="season2/index.html?v=802riu" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
 </div>
 
 <div class="main-wrapper">
@@ -917,17 +939,17 @@
     <div class="news-past">
         <div class="news-past-head">📚 これまでの回</div>
         <div id="newsPastList" class="news-past-list"></div>
-        <a class="news-past-all" href="news.html?v=2fcd9s">過去の回一覧 →</a>
+        <a class="news-past-all" href="news.html?v=802riu">過去の回一覧 →</a>
     </div>
     </div>
-    <div class="news-list-link"><a href="news.html?v=2fcd9s">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
+    <div class="news-list-link"><a href="news.html?v=802riu">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
     </div>
     </div>
 
     <!-- 🎂 今月と来月の誕生日（js/birthday.js が中身を作る。誕生日は js/data/config.js の "birthday"） -->
     <div id="birthdaySection" class="section-box bday-pc-only" style="display: none;">
         <div class="section-title" style="color:var(--accent-yellow)">🎂 今月と来月の誕生日
-            <a class="bday-year-link" href="birthday.html?v=2fcd9s" data-bday-year>📅 年間リスト ›</a>
+            <a class="bday-year-link" href="birthday.html?v=802riu" data-bday-year>📅 年間リスト ›</a>
         </div>
         <div class="bday-message" style="display: none;"></div>
         <div class="bday-groups"></div>
@@ -966,7 +988,7 @@
 
     <div class="section-box" id="member">
         <div class="section-title">👥 メンバー一覧
-            <a href="members.pdf?v=2fcd9s" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
+            <a href="members.pdf?v=802riu" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
         </div>
         <div id="allList" class="list-container"></div>
     </div>
@@ -975,14 +997,14 @@
 <!-- 📱 スマホだけ：ツール一覧・Modrinth のボタンは出さないので、PC で見られることだけ案内する -->
 <p class="pc-tools-note">🛠️ 旬茶のMinecraftツール（MOD・アプリ）は、PC でこのページを開くと<br>上のつるはしのボタンから見られます</p>
 
-<script src="js/data/config.js?v=2fcd9s"></script>
-<script src="js/data/news.js?v=2fcd9s"></script>
-<script src="js/birthday.js?v=2fcd9s"></script>
-<script src="js/days-since.js?v=2fcd9s"></script>
-<script src="js/events.js?v=2fcd9s"></script>
-<script src="js/notice-line.js?v=2fcd9s"></script>
-<script src="js/news-list.js?v=2fcd9s"></script>
-<script src="js/stats-owner.js?v=2fcd9s"></script>
+<script src="js/data/config.js?v=802riu"></script>
+<script src="js/data/news.js?v=802riu"></script>
+<script src="js/birthday.js?v=802riu"></script>
+<script src="js/days-since.js?v=802riu"></script>
+<script src="js/events.js?v=802riu"></script>
+<script src="js/notice-line.js?v=802riu"></script>
+<script src="js/news-list.js?v=802riu"></script>
+<script src="js/stats-owner.js?v=802riu"></script>
 
 <!-- 🧊 3Dスキンビューアー用ライブラリ（ESM配信のみのためmoduleで読み込みwindowに公開） -->
 <script type="module">
@@ -998,7 +1020,7 @@ const PROXY_URL = (window.CONFIG?.YOUTUBE_PROXY_URL || '').replace(/\/$/, '');
 const CACHE_DURATION_MS         = window.CONFIG?.CACHE_DURATION_MS          ?? (5  * 60 * 1000);
 const CHANNEL_ICON_CACHE_DURATION_MS = window.CONFIG?.CHANNEL_ICON_CACHE_DURATION_MS ?? (24 * 60 * 60 * 1000);
 // 画像のキャッシュ対策用バージョン番号（コミット時に scripts/bump-asset-version.ps1 が自動更新する）
-const ASSET_VERSION = '2fcd9s';
+const ASSET_VERSION = '802riu';
 let channels = [];
 let reservedVideos = JSON.parse(localStorage.getItem('reserved_videos') || '[]');
 let timeLeft = 600;
@@ -2035,20 +2057,73 @@ function prepareTotemImages(skinUrl, mcId) {
     });
 }
 
+// ボタンを押したら、まず大きく見せて確かめてもらう（すぐには保存しない）
+let totemPending = null;   // { mode, name }
+
 function saveTotemImage(mode) {
     if (!totemImages) return;
-    totemImages[mode].toBlob(blob => {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `totem_${totemImages.mcId}_${mode === 'chibi' ? 'chibi16' : 'full32'}.png`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }, 'image/png');
+    const size = mode === 'chibi' ? 16 : 32;
+    const name = `totem_${totemImages.mcId}_${mode === 'chibi' ? 'chibi16' : 'full32'}.png`;
+    totemPending = { mode, name };
+    const big = document.getElementById('totem-confirm-img');
+    const g = big.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, big.width, big.height);
+    g.drawImage(totemImages[mode], 0, 0, big.width, big.height);
+    document.getElementById('totem-confirm-kind').textContent = mode === 'chibi' ? 'ちびキャラ' : '等身';
+    document.getElementById('totem-confirm-size').textContent = `${size}×${size}`;
+    document.getElementById('totem-confirm-name').textContent = name;
+    document.getElementById('totem-confirm-where').textContent = window.showSaveFilePicker
+        ? '「保存する」を押すと、保存する場所と名前を選ぶ画面が開きます'
+        : 'このブラウザでは保存する場所を選べないため、いつもの「ダウンロード」フォルダに保存されます';
+    document.getElementById('totem-confirm').classList.add('open');
+}
+
+function closeTotemConfirm() {
+    document.getElementById('totem-confirm').classList.remove('open');
+    totemPending = null;
+}
+
+async function confirmTotemSave() {
+    if (!totemImages || !totemPending) return;
+    const { mode, name } = totemPending;
+    const blob = await new Promise(res => totemImages[mode].toBlob(res, 'image/png'));
+    if (window.showSaveFilePicker) {
+        // Chrome・Edge：保存する場所と名前を選んでもらう
+        try {
+            const handle = await window.showSaveFilePicker({
+                suggestedName: name,
+                types: [{ description: 'PNG 画像', accept: { 'image/png': ['.png'] } }],
+            });
+            const w = await handle.createWritable();
+            await w.write(blob);
+            await w.close();
+            closeTotemConfirm();
+        } catch (e) {
+            if (e && e.name === 'AbortError') return;   // 選ぶ画面で「キャンセル」したときは、確認の画面に戻るだけ
+            console.warn('保存できませんでした。ダウンロードで保存します', e);
+            downloadBlob(blob, name);
+            closeTotemConfirm();
+        }
+        return;
+    }
+    // それ以外のブラウザ：ふつうのダウンロード（保存先はブラウザの設定どおり）
+    downloadBlob(blob, name);
+    closeTotemConfirm();
+}
+
+function downloadBlob(blob, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 function closeSkin3DModal() {
+    closeTotemConfirm();
     document.getElementById('skin3d-modal').classList.remove('open');
 }
 
@@ -2061,12 +2136,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (snsModal) {
         snsModal.addEventListener('click', function(e) { if (e.target === this) closeSnsModal(); });
     }
+    const totemConfirm = document.getElementById('totem-confirm');
+    if (totemConfirm) {
+        totemConfirm.addEventListener('click', function(e) { if (e.target === this) closeTotemConfirm(); });
+    }
     const skin3dModal = document.getElementById('skin3d-modal');
     if (skin3dModal) {
         skin3dModal.addEventListener('click', function(e) { if (e.target === this) closeSkin3DModal(); });
     }
     document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') { closeQrModal(); closeSnsModal(); closeSkin3DModal(); }
+        if (e.key === 'Escape') {
+            // トーテムの確認の画面が出ているときは、それだけを閉じる
+            if (document.getElementById('totem-confirm').classList.contains('open')) { closeTotemConfirm(); return; }
+            closeQrModal(); closeSnsModal(); closeSkin3DModal();
+        }
     });
     init();
 });
@@ -2118,10 +2201,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span>等身<small>32×32</small></span>
                 </button>
             </div>
-            <p class="skin3d-totem-note"><a href="tools/prism-ore/index.html?v=2fcd9s" target="_blank" rel="noopener">Prism Ore</a> の「アイテムテクスチャ編集」で、<br>トーテムの外部PNGに選ぶと使えます</p>
+            <p class="skin3d-totem-note"><a href="tools/prism-ore/index.html?v=802riu" target="_blank" rel="noopener">Prism Ore</a> の「アイテムテクスチャ編集」で、<br>トーテムの外部PNGに選ぶと使えます</p>
             <p class="skin3d-totem-fail">スキンが読み込めなかったので、作れませんでした</p>
         </div>
         <button id="skin3d-close-btn" onclick="closeSkin3DModal()">閉じる</button>
+    </div>
+</div>
+
+<div id="totem-confirm" role="dialog" aria-modal="true" aria-label="トーテム用の画像の保存">
+    <div id="totem-confirm-inner">
+        <h3>🗿 この画像を保存しますか？</h3>
+        <canvas id="totem-confirm-img" width="192" height="192"></canvas>
+        <div class="totem-confirm-kind"><b id="totem-confirm-kind"></b>（<span id="totem-confirm-size"></span>）</div>
+        <div class="totem-confirm-name" id="totem-confirm-name"></div>
+        <p class="totem-confirm-where" id="totem-confirm-where"></p>
+        <div class="totem-confirm-btns">
+            <button type="button" class="totem-confirm-save" onclick="confirmTotemSave()">💾 保存する</button>
+            <button type="button" class="totem-confirm-cancel" onclick="closeTotemConfirm()">やめる</button>
+        </div>
     </div>
 </div>
 
