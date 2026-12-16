@@ -10,12 +10,12 @@
     <link rel="manifest" href="https://shun-chacha.github.io/homekura-live/site.webmanifest">
     <meta name="apple-mobile-web-app-title" content="homeクラ合衆国Season3">
 
-    <link rel="stylesheet" href="shared/birthday.css?v=wpizfv">
-    <link rel="stylesheet" href="shared/events.css?v=wpizfv">
-    <link rel="stylesheet" href="shared/notice-line.css?v=wpizfv">
-    <link rel="stylesheet" href="shared/theme.css?v=wpizfv">
-    <script src="shared/theme-preview.js?v=wpizfv"></script>
-    <script src="shared/holiday.js?v=wpizfv" data-fall></script>
+    <link rel="stylesheet" href="shared/birthday.css?v=31av8c">
+    <link rel="stylesheet" href="shared/events.css?v=31av8c">
+    <link rel="stylesheet" href="shared/notice-line.css?v=31av8c">
+    <link rel="stylesheet" href="shared/theme.css?v=31av8c">
+    <script src="shared/theme-preview.js?v=31av8c"></script>
+    <script src="shared/holiday.js?v=31av8c" data-fall></script>
 
     <style>
         body {
@@ -422,6 +422,47 @@
 
         .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
+        /* 🏃 マイクラリレー：PC は10組を横1列に、スマホは3組ずつ見えて横にスクロール */
+        .relay-box { border: 2px solid #4fa3e0; background: linear-gradient(180deg, #eaf6ff, var(--container-bg) 70%); }
+        .relay-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+        .relay-title { margin: 0 !important; color: #1b6fb3 !important; }
+        .relay-sub { font-size: 12px; color: var(--secondary-text); }
+        .relay-links { margin-left: auto; display: flex; gap: 6px; }
+        .relay-links a { font-size: 12px; font-weight: bold; padding: 3px 10px; border-radius: 999px; text-decoration: none; border: 1px solid #9cc9ec; background: #fff; color: #1b6fb3; white-space: nowrap; }
+        .relay-links a.relay-x { background: #111; border-color: #111; color: #fff; }
+        .relay-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+        .rl-card {
+            display: flex; flex-direction: column; min-width: 0; border-radius: 10px; overflow: hidden;
+            background: var(--container-bg); border: 1px solid var(--border-color); color: var(--text-color); text-decoration: none;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .rl-card:hover { transform: translateY(-2px); box-shadow: 0 6px 12px -3px rgba(var(--shadow-rgb), .15); }
+        .rl-thumb { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #bfe3ff, #e9f6ff); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .rl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .rl-thumb .rl-ph { font-size: 22px; opacity: .7; }
+        .rl-badge { position: absolute; left: 4px; top: 4px; font-size: 10px; font-weight: bold; padding: 1px 6px; border-radius: 4px; background: rgba(0,0,0,.6); color: #fff; white-space: nowrap; }
+        .rl-info { padding: 5px 6px 6px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .rl-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 4px; }
+        .rl-time { font-size: 13px; font-weight: bold; font-variant-numeric: tabular-nums; }
+        .rl-tag { font-size: 9px; font-weight: bold; padding: 0 5px; border-radius: 999px; white-space: nowrap; }
+        .rl-tag.home { background: #e2f3e4; color: #1f6b33; border: 1px solid #9fd3a8; }
+        .rl-tag.atsu { background: #fff0dc; color: #8a4b00; border: 1px solid #f0c080; }
+        .rl-name { font-size: 12px; font-weight: bold; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+        .rl-card.now { border: 2px solid #e53935; box-shadow: 0 0 10px rgba(229, 57, 53, .35); }
+        .rl-card.now .rl-badge { background: #e53935; }
+        .rl-card.done { opacity: .6; }
+        .rl-card.done .rl-badge { background: #607d8b; }
+        @media (max-width: 899px) {
+            /* 幅が足りない時は横にスクロール（タブレットは5組、スマホは3組が見える幅） */
+            .relay-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 8px) / 5);
+                overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+            .rl-card { scroll-snap-align: start; }
+        }
+        @media (max-width: 599px) {
+            .relay-row { grid-auto-columns: calc((100% - 2 * 8px) / 3); }
+            .relay-links { margin-left: 0; }
+        }
+
         .card {
             background: var(--container-bg); border-radius: 12px; overflow: hidden;
             border: 1px solid var(--border-color); display: flex; flex-direction: column;
@@ -825,13 +866,13 @@
 
 <div class="banner-container">
     <div class="header-logo-wrap">
-        <img src="img/logo.png?v=wpizfv" alt="homeクラ" class="header-logo">
-        <img src="img/season3-text.png?v=wpizfv" alt="Season３" class="header-season">
+        <img src="img/logo.png?v=31av8c" alt="homeクラ" class="header-logo">
+        <img src="img/season3-text.png?v=31av8c" alt="Season３" class="header-season">
     </div>
 </div>
 
 <!-- 📆 経過日数。数字は js/days-since.js が data-since（日本時間・その日を1日目）から数える。押すと「これまでのイベント」（event-history.html） -->
-<a id="daysSince" class="days-since" href="event-history.html?v=wpizfv" target="_blank" rel="noopener" title="これまでのイベントを見る（新しいタブで開きます）" hidden>
+<a id="daysSince" class="days-since" href="event-history.html?v=31av8c" target="_blank" rel="noopener" title="これまでのイベントを見る（新しいタブで開きます）" hidden>
     <span data-since="2025-10-16">🏠 homeクラ 開始から <b class="ds-num"></b>日目</span>
     <span data-since="2026-10-18">🗽 Season3 開幕から <b class="ds-num"></b>日目</span>
     <span class="ds-more">📚 これまでのイベント ›</span>
@@ -850,11 +891,11 @@
 
 <div class="top-buttons-wrapper">
     <!-- 旬茶のMinecraftツール一覧（tools/index.html）。絵はドット絵のつるはし（img/tools-icon.svg）。スマホでは出さない（MOD などは PC でしか使えないため） -->
-    <a href="tools/index.html?v=wpizfv" class="yurugp-btn tools-btn" target="_blank" title="旬茶のMinecraftツール">
-        <img src="img/tools-icon.svg?v=wpizfv" alt="旬茶のMinecraftツール">
+    <a href="tools/index.html?v=31av8c" class="yurugp-btn tools-btn" target="_blank" title="旬茶のMinecraftツール">
+        <img src="img/tools-icon.svg?v=31av8c" alt="旬茶のMinecraftツール">
     </a>
     <a href="https://modrinth.com/user/SHUNCHA" class="yurugp-btn modrinth-btn" target="_blank" title="Modrinth">
-        <img src="img/modrinth-icon.png?v=wpizfv" alt="Modrinth">
+        <img src="img/modrinth-icon.png?v=31av8c" alt="Modrinth">
     </a>
     <script>
     // data-show-until="YYYY-MM-DD" の付いたものは、その日（日本時間）を過ぎたら消す。開きっぱなしでも日付が変わったら消す
@@ -901,8 +942,8 @@
 </div>
 
 <div class="map-link-container">
-    <a href="minecraft_map.html?v=wpizfv" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
-    <a href="season2/index.html?v=wpizfv" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
+    <a href="minecraft_map.html?v=31av8c" target="_blank" class="map-link-btn"><span class="ml-long">homeクラ Season3 メンバー拠点マップ</span><span class="ml-short">🗺️ Season3拠点MAP</span></a>
+    <a href="season2/index.html?v=31av8c" class="map-link-btn" style="opacity:0.75;"><span class="ml-long">📁 Season2（過去シーズン）はこちら</span><span class="ml-short">📁 Season2</span></a>
 </div>
 
 <div class="main-wrapper">
@@ -939,17 +980,17 @@
     <div class="news-past">
         <div class="news-past-head">📚 これまでの回</div>
         <div id="newsPastList" class="news-past-list"></div>
-        <a class="news-past-all" href="news.html?v=wpizfv">過去の回一覧 →</a>
+        <a class="news-past-all" href="news.html?v=31av8c">過去の回一覧 →</a>
     </div>
     </div>
-    <div class="news-list-link"><a href="news.html?v=wpizfv">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
+    <div class="news-list-link"><a href="news.html?v=31av8c">📚 だいたい週刊homeクラNEWS 過去の回一覧 →</a></div>
     </div>
     </div>
 
     <!-- 🎂 今月と来月の誕生日（js/birthday.js が中身を作る。誕生日は js/data/config.js の "birthday"） -->
     <div id="birthdaySection" class="section-box bday-pc-only" style="display: none;">
         <div class="section-title" style="color:var(--accent-yellow)">🎂 今月と来月の誕生日
-            <a class="bday-year-link" href="birthday.html?v=wpizfv" data-bday-year>📅 年間リスト ›</a>
+            <a class="bday-year-link" href="birthday.html?v=31av8c" data-bday-year>📅 年間リスト ›</a>
         </div>
         <div class="bday-message" style="display: none;"></div>
         <div class="bday-groups"></div>
@@ -959,6 +1000,19 @@
     <div id="floatRefresh" class="float-refresh">
         <button type="button" onclick="manualRefresh()" title="配信の情報を今すぐ取り直す" aria-label="更新"><span class="float-refresh-icon">🔄</span><span class="float-refresh-text">更新</span></button>
         <span id="sectionTimer" class="float-refresh-timer"></span>
+    </div>
+
+    <!-- 🏃 マイクラリレー（Minecraft 公式のイベント）：当日だけ出る。出演の一覧は js/data/relay-2026.js、作るのは下の renderRelay -->
+    <div id="relaySection" class="section-box relay-box" style="display: none;">
+        <div class="relay-head">
+            <div class="section-title relay-title" id="relayTitle">🏃 マイクラリレー配信中！</div>
+            <div class="relay-sub">12/26 10:00〜21:00　homeクラ・アツクラ関係の出演</div>
+            <div class="relay-links">
+                <a id="relayPageLink" href="relay-2026.html?v=31av8c" target="_blank" rel="noopener">📋 時間割 ›</a>
+                <a id="relayXLink" class="relay-x" href="#" target="_blank" rel="noopener">𝕏 公式</a>
+            </div>
+        </div>
+        <div id="relayRow" class="relay-row"></div>
     </div>
 
     <div id="homekuraLiveSection" class="section-box" style="display: none;">
@@ -988,7 +1042,7 @@
 
     <div class="section-box" id="member">
         <div class="section-title">👥 メンバー一覧
-            <a href="members.pdf?v=wpizfv" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
+            <a href="members.pdf?v=31av8c" target="_blank" class="btn-member-pdf" title="メンバー一覧（PDF）を開く">📄 PDF</a>
         </div>
         <div id="allList" class="list-container"></div>
     </div>
@@ -997,14 +1051,15 @@
 <!-- 📱 スマホだけ：ツール一覧・Modrinth のボタンは出さないので、PC で見られることだけ案内する -->
 <p class="pc-tools-note">🛠️ 旬茶のMinecraftツール（MOD・アプリ）は、PC でこのページを開くと<br>上のつるはしのボタンから見られます</p>
 
-<script src="js/data/config.js?v=wpizfv"></script>
-<script src="js/data/news.js?v=wpizfv"></script>
-<script src="js/birthday.js?v=wpizfv"></script>
-<script src="js/days-since.js?v=wpizfv"></script>
-<script src="js/events.js?v=wpizfv"></script>
-<script src="js/notice-line.js?v=wpizfv"></script>
-<script src="js/news-list.js?v=wpizfv"></script>
-<script src="js/stats-owner.js?v=wpizfv"></script>
+<script src="js/data/config.js?v=31av8c"></script>
+<script src="js/data/news.js?v=31av8c"></script>
+<script src="js/data/relay-2026.js?v=31av8c"></script>
+<script src="js/birthday.js?v=31av8c"></script>
+<script src="js/days-since.js?v=31av8c"></script>
+<script src="js/events.js?v=31av8c"></script>
+<script src="js/notice-line.js?v=31av8c"></script>
+<script src="js/news-list.js?v=31av8c"></script>
+<script src="js/stats-owner.js?v=31av8c"></script>
 
 <!-- 🧊 3Dスキンビューアー用ライブラリ（ESM配信のみのためmoduleで読み込みwindowに公開） -->
 <script type="module">
@@ -1020,7 +1075,7 @@ const PROXY_URL = (window.CONFIG?.YOUTUBE_PROXY_URL || '').replace(/\/$/, '');
 const CACHE_DURATION_MS         = window.CONFIG?.CACHE_DURATION_MS          ?? (5  * 60 * 1000);
 const CHANNEL_ICON_CACHE_DURATION_MS = window.CONFIG?.CHANNEL_ICON_CACHE_DURATION_MS ?? (24 * 60 * 60 * 1000);
 // 画像のキャッシュ対策用バージョン番号（コミット時に scripts/bump-asset-version.ps1 が自動更新する）
-const ASSET_VERSION = 'wpizfv';
+const ASSET_VERSION = '31av8c';
 let channels = [];
 let reservedVideos = JSON.parse(localStorage.getItem('reserved_videos') || '[]');
 let timeLeft = 600;
@@ -1182,7 +1237,8 @@ async function loadPortal(forceRefresh = false, src = 'load') {
     //    YouTube API の使用量は増えない）。使えない時（Worker が古い・エラーなど）は、下の各チャンネルごとの取得に戻る ──
     try {
         const ids  = channels.map(c => c.id).join(',');
-        const subs = channels.filter(c => c.id2).map(c => c.id2).join(',');
+        // マイクラリレーの当日だけ、メンバーではない出演者のチャンネルも一緒に調べる（renderRelay で使う。いつもの欄には出ない）
+        const subs = [...channels.filter(c => c.id2).map(c => c.id2), ...relayExtraIds()].join(',');
         // news：「だいたい週刊homeクラNEWS」バナー用に、タイトルにこの言葉が入った最新動画も返してもらう（js/data/news.js）
         const newsTag = (window.HOMEKURA_NEWS?.enabled && window.HOMEKURA_NEWS.titleTag) ? `&news=${encodeURIComponent(window.HOMEKURA_NEWS.titleTag)}` : '';
         // twitch：Twitch の ID があるメンバー。Worker がこの中で今 Twitch で配信している人を twitchLive として返す
@@ -1428,8 +1484,76 @@ function escapeHtml(s) {
 
 // twitchLive    ：Worker が返す「今 Twitch で配信している人」[{ login, name, title, game, startedAt, thumb, viewers }]
 // twitchArchives：Worker が返す「配信開始から24時間以内の Twitch の録画」[{ login, id, title, url, thumb, createdAt, duration }]
+// ==========================================================
+// 🏃 マイクラリレー（js/data/relay-2026.js）：当日（日本時間）だけ、出演者を時間割の順に並べたブロックを出す。
+// 動画（プレミア公開）が見つかればサムネイルと動画へのリンク、まだなら時間とチャンネルへのリンク。
+// 試す時：?relayAt=2026-12-26T12:35（その時刻のつもりで出す）
+// ==========================================================
+const RELAY = window.HOMEKURA_RELAY || null;
+let relayLastVItems = [];
+let relayFocusKey = '';
+function relayNow() {
+    const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/.exec(new URLSearchParams(location.search).get('relayAt') || '');
+    return m ? Date.parse(`${m[1]}T${m[2]}:00+09:00`) : Date.now();
+}
+function relayActive() {
+    if (!RELAY) return false;
+    const jst = new Date(relayNow() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    return jst === RELAY.day;
+}
+function relayExtraIds() {
+    if (!relayActive()) return [];
+    return [...new Set(RELAY.slots.filter(s => !s.member).flatMap(s => s.ids))];
+}
+function renderRelay(vItems) {
+    const box = document.getElementById('relaySection');
+    if (!box) return;
+    if (!relayActive()) { box.style.display = 'none'; return; }
+    if (vItems) relayLastVItems = vItems;
+    const now = relayNow();
+    document.getElementById('relayPageLink').href = `${RELAY.page}?v=${ASSET_VERSION}`;
+    document.getElementById('relayXLink').href = RELAY.xUrl;
+    let focus = -1;
+    // 見出し：始まる前・配信中・終わった後で変える
+    const first = Date.parse(`${RELAY.day}T10:00:00+09:00`), last = Date.parse(`${RELAY.day}T21:00:00+09:00`);
+    document.getElementById('relayTitle').textContent = now < first ? '🏃 今日はマイクラリレー！' : now < last ? '🏃 マイクラリレー配信中！' : '🏃 マイクラリレー（終わりました）';
+    const cards = RELAY.slots.map((s, i) => {
+        const start = Date.parse(`${RELAY.day}T${s.time}:00+09:00`), end = start + s.min * 60000;
+        // その人のチャンネルの動画のうち、公開の予定時刻が枠の前後1時間にあるもの（＝リレーの動画）
+        const v = relayLastVItems.find(x => s.ids.includes(x.snippet?.channelId) && (() => {
+            const t = Date.parse(x.liveStreamingDetails?.scheduledStartTime || x.liveStreamingDetails?.actualStartTime || '');
+            return t && Math.abs(t - start) <= 60 * 60000;
+        })()) || relayLastVItems.find(x => s.ids.includes(x.snippet?.channelId) && /マイクラリレー/.test(x.snippet?.title || ''));
+        const live = v?.snippet?.liveBroadcastContent === 'live';
+        const state = live || (now >= start && now < end) ? 'now' : now >= end ? 'done' : '';
+        if (focus < 0 && state !== 'done') focus = i;
+        const badge = state === 'now' ? '🔴 公開中' : state === 'done' ? '公開済み' : `${s.time}〜`;
+        const thumb = v?.snippet?.thumbnails ? (v.snippet.thumbnails.medium?.url || v.snippet.thumbnails.default?.url || '') : '';
+        const href = v ? `https://youtube.com/watch?v=${encodeURIComponent(v.id)}` : s.url;
+        return `<a class="rl-card ${state}" href="${escapeHtml(href)}" target="_blank" rel="noopener" title="${escapeHtml(s.name)}">` +
+            `<div class="rl-thumb">${thumb ? `<img src="${escapeHtml(thumb)}" alt="">` : '<span class="rl-ph">❄️</span>'}` +
+            `<span class="rl-badge">${badge}</span></div>` +
+            `<div class="rl-info"><div class="rl-meta"><span class="rl-time">${escapeHtml(s.time)}</span>` +
+            `<span class="rl-tag ${s.group}">${s.group === 'home' ? 'homeクラ' : 'アツクラ'}</span></div>` +
+            `<div class="rl-name">${escapeHtml(s.name)}</div></div></a>`;
+    });
+    const row = document.getElementById('relayRow');
+    row.innerHTML = cards.join('');
+    box.style.display = 'block';
+    // 横にスクロールする幅の時は、いま公開中（なければ次）の人が左端に来るようにする（その人が変わった時だけ）
+    const key = String(focus);
+    if (key !== relayFocusKey) {
+        relayFocusKey = key;
+        const el = row.children[Math.max(0, focus)];
+        if (el && row.scrollWidth > row.clientWidth) row.scrollLeft = el.offsetLeft - row.offsetLeft;
+    }
+}
+// 公開中・公開済みの印は時刻で変わるので、1分ごとに付け直す（動画の情報はいつもの更新で入れ替わる）
+setInterval(() => renderRelay(null), 60 * 1000);
+
 function renderGrids(chInfoMap, vItems, newsItems = [], twitchLive = [], twitchArchives = []) {
     renderNewsBanner([...(vItems || []), ...(newsItems || [])]);
+    renderRelay(vItems);
     const twitchByLogin = new Map((twitchLive || []).map(s => [String(s.login || '').toLowerCase(), s]));
     const twitchArchiveByLogin = new Map((twitchArchives || []).map(a => [String(a.login || '').toLowerCase(), a]));
     let htmls = { homekuraLive: "", live: "", newArchive: "", newVideo: "", upcoming: "", all: "" };
@@ -2201,7 +2325,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span>等身<small>32×32</small></span>
                 </button>
             </div>
-            <p class="skin3d-totem-note"><a href="tools/prism-ore/index.html?v=wpizfv" target="_blank" rel="noopener">Prism Ore</a> の「アイテムテクスチャ編集」で、<br>トーテムの外部PNGに選ぶと使えます</p>
+            <p class="skin3d-totem-note"><a href="tools/prism-ore/index.html?v=31av8c" target="_blank" rel="noopener">Prism Ore</a> の「アイテムテクスチャ編集」で、<br>トーテムの外部PNGに選ぶと使えます</p>
             <p class="skin3d-totem-fail">スキンが読み込めなかったので、作れませんでした</p>
         </div>
         <button id="skin3d-close-btn" onclick="closeSkin3DModal()">閉じる</button>

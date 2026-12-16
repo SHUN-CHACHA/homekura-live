@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイクラリレー 2026 の homeクラ・アツクラ出演｜homeクラ合衆国Season3</title>
+    <link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="shared/theme.css?v=31av8c">
+    <script src="shared/theme-preview.js?v=31av8c"></script>
+    <script src="shared/holiday.js?v=31av8c"></script>
+    <style>
+        body {
+            margin: 0; padding: 16px 16px 60px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color); color: var(--text-color); line-height: 1.5;
+        }
+        .wrap { max-width: 760px; margin: 0 auto; }
+        .back { display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 999px; background: var(--container-bg); font-weight: bold; font-size: 14px; color: var(--text-color); text-decoration: none; box-shadow: 0 1px 4px rgba(var(--shadow-rgb), .2); }
+        .section-box {
+            background: var(--container-bg); border-radius: 16px; padding: 20px;
+            box-shadow: 0 4px 12px -2px rgba(var(--shadow-rgb), 0.05); border: 1px solid var(--border-color);
+        }
+        .section-title { font-size: 17px; font-weight: bold; margin: 0 0 4px; color: var(--accent-green); }
+        .when { font-size: 14px; font-weight: bold; margin: 0 0 8px; }
+        .lead { font-size: 13px; color: var(--secondary-text); margin: 0 0 14px; }
+        .links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .links a {
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+            font-size: 13px; font-weight: bold; text-decoration: none;
+            border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);
+        }
+        .links a:hover { border-color: var(--accent-green); background: var(--accent-green-light); }
+        .links a.x { background: #111; border-color: #111; color: #fff; }
+
+        .tt { list-style: none; margin: 0; padding: 0; }
+        .tt-item {
+            display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto auto; align-items: center; gap: 10px;
+            padding: 10px 10px; border-radius: 10px; color: var(--text-color); text-decoration: none;
+        }
+        .tt li + li .tt-item { border-top: 1px dashed var(--border-color); border-radius: 0; }
+        a.tt-item:hover { background: var(--accent-green-light); }
+        .tt-time { font-size: 15px; font-weight: bold; font-variant-numeric: tabular-nums; }
+        .tt-time small { display: block; font-size: 11px; font-weight: normal; color: var(--secondary-text); }
+        .tt-name { font-size: 15px; font-weight: bold; min-width: 0; overflow-wrap: anywhere; }
+        .tt-tag { font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+        .tt-tag.home { background: #e2f3e4; color: #1f6b33; border: 1px solid #9fd3a8; }
+        .tt-tag.atsu { background: #fff0dc; color: #8a4b00; border: 1px solid #f0c080; }
+        .tt-yt { width: 22px; height: 16px; flex: none; }
+        /* 当日：いま公開中の回と、もう終わった回 */
+        .tt-item.now { background: linear-gradient(90deg, #fff4c2, #ffe0ef); }
+        .tt-item.now .tt-time small { color: #b3261e; font-weight: bold; }
+        .tt-item.done { opacity: .55; }
+        .note { font-size: 12px; color: var(--secondary-text); margin: 14px 0 0; }
+        @media (max-width: 599px) {
+            .section-box { padding: 16px 12px; }
+            .tt-item { grid-template-columns: 3.8em minmax(0, 1fr) auto; gap: 8px; padding: 10px 6px; }
+            .tt-yt { display: none; }
+            .tt-name { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <!-- トップページのイベントの告知から新しいタブで開くので「閉じる」。閉じられなかった時はトップページへ移る -->
+    <a class="back" id="rlClose" href="index.html?v=31av8c">✕ このページを閉じる</a>
+    <div class="section-box">
+        <h1 class="section-title">🏃 マイクラリレー 2026 〜クールに決めよう！〜</h1>
+        <p class="when">12/26（土）10:00〜21:00</p>
+        <p class="lead">Minecraft 公式のイベントです。41組のクリエイターが、「冬」がテーマの動画をリレー形式でプレミア公開します。<br>
+            ここでは、そのうち <b>homeクラ</b>・<b>アツクラ</b>に関係のある配信者さんだけを、時間の順に並べています。</p>
+        <div class="links">
+            <a class="x" href="https://x.com/minecraftjapan/status/2133094779965837713" target="_blank" rel="noopener">𝕏 公式のポストを見る</a>
+            <a href="https://www.minecraft.net/ja-jp/article/minecraft-relay-2026-cool-jp" target="_blank" rel="noopener">📄 公式の記事（全員の時間割・プレゼント）</a>
+        </div>
+        <ul class="tt" id="rlList"></ul>
+        <p class="note">※ 時間は公式の記事の時間割どおりです。名前を押すと、その配信者さんの YouTube チャンネルが開きます。</p>
+    </div>
+</div>
+
+<script src="js/data/relay-2026.js?v=31av8c"></script>
+<script>
+(() => {
+    // 出演の一覧は js/data/relay-2026.js（トップページの「マイクラリレー配信中」のブロックと同じもの）
+    const R = window.HOMEKURA_RELAY;
+    const DAY = R.day;
+    const LIST = R.slots;
+    const TAG = { home: 'homeクラ', atsu: 'アツクラ' };
+    const YT = '<svg class="tt-yt" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="4" fill="#ff0000"/><path d="M9 4.5v7l6-3.5z" fill="#fff"/></svg>';
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    // 日本時間で、その枠の始まりと終わり（ミリ秒）
+    const at = (hm) => Date.parse(`${DAY}T${hm}:00+09:00`);
+
+    function render() {
+        const now = Date.now();
+        document.getElementById('rlList').innerHTML = LIST.map(it => {
+            const start = at(it.time), end = start + it.min * 60000;
+            const state = now >= end ? 'done' : now >= start ? 'now' : '';
+            const sub = state === 'now' ? '公開中！' : it.min === 30 ? '30分' : '';
+            return `<li><a class="tt-item ${state}" href="${esc(it.url)}" target="_blank" rel="noopener">` +
+                `<span class="tt-time">${esc(it.time)}${sub ? `<small>${sub}</small>` : ''}</span>` +
+                `<span class="tt-name">${esc(it.name)}</span>` +
+                `<span class="tt-tag ${it.group}">${TAG[it.group]}</span>` +
+                YT + `</a></li>`;
+        }).join('');
+    }
+    render();
+    setInterval(render, 60 * 1000);   // 当日は「公開中！」の印を1分ごとに付け直す
+
+    document.getElementById('rlClose').addEventListener('click', e => {
+        e.preventDefault();
+        const href = e.currentTarget.href;
+        window.close();
+        setTimeout(() => { if (!window.closed) location.href = href; }, 300);
+    });
+})();
+</script>
+<script src="js/data/config.js?v=31av8c"></script>
+<script src="js/stats-owner.js?v=31av8c"></script>
+<!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
+<script src="js/pageview.js?v=31av8c" data-page="relay-2026"></script>
+</body>
+</html>
