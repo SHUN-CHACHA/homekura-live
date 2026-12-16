@@ -10,14 +10,20 @@
 a.ev-item { transition: transform .15s ease, box-shadow .2s ease; }
 a.ev-item:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); }
 a.ev-item .ev-more { display: inline-block; transition: transform .15s ease, opacity .15s; }
-a.ev-item:hover .ev-more { transform: translateX(4px); opacity: 1; }
+a.ev-item:hover .ev-more { transform: translateX(3px); filter: brightness(1.12); }
 a.ev-item.today:hover { animation: none; box-shadow: 0 4px 16px rgba(245, 180, 0, 0.9); }
 .ev-icon { font-size: 16px; }
 .ev-body { display: contents; }
 .ev-count { color: #fff; background: #2563eb; border-radius: 999px; padding: 1px 10px; font-size: 13px; white-space: nowrap; }
 .ev-md { display: none; } /* 「あと○日」の前の月日（mm/dd）はスマホだけ（shared/notice-line.css） */
 .ev-when {font-size: 12px; opacity: 0.75; white-space: nowrap; }
-.ev-more { opacity: 0.6; }
+/* リンクのある告知の「詳細 ›」ボタン（押せることが分かるように、› だけでなくボタンの形にする） */
+.ev-more {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+    background: #2563eb; color: #fff; font-size: 12px; font-weight: bold; line-height: 1.5;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.35);
+}
+.ev-item.today .ev-more { background: #e91e63; box-shadow: 0 1px 3px rgba(233, 30, 99, 0.4); }
 /* 前日 */
 .ev-item.soon .ev-count { background: #f59e0b; }
 /* 当日は目立たせる */

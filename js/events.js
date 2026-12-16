@@ -48,7 +48,7 @@
                 `<span class="ev-md">${md}</span> ` +
                 `<span class="ev-count">${count}</span> ` +
                 `<span class="ev-when">${when}</span></span>` +
-                (ev.url ? '<span class="ev-more" aria-hidden="true">›</span>' : '');
+                (ev.url ? '<span class="ev-more" aria-hidden="true">詳細 ›</span>' : '');
             const cls = `ev-item${left === 0 ? ' today' : left === 1 ? ' soon' : ''}`;
             return /^https:\/\//.test(ev.url || '')
                 ? `<a class="${cls}" href="${esc(ev.url)}" target="_blank" rel="noopener">${inner}</a>`
