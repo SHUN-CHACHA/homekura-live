@@ -8,10 +8,11 @@
 //   group : home＝homeクラ枠、atsu＝アツクラ枠
 //   ids   : 動画を探す YouTube チャンネル（サブチャンネルも入れる）
 //   member: true なら Season3 のメンバー（config.js にいるので、いつもの取得で動画が手に入る）。
-//           false の人は、当日だけ Worker の /portal の subs に足して動画を探す
+//           false の人は、ブロックを出す間（showFrom〜day）だけ Worker の /portal の subs に足して動画を探す
 // ==========================================================
 window.HOMEKURA_RELAY = {
     day: '2026-12-26',
+    showFrom: '2026-12-25',   // トップページのブロックを出し始める日（日本時間の 0:00 から。day の終わりまで出る）
     title: 'マイクラリレー 2026',
     page: 'relay-2026.html',
     xUrl: 'https://x.com/minecraftjapan/status/2133094779965837713',
