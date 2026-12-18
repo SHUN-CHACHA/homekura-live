@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServerTalk 使用説明書｜旬茶のMinecraftツール</title>
+<link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
+<link rel="stylesheet" href="docs.css?v=lixqoi">
+<!-- このページは D:\dev\mc-messenger\README.md（ServerTalk 1.3.0）から、遊ぶ人・サーバーの管理者向けの部分を書き写したもの -->
+</head>
+<body>
+<!-- ツール一覧から新しいタブで開くので「閉じる」。閉じられない時はツール一覧へ移る -->
+<div class="topbar"><div class="wrap"><a class="js-close" href="../index.html?v=6nuj64#mod">✕ このページを閉じる</a></div></div>
+<main class="wrap">
+  <p class="eyebrow">ServerTalk</p>
+  <h1>ServerTalk 使用説明書</h1>
+  <article class="doc">
+<figure><img src="img/servertalk/open-and-reply.gif?v=lixqoi" alt="Y キーで画面を開いて返信し、座標を送るところ" loading="lazy"></figure>
+<p>マルチサーバーで、SNS アプリのようにメッセージをやり取りする MOD・プラグインです（Minecraft 26.4 / Fabric・NeoForge・Paper・Purpur）。</p>
+<ul>
+<li><strong>個別メッセージ（DM）</strong>・<strong>グループ</strong>・<strong>お知らせ</strong>・<strong>全体メッセージ</strong>を送れる</li>
+<li>相手が<strong>ログアウト中でも送れる</strong>。次にログインしたとき、チャット欄と通知に「留守中に届いたメッセージ」が出る</li>
+<li><strong>Y キー</strong>で SNS 風の画面を開ける（左に会話の一覧と未読の数、右にやり取り、下に入力欄）。画面はスマホの枠に入っている</li>
+<li>新しいメッセージが届くと、右上に通知が出て音が鳴る。ホットバーの右横の<strong>スマホのアイコン</strong>が光って赤い数字が付き、届いた瞬間に震える</li>
+<li>MOD を入れていない人も、コマンドで送ったり読んだりできる</li>
+<li>日本語・英語に対応（ゲームの言語に合わせて切り替わる）</li>
+</ul>
+<figure><img src="img/servertalk/dm-arrives.gif?v=lixqoi" alt="DM が届いて、ホットバーの横のスマホが震えるところ" loading="lazy"></figure>
+
+<h2>入れ方</h2>
+<p><strong>サーバーと参加する人の ServerTalk は、必ず同じ版にそろえてください。</strong>1.3.0 は、前の名前の 1.2.0（MC Messenger）とはやり取りできません。</p>
+<h3>サーバー（どれか1つ）</h3>
+<div class="table-wrap"><table><thead><tr><th>サーバーの種類</th><th>入れるもの</th></tr></thead><tbody>
+<tr><td><strong>Purpur / Paper</strong>（プラグイン）</td><td><code>plugins/</code> に <code>servertalk-paper-1.3.0.jar</code></td></tr>
+<tr><td><strong>Fabric</strong>（MOD）</td><td><code>mods/</code> に <code>servertalk-1.3.0.jar</code> と Fabric API</td></tr>
+<tr><td><strong>NeoForge</strong>（MOD）</td><td><code>mods/</code> に <code>servertalk-neoforge-1.3.0.jar</code></td></tr>
+</tbody></table></div>
+<h3>参加する人（メッセージの画面を使いたい人だけ）</h3>
+<ul>
+<li><strong>Fabric</strong>：<code>mods/</code> に <code>servertalk-1.3.0.jar</code> と Fabric API</li>
+<li><strong>NeoForge</strong>：<code>mods/</code> に <code>servertalk-neoforge-1.3.0.jar</code></li>
+</ul>
+<p>サーバーが Purpur / Paper・Fabric・NeoForge のどれでも、同じ jar で使えます。Fabric の人と NeoForge の人が同じサーバーで混ざっていても、やり取りできます。</p>
+<p>NeoForge の 26.4 用はまだ試験版（beta）なので、ServerTalk の NeoForge 版もベータ版です。Mod Menu は入れなくても動きます（入れていれば、MOD 一覧から設定を開けます）。</p>
+
+<h2>画面を開くキー</h2>
+<ul>
+<li>はじめは <strong>Y キー</strong>です（前は N でした。N は Simple Voice Chat の「ボイスチャットを切る」と重なるため変えました）。前の版で N のまま使っていた人は、そのまま N になります。</li>
+<li>変え方（どれでも同じです）
+<ul>
+<li>メッセージの画面の「設定」→「画面を開くキー」を押して、使いたいキーを押す（Esc でやめる）。ほかのキーと重なっていると、下に知らせが出ます。</li>
+<li><strong>Mod Menu</strong>（Fabric）や NeoForge の MOD 一覧で ServerTalk を選び、設定ボタンを押す。ゲームに入る前でも変えられます。</li>
+<li>マイクラの「設定」→「操作設定」→「キー割り当て」の ServerTalk の欄。</li>
+</ul></li>
+</ul>
+
+<h2>一覧の並び順と未読</h2>
+<figure><img src="img/servertalk/everyone.png?v=lixqoi" alt="会話の一覧と「全体」の会話" loading="lazy"></figure>
+<p>一覧は、上から次の順に並びます。</p>
+<ol>
+<li>★ お知らせ（いつも1番目）</li>
+<li># 全体（いつも2番目）</li>
+<li>* サーバー（サーバーからのメッセージがあるときだけ）</li>
+<li>グループへの招待、グループ</li>
+<li>ログイン中の人</li>
+<li>ログアウト中の人（名前と顔アイコンが灰色になります）</li>
+</ol>
+<ul>
+<li>グループと人の中では、未読があるものが先で、その中は新しく話した順です。</li>
+<li>未読の数を付けるのは、お知らせ・DM・サーバーから・グループ・招待です。「全体」（雑談）には付けず、スマホのアイコンの数にも入れません。</li>
+</ul>
+
+<h2>お知らせ</h2>
+<figure><img src="img/servertalk/notices.png?v=lixqoi" alt="お知らせの欄" loading="lazy"></figure>
+<p>大事な連絡は「★ お知らせ」の欄に出します。雑談や返信に埋もれません。</p>
+<ul>
+<li><strong>出し方</strong>：一覧の「★ お知らせ」を開き、入力欄の左の「宛先」で出す先（「全員」か、自分がメンバーのグループ）を選んでから「出す」を押します。コマンドでは <code>/announce 本文</code> で全員に出せます（サーバーのコンソールからも出せます）。</li>
+<li><strong>返信</strong>：お知らせには直接は返信できません。お知らせの下の「↩ 返信（DM）」を押すと、出した人との DM が開きます。返信は出した人にだけ届くので、ほかの人の未読は増えません。</li>
+<li><strong>取り消す</strong>：お知らせの下の「取り消す」を押し、「本当に取り消す」をもう一度押すと消えます。取り消せるのは、出した人と管理者だけです。</li>
+<li>お知らせは、ゲームのチャットにも赤い <code>[お知らせ]</code>（グループあては <code>[お知らせ・グループ名]</code>）付きで出ます。</li>
+<li><strong>出せる人</strong>（Purpur / Paper）：最初は全員が出せます。権限で変えられます。
+<ul>
+<li><code>servertalk.announce</code>：お知らせを出せる（最初は全員）</li>
+<li><code>servertalk.announce.manage</code>：ほかの人のお知らせも取り消せる（最初は OP だけ）</li>
+</ul>
+Fabric・NeoForge のサーバーでは全員が出せ、OP がほかの人のお知らせも取り消せます。</li>
+</ul>
+
+<h2>グループ</h2>
+<ul>
+<li>一覧の下の「グループ作成」（一覧が狭いときは「+」）で、だれでもグループを作れます。</li>
+<li>グループにリーダーはいません。メンバーならだれでも、招待・招待の取り消し・ほかのメンバーを外す・グループの削除ができます。</li>
+<li>招待するときは、グループの「メンバー」から「招待」を押します。招待された人には一覧に「招待」の印が付き、「参加する」か「断る」を選べます。</li>
+<li>メンバーはいつでも「グループを抜ける」で抜けられます（2回押して確定）。最後の1人が抜けると、グループは自動で消えます。</li>
+<li>グループとその中のメッセージが見えるのは、メンバーだけです。</li>
+<li>1人が作れるグループは10個まで、1つのグループは50人までです。</li>
+</ul>
+
+<h2>普通のチャット・Discord とつなぐ</h2>
+<p>アプリの「全体」は、サーバーの普通のチャットとつながっています（どのサーバーでも）。</p>
+<ul>
+<li>アプリの「全体」で送った文は、T キーで話したのと同じ、普通のチャットとして流れます。普通のチャットで話した文も、アプリの「全体」に残ります。</li>
+<li><strong>DiscordSRV</strong>（Purpur / Paper）がサーバーに入っていれば、Discord での発言もアプリの「全体」に出ます（名前の後ろに「（Discord）」が付きます）。全員あてのお知らせは Discord にも流れます。</li>
+<li>DM とグループは Discord には流れません。</li>
+</ul>
+<p>Purpur / Paper では <code>plugins/ServerTalk/config.yml</code> で変えられます（変えたらサーバーを再起動します）。</p>
+<div class="table-wrap"><table><thead><tr><th>設定</th><th>はじめ</th><th>すること</th></tr></thead><tbody>
+<tr><td><code>link-chat</code></td><td><code>true</code></td><td>「全体」を普通のチャットとつなぐ</td></tr>
+<tr><td><code>discord-to-app</code></td><td><code>true</code></td><td>Discord での発言を「全体」に出す</td></tr>
+<tr><td><code>discord-announcements</code></td><td><code>true</code></td><td>全員へのお知らせを Discord にも流す</td></tr>
+</tbody></table></div>
+<p>Fabric・NeoForge のサーバーでは <code>config/servertalk-server.json</code> の <code>linkChat</code> で変えられます。</p>
+
+<h2>画面の大きさ・位置・字の大きさ</h2>
+<ul>
+<li>位置：見出しの帯（ボタン以外のところ）をつかんで動かします。</li>
+<li>大きさ：右下の角の斜めの線をつかんで動かします。</li>
+<li>字の大きさ：Ctrl を押しながらマウスホイールを回します（10% ずつ）。</li>
+<li>一覧と会話の幅：境目の縦線をつかんで左右に動かします。狭くすると、一覧は顔アイコンだけの細い列になります。</li>
+<li>一覧の見出しの「設定」でも、幅・高さ・位置・字の大きさ（50〜200%）を変えられます。「元に戻す」で、はじめの設定に戻ります。</li>
+</ul>
+
+<h2>スマホの枠のいちばん上の行</h2>
+<p>左にゲーム内の時刻、右に「設定」の「右上の表示 1・2」で選んだものが2つまで出ます（ディメンション・バイオーム・座標・ネザー/地上の座標）。はじめは「ディメンション」と「バイオーム」です。サーバーが F3 の座標を隠しているときは、座標は出ません。</p>
+
+<h2>そのほかの便利な機能</h2>
+<ul>
+<li><strong>座標を送る</strong>：入力欄の左の「座標」を押すと、今いる場所が入力欄に入ります。</li>
+<li><strong>URL</strong>：入力欄に Ctrl+V で貼り付けられます。届いた URL は青い下線つきで出て、押すと「ブラウザで開く／コピー／キャンセル」を選べます。知らない人からの URL は、開く前によく確かめてください。</li>
+<li><strong>メッセージ欄の背景画</strong>：「設定」で、好きな画像（PNG・JPEG・BMP・GIF）を後ろに出せます。画像は自分のパソコンの中だけに保存し、ほかの人には送りません。</li>
+</ul>
+
+<h2>コマンド（MOD なしでも使える）</h2>
+<div class="table-wrap"><table><thead><tr><th>コマンド</th><th>すること</th></tr></thead><tbody>
+<tr><td><code>/dm &lt;名前&gt; &lt;本文&gt;</code></td><td>その人に個別に送る（オフラインでも可。一度でもサーバーに入った人だけ）</td></tr>
+<tr><td><code>/all &lt;本文&gt;</code></td><td>全員に送る</td></tr>
+<tr><td><code>/inbox</code></td><td>最近のメッセージ10件をチャット欄に出す</td></tr>
+<tr><td><code>/announce &lt;本文&gt;</code></td><td>全員にお知らせを出す</td></tr>
+</tbody></table></div>
+<p>サーバーのコンソールから <code>/all</code> を使うと「サーバー」の名前で全体に送れます。</p>
+
+<h2>保存場所と、前の版（MC Messenger）からの引き継ぎ</h2>
+<ul>
+<li>メッセージは、ワールドのフォルダ（例：<code>world/</code>）の <code>servertalk.json</code> に保存します（古いものから消して、最大 5000 件）。Fabric 版・NeoForge 版・プラグイン版で同じ形式なので、サーバーを乗り換えても履歴を引き継げます。</li>
+<li>前の名前（MC Messenger）のときのファイル・フォルダは、はじめて起動したときに新しい名前へ自動で引き継ぎます。</li>
+<li>権限の名前は <code>mcmessenger.*</code> から <code>servertalk.*</code> に変わりました。権限のプラグインで変えていた場合は付け直してください。</li>
+</ul>
+  </article>
+</main>
+<footer class="wrap">
+  <a class="js-close" href="../index.html?v=6nuj64#mod">✕ このページを閉じる</a>
+</footer>
+<script>
+// 「✕ このページを閉じる」：タブを閉じる。閉じられない時（このページを直接開いた時など）はツール一覧へ移る
+document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const href = e.currentTarget.href;
+    window.close();
+    setTimeout(() => { if (!window.closed) location.href = href; }, 300);
+}));
+</script>
+<script src="../../js/stats-owner.js?v=lixqoi"></script>
+<!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
+<script src="../../js/pageview.js?v=lixqoi" data-page="tool-doc-servertalk-manual"></script>
+</body>
+</html>
