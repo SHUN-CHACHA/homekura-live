@@ -6,8 +6,8 @@
 <title>ServerTalk 使用説明書｜旬茶のMinecraftツール</title>
 <link rel="icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="docs.css?v=ivboch">
-<!-- このページは D:\dev\mc-messenger\README.md（ServerTalk 1.3.1）から、遊ぶ人・サーバーの管理者向けの部分を書き写したもの -->
+<link rel="stylesheet" href="docs.css?v=sdj8f6">
+<!-- このページは D:\dev\mc-messenger\README.md（ServerTalk 1.3.2）から、遊ぶ人・サーバーの管理者向けの部分を書き写したもの -->
 </head>
 <body>
 <!-- ツール一覧から新しいタブで開くので「閉じる」。閉じられない時はツール一覧へ移る -->
@@ -16,7 +16,7 @@
   <p class="eyebrow">ServerTalk</p>
   <h1>ServerTalk 使用説明書</h1>
   <article class="doc">
-<figure><img src="img/servertalk/open-and-reply.gif?v=ivboch" alt="Y キーで画面を開いて返信し、座標を送るところ" loading="lazy"></figure>
+<figure><img src="img/servertalk/open-and-reply.gif?v=sdj8f6" alt="Y キーで画面を開いて返信し、座標を送るところ" loading="lazy"></figure>
 <p>マルチサーバーで、SNS アプリのようにメッセージをやり取りする MOD・プラグインです（Minecraft 26.4 / Fabric・NeoForge・Paper・Purpur）。</p>
 <ul>
 <li><strong>個別メッセージ（DM）</strong>・<strong>グループ</strong>・<strong>お知らせ</strong>・<strong>全体メッセージ</strong>を送れる</li>
@@ -26,7 +26,7 @@
 <li>MOD を入れていない人も、コマンドで送ったり読んだりできる</li>
 <li>日本語・英語に対応（はじめはゲームの言語に合わせて切り替わる。設定画面で選ぶこともできる）</li>
 </ul>
-<figure><img src="img/servertalk/dm-arrives.gif?v=ivboch" alt="DM が届いて、ホットバーの横のスマホが震えるところ" loading="lazy"></figure>
+<figure><img src="img/servertalk/dm-arrives.gif?v=sdj8f6" alt="DM が届いて、ホットバーの横のスマホが震えるところ" loading="lazy"></figure>
 
 <h2>ServerTalk を作った理由</h2>
 <ul>
@@ -36,17 +36,17 @@
 </ul>
 
 <h2>入れ方</h2>
-<p><strong>サーバーと参加する人の ServerTalk は、版の最初の2つの数字（1.3 など）をそろえてください。</strong>1.3.0 と 1.3.1 のように最後の数字だけが違うものどうしは、そのままやり取りできます。</p>
+<p><strong>サーバーと参加する人の ServerTalk は、版の最初の2つの数字（1.3 など）をそろえてください。</strong>1.3.0・1.3.1・1.3.2 のように最後の数字だけが違うものどうしは、そのままやり取りできます。</p>
 <h3>サーバー（どれか1つ）</h3>
 <div class="table-wrap"><table><thead><tr><th>サーバーの種類</th><th>入れるもの</th></tr></thead><tbody>
-<tr><td><strong>Purpur / Paper</strong>（プラグイン）</td><td><code>plugins/</code> に <code>servertalk-paper-1.3.1.jar</code></td></tr>
-<tr><td><strong>Fabric</strong>（MOD）</td><td><code>mods/</code> に <code>servertalk-1.3.1.jar</code> と Fabric API</td></tr>
-<tr><td><strong>NeoForge</strong>（MOD）</td><td><code>mods/</code> に <code>servertalk-neoforge-1.3.1.jar</code></td></tr>
+<tr><td><strong>Purpur / Paper</strong>（プラグイン）</td><td><code>plugins/</code> に <code>servertalk-paper-1.3.2.jar</code></td></tr>
+<tr><td><strong>Fabric</strong>（MOD）</td><td><code>mods/</code> に <code>servertalk-1.3.2.jar</code> と Fabric API</td></tr>
+<tr><td><strong>NeoForge</strong>（MOD）</td><td><code>mods/</code> に <code>servertalk-neoforge-1.3.2.jar</code></td></tr>
 </tbody></table></div>
 <h3>参加する人（メッセージの画面を使いたい人だけ）</h3>
 <ul>
-<li><strong>Fabric</strong>：<code>mods/</code> に <code>servertalk-1.3.1.jar</code> と Fabric API</li>
-<li><strong>NeoForge</strong>：<code>mods/</code> に <code>servertalk-neoforge-1.3.1.jar</code></li>
+<li><strong>Fabric</strong>：<code>mods/</code> に <code>servertalk-1.3.2.jar</code> と Fabric API</li>
+<li><strong>NeoForge</strong>：<code>mods/</code> に <code>servertalk-neoforge-1.3.2.jar</code></li>
 </ul>
 <p>サーバーが Purpur / Paper・Fabric・NeoForge のどれでも、同じ jar で使えます。Fabric の人と NeoForge の人が同じサーバーで混ざっていても、やり取りできます。</p>
 <p>NeoForge の 26.4 用はまだ試験版（beta）なので、ServerTalk の NeoForge 版もベータ版です。Mod Menu は入れなくても動きます（入れていれば、MOD 一覧から設定を開けます）。</p>
@@ -69,11 +69,41 @@
 <li>ServerTalk の設定画面の「Language / 言語」で、「自動（ゲームに合わせる）」「日本語」「English」から選べます。Mod Menu（Fabric）や NeoForge の MOD 一覧から開く設定画面でも同じです。はじめは「自動」です。</li>
 <li>選んだ言語は、画面の文字にも、サーバーから届く文（チャット欄の <code>[DM]</code>・<code>[お知らせ]</code>、グループの知らせ、エラーなど）にも使われます。選んだ言語はサーバーが覚えておくので、次に入ったときの留守のあいだの分もその言語で届きます。</li>
 <li>「自動」のときや MOD を入れていない人には、その人のゲームの言語に合わせて、日本語か英語で届きます（日本語以外の言語では英語）。</li>
-<li>サーバーの ServerTalk が 1.3.0 のときは、サーバーから届く文だけはゲームの言語のままです。選んだ言語で届けるには、サーバーも 1.3.1 にしてください。</li>
+<li>サーバーの ServerTalk が 1.3.0 のときは、サーバーから届く文だけはゲームの言語のままです。選んだ言語で届けるには、サーバーも 1.3.1 以上にしてください。</li>
+<li>日本語・英語のほかの言語は、サーバーの管理者が足せます（下の「言語を足す（サーバーの管理者）」）。</li>
 </ul>
 
+<h2>言語を足す（サーバーの管理者）</h2>
+<p>サーバーに言語ファイルを1つ置くと、参加した人の画面にその言語が届きます。参加する人は、何も入れなくてかまいません。</p>
+<ol>
+<li>サーバーを一度起動すると、言語のフォルダができます。
+<ul>
+<li>Fabric・NeoForge：<code>config/servertalk/lang/</code></li>
+<li>Paper・Purpur：<code>plugins/ServerTalk/lang/</code></li>
+</ul></li>
+<li>その中の <code>_reference/en_us.json</code>（英語の見本）を、<code>lang/</code> にコピーします。日本語の見本 <code>_reference/ja_jp.json</code> もあります。</li>
+<li>名前を言語の名前に変えます（Minecraft の言語の設定と同じもの。例：<code>fr_fr.json</code>・<code>ko_kr.json</code>）。</li>
+<li>文を訳します。<code>language.name</code> は言語ボタンに出る名前（例：<code>Français</code>）、<code>servertalk.</code> で始まるものは画面の文字、<code>server.</code> で始まるものはサーバーから届く文です。<code>%s</code> や <code>%1$s</code> はそのまま残します。</li>
+<li>サーバーを再起動します。</li>
+</ol>
+<ul>
+<li>参加した人は、設定画面の言語ボタンでその言語を選べます。「自動」のままでも、ゲームの言語がその言語なら、その言語で出ます。</li>
+<li>訳さなかった文は英語で出ます。どの文が抜けているか、<code>%s</code> の数が英語と合わない文はどれかは、起動のときにサーバーのログに出ます。</li>
+<li><code>_reference/</code> の見本は、サーバーを起動するたびに、その版のすべての文で書き直されます。ServerTalk を新しくして文が増えたら、見本とくらべて足してください。</li>
+<li><code>ja_jp.json</code> や <code>en_us.json</code> を置くと、元から入っている日本語・英語の文を置き換えられます。</li>
+<li>足した言語は、サーバーと参加する人の ServerTalk が両方とも 1.3.2 以上のときに届きます。</li>
+</ul>
+
+<h2>新しい版の知らせ</h2>
+<p>参加した人の ServerTalk（MOD）がサーバーより古い版だと、入ったときにチャットで「ServerTalk を新しくしてください」と知らせ、ダウンロード先のリンクを出します。1.3.2 以上の画面には、右上の通知でも知らせます。MOD を入れていない人には出しません。</p>
+<ul>
+<li>Fabric・NeoForge のサーバー：<code>config/servertalk-server.json</code> の <code>updateNotice</code>（知らせるか。はじめは <code>true</code>）と <code>updateUrl</code>（ダウンロード先）</li>
+<li>Paper・Purpur：<code>plugins/ServerTalk/config.yml</code> の <code>update-notice</code> と <code>update-url</code></li>
+</ul>
+<p><code>updateUrl</code>・<code>update-url</code> を空にすると、リンクは出しません。前からある設定ファイルには、サーバーを起動したときに書き足されます。</p>
+
 <h2>一覧の並び順と未読</h2>
-<figure><img src="img/servertalk/everyone.png?v=ivboch" alt="会話の一覧と「全体」の会話" loading="lazy"></figure>
+<figure><img src="img/servertalk/everyone.png?v=sdj8f6" alt="会話の一覧と「全体」の会話" loading="lazy"></figure>
 <p>一覧は、上から次の順に並びます。</p>
 <ol>
 <li>★ お知らせ（いつも1番目）</li>
@@ -89,7 +119,7 @@
 </ul>
 
 <h2>お知らせ</h2>
-<figure><img src="img/servertalk/notices.png?v=ivboch" alt="お知らせの欄" loading="lazy"></figure>
+<figure><img src="img/servertalk/notices.png?v=sdj8f6" alt="お知らせの欄" loading="lazy"></figure>
 <p>大事な連絡は「★ お知らせ」の欄に出します。雑談や返信に埋もれません。</p>
 <ul>
 <li><strong>出し方</strong>：一覧の「★ お知らせ」を開き、入力欄の左の「宛先」で出す先（「全員」か、自分がメンバーのグループ）を選んでから「出す」を押します。コマンドでは <code>/announce 本文</code> で全員に出せます（サーバーのコンソールからも出せます）。</li>
@@ -176,8 +206,8 @@ document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', 
     setTimeout(() => { if (!window.closed) location.href = href; }, 300);
 }));
 </script>
-<script src="../../js/stats-owner.js?v=ivboch"></script>
+<script src="../../js/stats-owner.js?v=sdj8f6"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../../js/pageview.js?v=ivboch" data-page="tool-doc-servertalk-manual"></script>
+<script src="../../js/pageview.js?v=sdj8f6" data-page="tool-doc-servertalk-manual"></script>
 </body>
 </html>
