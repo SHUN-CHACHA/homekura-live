@@ -167,8 +167,8 @@ PAGE = '''<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}｜旬茶のMinecraftツール</title>
-<link rel="icon" href="https://shun-chacha.github.io/homekura-live/img/favicon.ico" type="image/x-icon">
-<link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/img/apple-touch-icon.png">
+<link rel="icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="docs.css?v=egcl46">
 <!-- このページは scripts/build-tool-docs.py が GitHub の {src} から作ったもの。直接書き換えず、元の .md を直してから作り直す -->
 </head>
