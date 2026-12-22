@@ -6,7 +6,7 @@
 <title>HeadFirework (Paper版) 使用説明書｜旬茶のMinecraftツール</title>
 <link rel="icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="docs.css?v=bp5xys">
+<link rel="stylesheet" href="docs.css?v=llyc3f">
 <!-- このページは scripts/build-tool-docs.py が GitHub の headfirework-paper/docs/HeadFireworkPaper_使用説明書_JP.md から作ったもの。直接書き換えず、元の .md を直してから作り直す -->
 </head>
 <body>
@@ -15,9 +15,9 @@
 <main class="wrap">
   <p class="eyebrow">HeadFirework Paper</p>
   <h1>HeadFirework (Paper版) 使用説明書</h1>
-  <nav class="siblings"><span class="on">HeadFirework (Paper版) 使用説明書</span><a href="headfirework-paper-recipes.html?v=bp5xys">HeadFirework クラフトレシピ集</a></nav>
+  <nav class="siblings"><span class="on">HeadFirework (Paper版) 使用説明書</span><a href="headfirework-paper-recipes.html?v=llyc3f">HeadFirework クラフトレシピ集</a></nav>
   <article class="doc">
-<figure><img src="img/headfirework-paper/demo.gif?v=bp5xys" alt="デモ" loading="lazy"></figure>
+<figure><img src="img/headfirework-paper/demo.gif?v=llyc3f" alt="デモ" loading="lazy"></figure>
 <p>火薬・染料・プレイヤーヘッドから専用の花火の星を作り、打ち上げると爆発の瞬間にそのプレイヤーの顔が浮かび上がる演出を追加するPaperプラグインです。</p>
 <h2>導入方法</h2>
 <ul><li>サーバーの<code>plugins</code>フォルダに<code>headfirework-paper-*.jar</code>を入れて再起動するだけです</li><li><strong>プレイヤー側(クライアント)への導入は不要</strong>です。バニラクライアントのままで見た目・演出が反映されます</li><li>対応バージョン: Minecraft 26.2 / 26.3 / 26.4 / 26.4.1(Paper・Purpur。1つのjarで全部に対応。26.4・26.4.1はサーバー側がまだ開発版)</li></ul>
@@ -58,6 +58,7 @@
 /headfirework config update_check &lt;on|off&gt;      … 起動時の更新チェックの有効/無効(デフォルト: on)
 /headfirework config show                       … 現在の設定値を一覧表示</code></pre>
 <p>値を省略すると、その項目だけデフォルト値に戻せます(例: <code>/headfirework config scale large_ball</code>)。20tick=1秒です。</p>
+<p><code>star</code>・<code>creeper</code>・<code>burst</code>の表示サイズは<strong>3つで1つの設定</strong>です。どれか1つを変えると、3つとも同じ大きさになります。</p>
 <h3>GUIで変更する</h3>
 <pre><code>/headfirework gui</code></pre>
 <p>チェストGUIが開き、各項目を−/+ボタンで調整できます。項目ごとに個別のリセットボタンがあり、顔の向きはコンパスアイテムのクリックで循環切り替えができます。<strong>拡大アニメーション時間(animation_duration)と更新チェック(update_check)はGUIには無いため、コマンドで変更してください。</strong></p>
@@ -66,7 +67,7 @@
 <ul><li>新しいバージョンが見つかった場合、サーバーコンソールにログが表示されます</li><li>さらに、<code>headfirework.admin</code>権限を持つプレイヤー(オペレーター)がサーバーに参加すると、チャットでも「新しいバージョンが公開されています」という通知とダウンロードリンクが表示されます(通知文はそのプレイヤーの言語設定に従います)</li><li>チェックはサーバー起動時に1回だけ、非同期(裏側)で行われるため、サーバーの起動や動作が遅くなることはありません</li><li>チェックが完了する前にOPが参加した場合、その回の参加時には通知は表示されません(再起動不要。次回チェック完了後の参加時から通知されます)</li><li>不要な場合は <code>/headfirework config update_check off</code> で無効にできます(デフォルトはon)。変更は次回のサーバー起動時から反映されます</li></ul>
 <h3>デバッグ用コマンド</h3>
 <pre><code>/headfirework testhead &lt;pitch&gt; &lt;roll&gt; &lt;yaw&gt;</code></pre>
-<p>目の前に指定した角度で頭を1つ出せます(5秒で自動消滅)。通常のプレイでは使いません。</p>
+<p>目の前に指定した角度で頭を1つ出せます(5秒で自動消滅)。通常のプレイでは使いません。管理者権限は不要で、<code>headfirework.use</code>権限(デフォルトでは全員)があれば使えます。</p>
 <h2>既知の制限</h2>
 <ul><li>顔のフェードアウトは、標準機能では半透明化ができないため「縮小して消える」演出で代用しています</li><li>マルチサーバー環境での動作確認はまだ行われていません</li></ul>
   </article>
@@ -84,8 +85,8 @@ document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', 
     setTimeout(() => { if (!window.closed) location.href = href; }, 300);
 }));
 </script>
-<script src="../../js/stats-owner.js?v=bp5xys"></script>
+<script src="../../js/stats-owner.js?v=llyc3f"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../../js/pageview.js?v=bp5xys" data-page="tool-doc-headfirework-paper-manual"></script>
+<script src="../../js/pageview.js?v=llyc3f" data-page="tool-doc-headfirework-paper-manual"></script>
 </body>
 </html>
