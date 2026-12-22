@@ -6,7 +6,7 @@
 <title>HeadFirework (Paper版) 使用説明書｜旬茶のMinecraftツール</title>
 <link rel="icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="docs.css?v=3l1qcq">
+<link rel="stylesheet" href="docs.css?v=bbc733">
 <!-- このページは scripts/build-tool-docs.py が GitHub の headfirework-paper/docs/HeadFireworkPaper_使用説明書_JP.md から作ったもの。直接書き換えず、元の .md を直してから作り直す -->
 </head>
 <body>
@@ -15,9 +15,9 @@
 <main class="wrap">
   <p class="eyebrow">HeadFirework Paper</p>
   <h1>HeadFirework (Paper版) 使用説明書</h1>
-  <nav class="siblings"><span class="on">HeadFirework (Paper版) 使用説明書</span><a href="headfirework-paper-recipes.html?v=3l1qcq">HeadFirework クラフトレシピ集</a></nav>
+  <nav class="siblings"><span class="on">HeadFirework (Paper版) 使用説明書</span><a href="headfirework-paper-recipes.html?v=bbc733">HeadFirework クラフトレシピ集</a></nav>
   <article class="doc">
-<figure><img src="img/headfirework-paper/demo.gif?v=3l1qcq" alt="デモ" loading="lazy"></figure>
+<figure><img src="img/headfirework-paper/demo.gif?v=bbc733" alt="デモ" loading="lazy"></figure>
 <p>火薬・染料・プレイヤーヘッドから専用の花火の星を作り、打ち上げると爆発の瞬間にそのプレイヤーの顔が浮かび上がる演出を追加するPaperプラグインです。</p>
 <h2>導入方法</h2>
 <ul><li>サーバーの<code>plugins</code>フォルダに<code>headfirework-paper-*.jar</code>を入れて再起動するだけです</li><li><strong>プレイヤー側(クライアント)への導入は不要</strong>です。バニラクライアントのままで見た目・演出が反映されます</li><li>対応バージョン: Minecraft 26.2 / 26.3 / 26.4 / 26.4.1(Paper・Purpur。1つのjarで全部に対応。26.4・26.4.1はサーバー側がまだ開発版)</li></ul>
@@ -65,9 +65,6 @@
 <h3>起動時の更新チェック</h3>
 <p>サーバー起動時に、GitHub上のリリース一覧を自動的に確認し、Paper版(<code>headfirework-paper-v*</code>)の新しいバージョンが公開されていないかをチェックします。</p>
 <ul><li>新しいバージョンが見つかった場合、サーバーコンソールにログが表示されます</li><li>さらに、<code>headfirework.admin</code>権限を持つプレイヤー(オペレーター)がサーバーに参加すると、チャットでも「新しいバージョンが公開されています」という通知とダウンロードリンクが表示されます(通知文はそのプレイヤーの言語設定に従います)</li><li>チェックはサーバー起動時に1回だけ、非同期(裏側)で行われるため、サーバーの起動や動作が遅くなることはありません</li><li>チェックが完了する前にOPが参加した場合、その回の参加時には通知は表示されません(再起動不要。次回チェック完了後の参加時から通知されます)</li><li>不要な場合は <code>/headfirework config update_check off</code> で無効にできます(デフォルトはon)。変更は次回のサーバー起動時から反映されます</li></ul>
-<h3>デバッグ用コマンド</h3>
-<pre><code>/headfirework testhead &lt;pitch&gt; &lt;roll&gt; &lt;yaw&gt;</code></pre>
-<p>目の前に指定した角度で頭を1つ出せます(5秒で自動消滅)。通常のプレイでは使いません。管理者権限は不要で、<code>headfirework.use</code>権限(デフォルトでは全員)があれば使えます。</p>
 <h2>既知の制限</h2>
 <ul><li>顔のフェードアウトは、標準機能では半透明化ができないため「縮小して消える」演出で代用しています</li><li>マルチサーバー環境での動作確認はまだ行われていません</li></ul>
   </article>
@@ -85,8 +82,8 @@ document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', 
     setTimeout(() => { if (!window.closed) location.href = href; }, 300);
 }));
 </script>
-<script src="../../js/stats-owner.js?v=3l1qcq"></script>
+<script src="../../js/stats-owner.js?v=bbc733"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../../js/pageview.js?v=3l1qcq" data-page="tool-doc-headfirework-paper-manual"></script>
+<script src="../../js/pageview.js?v=bbc733" data-page="tool-doc-headfirework-paper-manual"></script>
 </body>
 </html>
