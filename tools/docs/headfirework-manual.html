@@ -6,7 +6,7 @@
 <title>HeadFirework 使用説明書｜旬茶のMinecraftツール</title>
 <link rel="icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="docs.css?v=n6clql">
+<link rel="stylesheet" href="docs.css?v=uyxrun">
 <!-- このページは scripts/build-tool-docs.py が GitHub の headfirework/docs/HeadFirework_使用説明書_JP.md から作ったもの。直接書き換えず、元の .md を直してから作り直す -->
 </head>
 <body>
@@ -15,7 +15,7 @@
 <main class="wrap">
   <p class="eyebrow">HeadFirework</p>
   <h1>HeadFirework 使用説明書</h1>
-  <nav class="siblings"><span class="on">HeadFirework 使用説明書</span><a href="headfirework-recipes.html?v=n6clql">HeadFirework クラフトレシピ集</a></nav>
+  <nav class="siblings"><span class="on">HeadFirework 使用説明書</span><a href="headfirework-recipes.html?v=uyxrun">HeadFirework クラフトレシピ集</a></nav>
   <article class="doc">
 <p><strong>HeadFirework</strong>は、専用の花火ロケットを追加するFabric MODです。爆発すると、クラフトに使ったプレイヤーヘッドの持ち主の顔が、爆発した花火の形状に応じたサイズで、小さい状態から拡大しながら出現し、しばらく表示された後にフェードアウトして消えます。</p>
 <ul><li><strong>シングルプレイ</strong>でも<strong>マルチサーバー</strong>でも同じMOD1つで動作します。サーバー(またはシングルプレイの統合サーバー)側にMODを入れるだけでよく、参加するプレイヤー側へのMOD配布は不要です。</li><li><strong>クリエイティブ</strong>・<strong>サバイバル</strong>両モードに対応しています。</li></ul>
@@ -31,11 +31,11 @@
 <h3>2. ロケット花火</h3>
 <p>作業台で以下を組み合わせます(シェイプレス)。</p>
 <ul><li>手順1で作ったプレイヤーヘッド花火の星(<strong>異なるプレイヤーの星を混ぜてOK</strong>。1本のロケットに複数人分の顔をまとめられます。同じプレイヤーの星を複数個使うことも可能です)</li><li>紙(星と同数)</li><li>火薬(1〜3個)</li></ul>
-<p>火薬の個数によって飛翔時間が変わります(バニラの花火ロケットと同じ仕様。1個=短い飛翔、3個=長い飛翔)。詳しい組み合わせ例(本数の計算方法など)は<a href="headfirework-recipes.html?v=n6clql">クラフトレシピ集</a>を参照してください。</p>
+<p>火薬の個数によって飛翔時間が変わります(バニラの花火ロケットと同じ仕様。1個=短い飛翔、3個=長い飛翔)。詳しい組み合わせ例(本数の計算方法など)は<a href="headfirework-recipes.html?v=uyxrun">クラフトレシピ集</a>を参照してください。</p>
 <h2>爆発時の演出</h2>
 <ol><li>ロケットは通常の花火と同じように打ち上がります。</li><li>爆発の瞬間、星のクラフトに使ったプレイヤーヘッドの持ち主の顔が爆発位置に出現します。複数人分の顔がある場合は、横に並んで同時に表示されます。</li><li>顔は最初小さく表示され、短いアニメーションで<strong>目標サイズまで拡大</strong>します。</li><li>設定された表示時間のあいだ、そのサイズを維持します。</li><li>表示時間が終わると、<strong>サイズが0まで縮小</strong>していき消滅します(アイテムディスプレイには透過度の仕組みがないため、スケール変化によるフェードアウト演出として実装しています)。</li></ol>
 <p>表示サイズは花火の形状(小玉/大玉/星型/クリーパー/バースト)ごとに異なり、下記の方法で調整可能です。</p>
-<p>星・ロケットには、使用したプレイヤーヘッドの持ち主の名前が自動的に付きます(例:「Steve花火」)。名前はゲームの言語に関わらず日本語です。オーナー名の無い頭では、星を作れません。</p>
+<p>星・ロケットには、使用したプレイヤーヘッドの持ち主の名前が自動的に付きます(例:「Steve花火」)。名前は、ゲームの言語に合わせて表示されます(「言語について」を参照)。オーナー名の無い頭では、星を作れません。</p>
 <h2>顔の向きの設定</h2>
 <p>顔の正面が向く方角(北/東/南/西)は、優先順位の高い順に「<strong>強制モード(管理者)</strong> &gt; <strong>個人設定</strong> &gt; <strong>サーバー既定値(管理者)</strong>」の3段階で決まります。</p>
 <h3>自分の花火の顔の向きを設定する(参加者向け・コマンドのみ)</h3>
@@ -60,11 +60,16 @@
 <ul><li><code>scale</code> — 指定した爆発形状の表示サイズを設定</li><li><code>display_duration</code> — 拡大し終わった顔を、そのままの大きさで見せておく時間(tick単位、20tick=1秒)。拡大・フェードアウトの時間は<strong>含まない</strong>。顔が見えている合計は「拡大+表示時間+フェードアウト」で、初期値では10+60+10=80tick(4秒)</li><li><code>animation_duration</code> — 拡大アニメーションにかかる時間</li><li><code>fade_duration</code> — フェードアウト(縮小)にかかる時間。<code>display_duration</code>が終わったあとに、この長さをかけて縮小する</li><li><code>facing</code> — サーバー全体の既定の顔の向き(北/南/東/西)を設定。個人設定をしていないプレイヤーに適用される</li><li><code>force_facing</code> — 一時的に<strong>全プレイヤー</strong>の顔の向きを指定方向へ強制統一する。各プレイヤーの個人設定のデータ自体は消えず、<code>off</code>で解除すると元の個人設定(または既定値)にそのまま戻る</li><li><code>show</code> — 現在の設定値を表示</li></ul>
 <p>設定内容は<code>config/headfirework.json</code>に保存され、再起動後も維持されます。</p>
 <h2>言語について</h2>
-<p>設定画面(Ctrl+J)・コマンドの応答メッセージ・花火の名前は、<strong>日本語だけ</strong>です。Minecraft本体の言語設定(オプション→言語)に合わせて日本語⇔英語が切り替わるのは、キー設定の画面に出るキーの名前だけです。</p>
+<p>v1.4.0から、設定画面(Ctrl+J)・コマンドの応答メッセージ・花火の名前は、Minecraft本体の言語設定(オプション→言語)に合わせて切り替わります。日本語にしていれば日本語、それ以外の言語なら英語で表示されます。</p>
+<ul>
+<li>言語が違う人どうしでは、同じ花火が違う名前で見えます(例:「Steve花火」と「Steve's Firework」)。中身は同じなので、重ねることもできます。</li>
+<li>サーバーで、このMODを入れていない人には、花火の名前は日本語で表示されます。コマンドの応答は、その人の言語に合わせて日本語か英語になります。</li>
+<li>v1.3.3までに作った花火は、名前が日本語のままです。v1.4.0から作った花火とは重なりませんが、今までどおり打ち上げられます。</li>
+</ul>
 <h2>注意点・既知の制限</h2>
 <ul><li>Minecraftのアイテムディスプレイエンティティには透過度(アルファ値)を設定する仕組みが無いため、本当の意味での透過フェードには対応していません。代わりにサイズを0まで縮小することでフェードアウトを表現しています。</li><li>マルチサーバー(専用サーバー)での動作確認はまだ限定的です。シングルプレイ(統合サーバー)では十分に動作確認済みです。</li></ul>
 <h2>バージョン</h2>
-<p>この説明書は<strong>HeadFirework v1.3.3</strong>時点の内容です。v1.1.4からv1.3.1までは、対応するMinecraftのバージョンが変わっただけで、使い方は同じです。v1.3.2では、設定画面(Ctrl+J)の題名が表示されない不具合を直しました。v1.3.3では、材料を重ねて置くと、減る材料より多くロケットが作れてしまう不具合を直しました。この2つの直しは、26.3用のv1.2.1と26.2用のv1.1.5にも入っています。</p>
+<p>この説明書は<strong>HeadFirework v1.4.0</strong>時点の内容です。v1.1.4からv1.3.1までは、対応するMinecraftのバージョンが変わっただけで、使い方は同じです。v1.3.2では、設定画面(Ctrl+J)の題名が表示されない不具合を直しました。v1.3.3では、材料を重ねて置くと、減る材料より多くロケットが作れてしまう不具合を直しました。v1.4.0では、英語の表示に対応しました。v1.3.2とv1.3.3の直しは、26.3用のv1.2.1と26.2用のv1.1.5にも入っています(英語の表示には対応していません)。</p>
   </article>
 </main>
 <footer class="wrap">
@@ -80,8 +85,8 @@ document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', 
     setTimeout(() => { if (!window.closed) location.href = href; }, 300);
 }));
 </script>
-<script src="../../js/stats-owner.js?v=n6clql"></script>
+<script src="../../js/stats-owner.js?v=uyxrun"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../../js/pageview.js?v=n6clql" data-page="tool-doc-headfirework-manual"></script>
+<script src="../../js/pageview.js?v=uyxrun" data-page="tool-doc-headfirework-manual"></script>
 </body>
 </html>
