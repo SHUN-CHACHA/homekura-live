@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServerTalk User Manual</title>
+<meta name="description" content="How to install and use ServerTalk, a chat-app style messaging mod and plugin for Minecraft servers (Fabric, NeoForge, Paper, Purpur).">
+<link rel="canonical" href="https://shun-chacha.github.io/homekura-live/tools/docs/servertalk-manual-en.html">
+<link rel="alternate" hreflang="ja" href="https://shun-chacha.github.io/homekura-live/tools/docs/servertalk-manual.html">
+<link rel="alternate" hreflang="en" href="https://shun-chacha.github.io/homekura-live/tools/docs/servertalk-manual-en.html">
+<link rel="alternate" hreflang="x-default" href="https://shun-chacha.github.io/homekura-live/tools/docs/servertalk-manual-en.html">
+<link rel="icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="docs.css?v=fvvy71">
+<!-- servertalk-manual.html（日本語版）の英語版。片方を直したら、もう片方も直す -->
+</head>
+<body>
+<!-- ツール一覧から新しいタブで開くので「閉じる」。閉じられない時はツール一覧へ移る -->
+<div class="topbar"><div class="wrap"><a class="js-close" href="../index.html?v=jnhunr#mod">✕ Close this page</a></div></div>
+<main class="wrap">
+  <p class="eyebrow">ServerTalk</p>
+  <h1>ServerTalk User Manual</h1>
+  <nav class="siblings" aria-label="Language"><a href="servertalk-manual.html?v=fvvy71" lang="ja" hreflang="ja">日本語</a><span class="on">English</span></nav>
+  <article class="doc">
+<figure><img src="img/servertalk/open-and-reply.gif?v=fvvy71" alt="Opening the screen with the Y key, replying and sharing coordinates" loading="lazy"></figure>
+<p>ServerTalk is a mod and plugin that lets players on a multiplayer server message each other like in a chat app (Minecraft 26.4 / Fabric, NeoForge, Paper, Purpur).</p>
+<ul>
+<li>Send <strong>direct messages (DMs)</strong>, <strong>group messages</strong>, <strong>announcements</strong> and <strong>messages to everyone</strong></li>
+<li>Send messages <strong>even to players who are offline</strong>. The next time they log in, the chat and a notification show what arrived while they were away</li>
+<li>Press the <strong>Y key</strong> to open a chat-app style screen in a smartphone frame, with the conversations and unread counts on the left, the messages on the right and the input box at the bottom</li>
+<li>When a new message arrives, a notification appears at the top right and a sound plays. The <strong>phone icon</strong> to the right of the hotbar shakes, lights up and shows a red number</li>
+<li>Players without the mod can send and read messages with commands</li>
+<li>Available in English and Japanese (it follows your game language at first, and you can pick one in the settings)</li>
+</ul>
+<figure><img src="img/servertalk/dm-arrives.gif?v=fvvy71" alt="A DM arrives and the phone next to the hotbar shakes" loading="lazy"></figure>
+
+<h2>Why I made ServerTalk</h2>
+<ul>
+<li><strong>It does text, on purpose.</strong> Voice is left to voice chat mods such as Simple Voice Chat, so ServerTalk can focus on written messages.</li>
+<li><strong>Important messages reach players who are offline.</strong> The server keeps messages and announcements, and delivers them the next time the player logs in.</li>
+<li><strong>Conversations and important news don't get lost.</strong> In the normal chat, system messages quickly push them out of sight. ServerTalk keeps a separate conversation for each player and group, and shows announcements in their own tab, so it's easy to see what you talked about and with whom.</li>
+</ul>
+
+<h2>Installation</h2>
+<p><strong>The first two numbers of the ServerTalk version (such as 1.3) must be the same on the server and for the players.</strong> Versions where only the last number differs, such as 1.3.0, 1.3.1, 1.3.2 and 1.3.3, work together.</p>
+<h3>Server (one of these)</h3>
+<div class="table-wrap"><table><thead><tr><th>Server type</th><th>What to install</th></tr></thead><tbody>
+<tr><td><strong>Purpur / Paper</strong> (plugin)</td><td><code>servertalk-paper-1.3.3.jar</code> in <code>plugins/</code></td></tr>
+<tr><td><strong>Fabric</strong> (mod)</td><td><code>servertalk-1.3.3.jar</code> and Fabric API in <code>mods/</code></td></tr>
+<tr><td><strong>NeoForge</strong> (mod)</td><td><code>servertalk-neoforge-1.3.3.jar</code> in <code>mods/</code></td></tr>
+</tbody></table></div>
+<h3>Players (only those who want the message screen)</h3>
+<ul>
+<li><strong>Fabric</strong>: <code>servertalk-1.3.3.jar</code> and Fabric API in <code>mods/</code></li>
+<li><strong>NeoForge</strong>: <code>servertalk-neoforge-1.3.3.jar</code> in <code>mods/</code></li>
+</ul>
+<p>The same jar works whether the server runs Purpur / Paper, Fabric or NeoForge. Fabric and NeoForge players can also message each other on the same server.</p>
+<p>NeoForge for 26.4 is still in beta, so the NeoForge version of ServerTalk is a beta, too. Mod Menu is optional (with it, you can open the settings from the mod list).</p>
+
+<h2>The key that opens the screen</h2>
+<ul>
+<li>It is the <strong>Y key</strong> at first.</li>
+<li><strong>If you have no free key</strong>, type <code>/servertalk</code> in the chat to open the screen. This works on every server type.</li>
+<li>You can use <strong>a combination with Ctrl, Shift or Alt</strong>, such as Ctrl + Y. When you press the combination, other actions on the same key don't run. For example, if you choose Ctrl + P, pressing P alone still opens Social Interactions as before.</li>
+<li>You can change it in any of these places:
+<ul>
+<li>On the message screen, open "Settings", click "Open key" and press the key you want (Esc to cancel). For a combination, hold Ctrl, Shift or Alt while you press the key. If another action uses the same key, a note appears below.</li>
+<li>In <strong>Mod Menu</strong> (Fabric) or the NeoForge mod list, select ServerTalk and click the settings button. You can do this before joining a game.</li>
+<li>In Minecraft, go to Options → Controls → Key Binds and find ServerTalk. On Fabric, this list only shows the key itself, not a combination with Ctrl and so on, so set combinations in the ServerTalk settings.</li>
+</ul></li>
+</ul>
+
+<h2>Language</h2>
+<ul>
+<li>In the ServerTalk settings, "Language / 言語" lets you choose "Auto (game language)", "日本語" (Japanese) or "English". The settings you open from Mod Menu (Fabric) or the NeoForge mod list have it, too. It is "Auto" at first.</li>
+<li>The language is used on the screen and also for text the server sends you, such as <code>[DM]</code> and <code>[Notice]</code> in the chat, group news and errors. The server remembers your choice, so what arrives while you are away is in that language as well.</li>
+<li>With "Auto", or without the mod, you get Japanese or English to match your game language (English for any language other than Japanese).</li>
+<li>If the server runs ServerTalk 1.3.0, text from the server still follows your game language. To get it in the language you chose, the server needs 1.3.1 or newer.</li>
+<li>Server admins can add other languages (see "<a href="#add-language">Add a language</a>" below).</li>
+</ul>
+
+<h2 id="add-language">Add a language (server admins)</h2>
+<p>ServerTalk comes with English and Japanese. Put one language file on your server, and everyone who joins gets that language on their screen. Players don't need to install anything.</p>
+<ol><li>Start the server once. It creates the language folder:<ul><li>Fabric / NeoForge: <code>config/servertalk/lang/</code></li><li>Paper / Purpur: <code>plugins/ServerTalk/lang/</code></li></ul></li><li>Copy <code>_reference/en_us.json</code> from that folder into <code>lang/</code> itself.</li><li>Rename the copy to your language code. It's the same code Minecraft uses, for example <code>fr_fr.json</code> or <code>ko_kr.json</code>.</li><li>Translate the texts on the right-hand side:<ul><li><code>language.name</code> is the name shown on the language button, for example <code>Français</code>.</li><li><code>servertalk.</code> texts are shown on the screen.</li><li><code>server.</code> texts are sent by the server.</li><li>Keep <code>%s</code> and <code>%1$s</code> as they are.</li></ul></li><li>Restart the server.</li></ol>
+<pre><code>{
+  &quot;language.name&quot;: &quot;Français&quot;,
+  &quot;servertalk.name.everyone&quot;: &quot;Tout le monde&quot;,
+  &quot;server.error.too_fast&quot;: &quot;Vous envoyez trop vite. Veuillez patienter&quot;
+}</code></pre>
+<ul><li>Players can pick the language with the "Language" button in the ServerTalk settings. With "Auto", it is used when their game is set to that language.</li><li>Texts you leave out are shown in English. When the server starts, its log lists missing texts and texts whose number of <code>%s</code> doesn't match the English one.</li><li>The files in <code>_reference/</code> are rewritten every time the server starts, so don't edit them there. They always have every text of the version you use.</li><li>To change the built-in texts, put your own <code>en_us.json</code> or <code>ja_jp.json</code> in <code>lang/</code>.</li><li>The server and the player both need ServerTalk 1.3.2 or newer.</li></ul>
+<p><strong>Updating a file made for 1.3.2:</strong> it still works in 1.3.3, but these five new texts are shown in English until you add them.</p>
+<ul><li><code>servertalk.settings.not_image</code></li><li><code>servertalk.settings.image_too_large</code></li><li><code>server.error.too_fast</code></li><li><code>server.error.send_blocked</code></li><li><code>server.error.send_permission</code></li></ul>
+
+<h2>Update notice</h2>
+<p>If a player's ServerTalk mod is older than the server's, a chat message asks them to update when they join, with a download link. Version 1.3.2 and newer also show a notification at the top right. Players without the mod don't get this message.</p>
+<ul>
+<li>Fabric / NeoForge servers: <code>updateNotice</code> (whether to show it, <code>true</code> at first) and <code>updateUrl</code> (the download link) in <code>config/servertalk-server.json</code></li>
+<li>Paper / Purpur: <code>update-notice</code> and <code>update-url</code> in <code>plugins/ServerTalk/config.yml</code></li>
+</ul>
+<p>Leave <code>updateUrl</code> / <code>update-url</code> empty to show no link. If you already have a settings file, these are added to it when the server starts.</p>
+
+<h2>Order of the list and unread messages</h2>
+<figure><img src="img/servertalk/everyone.png?v=fvvy71" alt="The conversation list and the Everyone conversation" loading="lazy"></figure>
+<p>From top to bottom, the list shows:</p>
+<ol>
+<li>★ Notices (always first)</li>
+<li># Everyone (always second)</li>
+<li>* Server (only when there are messages from the server)</li>
+<li>Group invitations and groups</li>
+<li>Players who are online</li>
+<li>Players who are offline (their name and face are gray)</li>
+</ol>
+<ul>
+<li>Among groups and players, those with unread messages come first, and then the most recent conversations.</li>
+<li>Notices, DMs, messages from the server, groups and invitations have an unread count. "Everyone" is for casual chat, so it has no count and isn't included in the number on the phone icon.</li>
+</ul>
+
+<h2>Notices (announcements)</h2>
+<figure><img src="img/servertalk/notices.png?v=fvvy71" alt="The Notices tab" loading="lazy"></figure>
+<p>Post important news in the "★ Notices" tab, where it doesn't get buried in small talk and replies.</p>
+<ul>
+<li><strong>Posting</strong>: open "★ Notices" in the list, choose where to post with the "To:" button to the left of the input box (everyone, or a group you are in), and press "Post". You can also post to everyone with <code>/announce message</code>, which works from the server console, too.</li>
+<li><strong>Replying</strong>: you can't reply to an announcement directly. Press "↩ Reply (DM)" below it to open a DM with the person who posted it. Only that person gets your reply, so nobody else's unread count goes up.</li>
+<li><strong>Removing</strong>: press "Remove" below the announcement, then press "Really remove". Only the person who posted it and admins can remove it.</li>
+<li>Announcements also appear in the game chat with a red <code>[Notice]</code> (or <code>[Notice: group name]</code> for a group).</li>
+<li><strong>Who can post</strong> (Purpur / Paper): everyone at first. You can change it with permissions.
+<ul>
+<li><code>servertalk.announce</code>: post announcements (everyone at first)</li>
+<li><code>servertalk.announce.manage</code>: remove other players' announcements (only OPs at first)</li>
+</ul>
+On Fabric and NeoForge servers, everyone can post at first, and OPs can remove other players' announcements. To let only OPs post, set <code>announceOpOnly</code> to <code>true</code> in <code>config/servertalk-server.json</code> and restart the server.</li>
+</ul>
+
+<h2>Sending limits and stopping a player</h2>
+<ul>
+<li><strong>Sending too fast</strong>: from the screen, you can send 10 messages and announcements in a row. After that, it is one per second. Anything over the limit isn't sent, and you see "You're sending too fast. Please wait a moment".</li>
+<li><strong>Stopping a player</strong> (Purpur / Paper): take away the permission <code>servertalk.send</code> (everyone has it at first). That player can't send DMs, group messages, messages to everyone or announcements, and can't create groups or invite players. They can still read.</li>
+<li>Plugins and mods that only mute the chat stop "Everyone", but not DMs and groups. On Purpur / Paper, take away the permission above as well.</li>
+<li><strong>Stopping from another plugin or mod</strong> (Purpur / Paper, Fabric, NeoForge): right before something is sent, ServerTalk asks other plugins and mods whether it may be sent. "<a href="#stop-sending">Stop messages from another plugin or mod</a>" below explains how to connect a mute plugin or mod, and how to do it with LuckPerms.</li>
+</ul>
+
+<h2>Groups</h2>
+<ul>
+<li>Anyone can create a group with "New group" below the list ("+" when the list is narrow).</li>
+<li>Groups have no leader. Any member can invite players, cancel invitations, remove other members and delete the group.</li>
+<li>To invite someone, open "Members" in the group and press "Invite". The invited player sees an "Invite" mark in their list and can choose "Join" or "Decline".</li>
+<li>Members can leave at any time with "Leave group" (press it twice to confirm). When the last member leaves, the group disappears.</li>
+<li>In ServerTalk, only members can see a group and its messages.</li>
+<li>Each player can create up to 10 groups, and a group can have up to 50 people.</li>
+</ul>
+
+<h2>Link with the normal chat and Discord</h2>
+<p>"Everyone" is linked with the server's normal chat, on every server type.</p>
+<ul>
+<li>What you send to "Everyone" appears as a normal chat message, just as if you had used the T key. What is said in the normal chat also stays in "Everyone".</li>
+<li>If the server has <strong>DiscordSRV</strong> (Purpur / Paper), messages from Discord appear in "Everyone", too, with "(Discord)" after the name. Announcements to everyone are also posted to Discord.</li>
+<li>DMs and group messages are not sent to Discord.</li>
+</ul>
+<p>On Purpur / Paper, you can change this in <code>plugins/ServerTalk/config.yml</code> (restart the server afterwards).</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>link-chat</code></td><td><code>true</code></td><td>Link "Everyone" with the normal chat</td></tr>
+<tr><td><code>discord-to-app</code></td><td><code>true</code></td><td>Show messages from Discord in "Everyone"</td></tr>
+<tr><td><code>discord-announcements</code></td><td><code>true</code></td><td>Also post announcements to everyone on Discord</td></tr>
+</tbody></table></div>
+<p>On Fabric and NeoForge servers, change <code>linkChat</code> in <code>config/servertalk-server.json</code>.</p>
+
+<h2>Size, position and text size of the screen</h2>
+<ul>
+<li>Position: drag the title bar (anywhere except the buttons).</li>
+<li>Size: drag the diagonal lines in the bottom right corner.</li>
+<li>Text size: hold Ctrl and turn the mouse wheel (10% per step).</li>
+<li>Width of the list and the conversation: drag the vertical line between them. When the list is narrow, it becomes a thin column with only the faces.</li>
+<li>You can also change the width, height, position and text size (50–200%) in "Settings" at the top of the list. "Reset" brings back the original settings.</li>
+</ul>
+
+<h2>The top line of the phone</h2>
+<p>The in-game time is on the left. On the right are up to two things you choose with "Top right 1" and "Top right 2" in the settings: dimension, biome, coordinates, or Nether/Overworld coordinates. At first, they are the dimension and the biome. Coordinates are not shown when the server hides the F3 coordinates.</p>
+
+<h2>Other handy features</h2>
+<ul>
+<li><strong>Share your coordinates</strong>: press "Coords" to the left of the input box to insert where you are.</li>
+<li><strong>URLs</strong>: paste them into the input box with Ctrl+V. URLs you receive are blue and underlined. Click one to choose whether to open it in your browser, copy it or cancel. Check URLs from people you don't know carefully before you open them.</li>
+<li><strong>Background image</strong>: in "Settings", you can put an image of your own (PNG, JPEG, BMP or GIF) behind the messages. It is only saved on your computer and isn't sent to anyone. Files that aren't images, and images that are too large (over 30 MB or 64 megapixels), can't be used.</li>
+</ul>
+
+<h2>Commands (work without the mod)</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>/dm &lt;player&gt; &lt;message&gt;</code></td><td>Send a direct message (also to offline players, if they have joined the server before)</td></tr>
+<tr><td><code>/all &lt;message&gt;</code></td><td>Send a message to everyone</td></tr>
+<tr><td><code>/inbox</code></td><td>Show your 10 most recent messages in the chat</td></tr>
+<tr><td><code>/announce &lt;message&gt;</code></td><td>Post an announcement to everyone</td></tr>
+<tr><td><code>/servertalk</code></td><td>Open the message screen (only with the mod, for when you have no free key)</td></tr>
+</tbody></table></div>
+<p>If you use <code>/all</code> from the server console, the message goes to everyone under the name "Server".</p>
+<p><strong>Bedrock players (Geyser / Floodgate)</strong></p>
+<ul>
+<li>They don't get the screen. Messages appear in the chat, and they can send with commands. They can't join groups.</li>
+<li>If the name starts with ".", include it, as in <code>/dm .Steve Hello</code>.</li>
+<li>If the server is set not to add ".", and a Bedrock player has the same name as a Java player, <code>/dm</code> may reach the wrong person.</li>
+<li>ServerTalk has not been tested with Bedrock players yet.</li>
+</ul>
+
+<h2>Where messages are saved</h2>
+<ul>
+<li>Messages are saved in <code>servertalk.json</code> in the world folder (for example <code>world/</code>), up to 5000 of them. When there are more, the oldest messages of whoever has sent the most are removed. The Fabric, NeoForge and plugin versions use the same format, so you keep your history when you switch server types.</li>
+<li>If the file is damaged and part of it can't be read, ServerTalk starts with the part it could read. The original file is kept as <code>servertalk.json.broken-</code> followed by the date and time, and the server log mentions it.</li>
+</ul>
+<p><strong>Server admins can read DMs and group messages.</strong> Messages are saved as they are, not encrypted. Don't send passwords or anything else you wouldn't want an admin to see. Other plugins and mods on the server can also see messages when they are sent.</p>
+
+<h2 id="stop-sending">Stop messages from another plugin or mod</h2>
+<p>Needs ServerTalk 1.3.3 or newer on the server.</p>
+<p>Plugins and mods that mute players usually only stop the normal chat. Direct messages, group messages, announcements and group invitations sent with ServerTalk don't go through the chat, so they need one of the ways below. "Everyone" is linked to the normal chat by default, so a chat mute stops it already.</p>
+<h3>Without programming (Paper / Purpur)</h3>
+<p>Take away the permission <code>servertalk.send</code>. The player can still read messages, but can't send any. With LuckPerms:</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>/lp user Steve permission set servertalk.send false</code></td><td>Stop Steve from sending</td></tr><tr><td><code>/lp user Steve permission settemp servertalk.send false 1h</code></td><td>Stop Steve for one hour</td></tr><tr><td><code>/lp user Steve permission unset servertalk.send</code></td><td>Let Steve send again</td></tr></tbody></table></div>
+<h3>With a plugin or a mod</h3>
+<p>ServerTalk asks other plugins and mods right before a player sends something. If one of them says no, nothing is sent and the player sees "You can't send messages right now".</p>
+<p>You get the player, the kind (<code>DM</code>, <code>GROUP</code>, <code>EVERYONE</code>, <code>ANNOUNCEMENT</code> or <code>GROUP_INVITE</code>), the ID and name of the target (<code>null</code> for everyone) and the text (for an invitation, the group's name). <code>EVERYONE</code> is only used when the link with the normal chat is turned off. It is called on the server's main thread, so answer quickly. Messages from the console are not asked about.</p>
+<p><strong>Players' private messages pass through your code. Don't save or show them unless you really need to.</strong></p>
+<p>The examples stop players who have the tag <code>muted</code> (<code>/tag Steve add muted</code>). Replace that check with your own.</p>
+<h3>Examples</h3>
+<h4>Paper / Purpur</h4>
+<p><code>build.gradle</code> (put the ServerTalk jar in <code>libs/</code>)</p>
+<pre><code>dependencies {
+    compileOnly files(&#x27;libs/servertalk-paper-VERSION.jar&#x27;)
+}</code></pre>
+<p><code>plugin.yml</code></p>
+<pre><code>name: MuteExample
+version: &#x27;1.0&#x27;
+main: example.MuteExample
+api-version: &#x27;26.4&#x27;
+depend: [ServerTalk]</code></pre>
+<p><code>example/MuteExample.java</code></p>
+<pre><code>package example;
+
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.plugin.java.JavaPlugin;
+import servertalk.api.ServerTalkSendEvent;
+
+public class MuteExample extends JavaPlugin implements Listener {
+    @Override
+    public void onEnable() {
+        getServer().getPluginManager().registerEvents(this, this);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onSend(ServerTalkSendEvent e) {
+        if (isMuted(e.getPlayer())) e.setCancelled(true);
+    }
+
+    private boolean isMuted(Player player) {
+        return player.getScoreboardTags().contains(&quot;muted&quot;);
+    }
+}</code></pre>
+<h4>Fabric</h4>
+<p><code>build.gradle</code></p>
+<pre><code>dependencies {
+    compileOnly files(&#x27;libs/servertalk-VERSION.jar&#x27;)
+}</code></pre>
+<p><code>fabric.mod.json</code></p>
+<pre><code>{
+  &quot;schemaVersion&quot;: 1,
+  &quot;id&quot;: &quot;mute_example&quot;,
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;entrypoints&quot;: { &quot;main&quot;: [&quot;example.MuteExample&quot;] },
+  &quot;depends&quot;: { &quot;servertalk&quot;: &quot;*&quot; }
+}</code></pre>
+<p><code>example/MuteExample.java</code></p>
+<pre><code>package example;
+
+import net.fabricmc.api.ModInitializer;
+import servertalk.api.ServerTalkEvents;
+
+public class MuteExample implements ModInitializer {
+    @Override
+    public void onInitialize() {
+        // true = send, false = stop
+        ServerTalkEvents.onSend(send -&gt; !send.player().entityTags().contains(&quot;muted&quot;));
+    }
+}</code></pre>
+<h4>NeoForge</h4>
+<p><code>build.gradle</code></p>
+<pre><code>dependencies {
+    compileOnly files(&#x27;libs/servertalk-neoforge-VERSION.jar&#x27;)
+}</code></pre>
+<p><code>META-INF/neoforge.mods.toml</code></p>
+<pre><code>modLoader = &quot;javafml&quot;
+loaderVersion = &quot;[1,)&quot;
+license = &quot;MIT&quot;
+
+[[mods]]
+modId = &quot;mute_example&quot;
+version = &quot;1.0&quot;
+
+[[dependencies.mute_example]]
+modId = &quot;servertalk&quot;
+type = &quot;required&quot;
+versionRange = &quot;[0,)&quot;
+ordering = &quot;AFTER&quot;
+side = &quot;BOTH&quot;</code></pre>
+<p><code>example/MuteExample.java</code></p>
+<pre><code>package example;
+
+import net.neoforged.fml.common.Mod;
+import servertalk.api.ServerTalkEvents;
+
+@Mod(&quot;mute_example&quot;)
+public class MuteExample {
+    public MuteExample() {
+        // true = send, false = stop
+        ServerTalkEvents.onSend(send -&gt; !send.player().entityTags().contains(&quot;muted&quot;));
+    }
+}</code></pre>
+  </article>
+</main>
+<footer class="wrap">
+  <a class="js-close" href="../index.html?v=6nuj64#mod">✕ Close this page</a>
+</footer>
+<script>
+// 「✕ このページを閉じる」：タブを閉じる。閉じられない時（このページを直接開いた時など）はツール一覧へ移る
+document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const href = e.currentTarget.href;
+    window.close();
+    setTimeout(() => { if (!window.closed) location.href = href; }, 300);
+}));
+</script>
+<script src="../../js/stats-owner.js?v=fvvy71"></script>
+<!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
+<script src="../../js/pageview.js?v=fvvy71" data-page="tool-doc-servertalk-manual-en"></script>
+</body>
+</html>

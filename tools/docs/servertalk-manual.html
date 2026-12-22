@@ -4,10 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ServerTalk 使用説明書｜旬茶のMinecraftツール</title>
+<link rel="canonical" href="https://shun-chacha.github.io/homekura-live/tools/docs/servertalk-manual.html">
+<link rel="alternate" hreflang="ja" href="https://shun-chacha.github.io/homekura-live/tools/docs/servertalk-manual.html">
+<link rel="alternate" hreflang="en" href="https://shun-chacha.github.io/homekura-live/tools/docs/servertalk-manual-en.html">
+<link rel="alternate" hreflang="x-default" href="https://shun-chacha.github.io/homekura-live/tools/docs/servertalk-manual-en.html">
 <link rel="icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="https://shun-chacha.github.io/homekura-live/tools/img/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="docs.css?v=jnhunr">
-<!-- このページは ServerTalk 1.3.3 の README から、遊ぶ人・サーバーの管理者向けの部分を書き写したもの -->
+<link rel="stylesheet" href="docs.css?v=fvvy71">
+<!-- このページは ServerTalk 1.3.3 の README から、遊ぶ人・サーバーの管理者向けの部分を書き写したもの。英語版は servertalk-manual-en.html。片方を直したら、もう片方も直す -->
 </head>
 <body>
 <!-- ツール一覧から新しいタブで開くので「閉じる」。閉じられない時はツール一覧へ移る -->
@@ -15,8 +19,9 @@
 <main class="wrap">
   <p class="eyebrow">ServerTalk</p>
   <h1>ServerTalk 使用説明書</h1>
+  <nav class="siblings" aria-label="言語"><span class="on">日本語</span><a href="servertalk-manual-en.html?v=fvvy71" lang="en" hreflang="en">English</a></nav>
   <article class="doc">
-<figure><img src="img/servertalk/open-and-reply.gif?v=jnhunr" alt="Y キーで画面を開いて返信し、座標を送るところ" loading="lazy"></figure>
+<figure><img src="img/servertalk/open-and-reply.gif?v=fvvy71" alt="Y キーで画面を開いて返信し、座標を送るところ" loading="lazy"></figure>
 <p>マルチサーバーで、SNS アプリのようにメッセージをやり取りする MOD・プラグインです（Minecraft 26.4 / Fabric・NeoForge・Paper・Purpur）。</p>
 <ul>
 <li><strong>個別メッセージ（DM）</strong>・<strong>グループ</strong>・<strong>お知らせ</strong>・<strong>全体メッセージ</strong>を送れる</li>
@@ -26,7 +31,7 @@
 <li>MOD を入れていない人も、コマンドで送ったり読んだりできる</li>
 <li>日本語・英語に対応（はじめはゲームの言語に合わせて切り替わる。設定画面で選ぶこともできる）</li>
 </ul>
-<figure><img src="img/servertalk/dm-arrives.gif?v=jnhunr" alt="DM が届いて、ホットバーの横のスマホが震えるところ" loading="lazy"></figure>
+<figure><img src="img/servertalk/dm-arrives.gif?v=fvvy71" alt="DM が届いて、ホットバーの横のスマホが震えるところ" loading="lazy"></figure>
 
 <h2>ServerTalk を作った理由</h2>
 <ul>
@@ -93,22 +98,16 @@
 <li><code>ja_jp.json</code> や <code>en_us.json</code> を置くと、元から入っている日本語・英語の文を置き換えられます。</li>
 <li>足した言語は、サーバーと参加する人の ServerTalk が両方とも 1.3.2 以上のときに届きます。</li>
 </ul>
-<p><strong>1.3.2 で作った言語ファイルを使っているとき：</strong> 1.3.3 でもそのまま使えます。ただし、次の5つは増えた文なので、足すまでは英語で出ます。<code>_reference/en_us.json</code> から写して訳してください。</p>
-<ul><li><code>servertalk.settings.not_image</code></li><li><code>servertalk.settings.image_too_large</code></li><li><code>server.error.too_fast</code></li><li><code>server.error.send_blocked</code></li><li><code>server.error.send_permission</code></li></ul>
-
-<div lang="en">
-<h2 id="add-language-en">Add a language (server admins)</h2>
-<p>ServerTalk comes with English and Japanese. Put one language file on your server, and everyone who joins gets that language on their screen. Players don't need to install anything.</p>
-<ol><li>Start the server once. It creates the language folder:<ul><li>Fabric / NeoForge: <code>config/servertalk/lang/</code></li><li>Paper / Purpur: <code>plugins/ServerTalk/lang/</code></li></ul></li><li>Copy <code>_reference/en_us.json</code> from that folder into <code>lang/</code> itself.</li><li>Rename the copy to your language code. It's the same code Minecraft uses, for example <code>fr_fr.json</code> or <code>ko_kr.json</code>.</li><li>Translate the texts on the right-hand side:<ul><li><code>language.name</code> is the name shown on the language button, for example <code>Français</code>.</li><li><code>servertalk.</code> texts are shown on the screen.</li><li><code>server.</code> texts are sent by the server.</li><li>Keep <code>%s</code> and <code>%1$s</code> as they are.</li></ul></li><li>Restart the server.</li></ol>
+<p>たとえば、フランス語（<code>fr_fr.json</code>）なら次のように書きます。</p>
 <pre><code>{
   &quot;language.name&quot;: &quot;Français&quot;,
   &quot;servertalk.name.everyone&quot;: &quot;Tout le monde&quot;,
   &quot;server.error.too_fast&quot;: &quot;Vous envoyez trop vite. Veuillez patienter&quot;
 }</code></pre>
-<ul><li>Players can pick the language with the "Language" button in the ServerTalk settings. With "Auto", it is used when their game is set to that language.</li><li>Texts you leave out are shown in English. When the server starts, its log lists missing texts and texts whose number of <code>%s</code> doesn't match the English one.</li><li>The files in <code>_reference/</code> are rewritten every time the server starts, so don't edit them there. They always have every text of the version you use.</li><li>To change the built-in texts, put your own <code>en_us.json</code> or <code>ja_jp.json</code> in <code>lang/</code>.</li><li>The server and the player both need ServerTalk 1.3.2 or newer.</li></ul>
-<p><strong>Updating a file made for 1.3.2:</strong> it still works in 1.3.3, but these five new texts are shown in English until you add them.</p>
+<p><strong>1.3.2 で作った言語ファイルを使っているとき：</strong> 1.3.3 でもそのまま使えます。ただし、次の5つは増えた文なので、足すまでは英語で出ます。<code>_reference/en_us.json</code> から写して訳してください。</p>
 <ul><li><code>servertalk.settings.not_image</code></li><li><code>servertalk.settings.image_too_large</code></li><li><code>server.error.too_fast</code></li><li><code>server.error.send_blocked</code></li><li><code>server.error.send_permission</code></li></ul>
-</div>
+
+<p id="add-language-en" lang="en">English: <a href="servertalk-manual-en.html?v=jnhunr#add-language">Add a language (server admins)</a></p>
 
 <h2>新しい版の知らせ</h2>
 <p>参加した人の ServerTalk（MOD）がサーバーより古い版だと、入ったときにチャットで「ServerTalk を新しくしてください」と知らせ、ダウンロード先のリンクを出します。1.3.2 以上の画面には、右上の通知でも知らせます。MOD を入れていない人には出しません。</p>
@@ -119,7 +118,7 @@
 <p><code>updateUrl</code>・<code>update-url</code> を空にすると、リンクは出しません。前からある設定ファイルには、サーバーを起動したときに書き足されます。</p>
 
 <h2>一覧の並び順と未読</h2>
-<figure><img src="img/servertalk/everyone.png?v=jnhunr" alt="会話の一覧と「全体」の会話" loading="lazy"></figure>
+<figure><img src="img/servertalk/everyone.png?v=fvvy71" alt="会話の一覧と「全体」の会話" loading="lazy"></figure>
 <p>一覧は、上から次の順に並びます。</p>
 <ol>
 <li>★ お知らせ（いつも1番目）</li>
@@ -135,7 +134,7 @@
 </ul>
 
 <h2>お知らせ</h2>
-<figure><img src="img/servertalk/notices.png?v=jnhunr" alt="お知らせの欄" loading="lazy"></figure>
+<figure><img src="img/servertalk/notices.png?v=fvvy71" alt="お知らせの欄" loading="lazy"></figure>
 <p>大事な連絡は「★ お知らせ」の欄に出します。雑談や返信に埋もれません。</p>
 <ul>
 <li><strong>出し方</strong>：一覧の「★ お知らせ」を開き、入力欄の左の「宛先」で出す先（「全員」か、自分がメンバーのグループ）を選んでから「出す」を押します。コマンドでは <code>/announce 本文</code> で全員に出せます（サーバーのコンソールからも出せます）。</li>
@@ -237,22 +236,9 @@ Fabric・NeoForge のサーバーでは、最初は全員が出せ、OP がほ�
 <p>受け取れるのは、プレイヤー、種類（<code>DM</code>・<code>GROUP</code>・<code>EVERYONE</code>・<code>ANNOUNCEMENT</code>・<code>GROUP_INVITE</code>）、相手の ID と名前（全員あてなら <code>null</code>）、本文（招待ならグループの名前）です。<code>EVERYONE</code> は、普通のチャットとのつながりを切っているときだけ使います。サーバーのメインスレッドで呼ばれるので、時間のかかることはしないでください。コンソールから送ったものは聞きません。</p>
 <p><strong>ほかの人の DM の中身が渡されます。必要がないかぎり、保存したり表示したりしないでください。</strong></p>
 <p>下の見本は、<code>muted</code> のタグが付いた人（<code>/tag Steve add muted</code>）の送信を止めます。タグを見ているところを、自分の調べ方に変えてください。</p>
-<div lang="en">
-<h3>Stop messages from another plugin or mod</h3>
-<p>Needs ServerTalk 1.3.3 or newer on the server.</p>
-<p>Plugins and mods that mute players usually only stop the normal chat. Direct messages, group messages, announcements and group invitations sent with ServerTalk don't go through the chat, so they need one of the ways below. "Everyone" is linked to the normal chat by default, so a chat mute stops it already.</p>
-<h4>Without programming (Paper / Purpur)</h4>
-<p>Take away the permission <code>servertalk.send</code>. The player can still read messages, but can't send any. With LuckPerms:</p>
-<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>/lp user Steve permission set servertalk.send false</code></td><td>Stop Steve from sending</td></tr><tr><td><code>/lp user Steve permission settemp servertalk.send false 1h</code></td><td>Stop Steve for one hour</td></tr><tr><td><code>/lp user Steve permission unset servertalk.send</code></td><td>Let Steve send again</td></tr></tbody></table></div>
-<h4>With a plugin or a mod</h4>
-<p>ServerTalk asks other plugins and mods right before a player sends something. If one of them says no, nothing is sent and the player sees "You can't send messages right now".</p>
-<p>You get the player, the kind (<code>DM</code>, <code>GROUP</code>, <code>EVERYONE</code>, <code>ANNOUNCEMENT</code> or <code>GROUP_INVITE</code>), the ID and name of the target (<code>null</code> for everyone) and the text (for an invitation, the group's name). <code>EVERYONE</code> is only used when the link with the normal chat is turned off. It is called on the server's main thread, so answer quickly. Messages from the console are not asked about.</p>
-<p><strong>Players' private messages pass through your code. Don't save or show them unless you really need to.</strong></p>
-<p>The examples stop players who have the tag <code>muted</code> (<code>/tag Steve add muted</code>). Replace that check with your own.</p>
-</div>
-<h3>見本 ／ Examples</h3>
+<h3>見本</h3>
 <h4>Paper / Purpur</h4>
-<p><code>build.gradle</code> (put the ServerTalk jar in <code>libs/</code> ／ ServerTalk の jar を <code>libs/</code> に置く)</p>
+<p><code>build.gradle</code> （ServerTalk の jar を <code>libs/</code> に置く）</p>
 <pre><code>dependencies {
     compileOnly files(&#x27;libs/servertalk-paper-VERSION.jar&#x27;)
 }</code></pre>
@@ -308,7 +294,7 @@ import servertalk.api.ServerTalkEvents;
 public class MuteExample implements ModInitializer {
     @Override
     public void onInitialize() {
-        // true = send, false = stop ／ true なら送る、false なら止める
+        // true なら送る、false なら止める
         ServerTalkEvents.onSend(send -&gt; !send.player().entityTags().contains(&quot;muted&quot;));
     }
 }</code></pre>
@@ -341,7 +327,7 @@ import servertalk.api.ServerTalkEvents;
 @Mod(&quot;mute_example&quot;)
 public class MuteExample {
     public MuteExample() {
-        // true = send, false = stop ／ true なら送る、false なら止める
+        // true なら送る、false なら止める
         ServerTalkEvents.onSend(send -&gt; !send.player().entityTags().contains(&quot;muted&quot;));
     }
 }</code></pre>
@@ -359,8 +345,8 @@ document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', 
     setTimeout(() => { if (!window.closed) location.href = href; }, 300);
 }));
 </script>
-<script src="../../js/stats-owner.js?v=jnhunr"></script>
+<script src="../../js/stats-owner.js?v=fvvy71"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../../js/pageview.js?v=jnhunr" data-page="tool-doc-servertalk-manual"></script>
+<script src="../../js/pageview.js?v=fvvy71" data-page="tool-doc-servertalk-manual"></script>
 </body>
 </html>
