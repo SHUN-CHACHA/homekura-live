@@ -146,6 +146,7 @@
   }
   .card h3 { font-size: 19px; margin: 0; line-height: 1.4; }
   .card .kind { font-size: 12px; color: var(--muted); }
+  .card[id] { scroll-margin-top: 16px; } /* ページの中のリンクで飛んだとき、カードの上に少しすき間をあける */
   .card .desc { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
   .card .desc b { color: var(--text); }
 
@@ -229,7 +230,7 @@
 <body>
 
 <!-- トップページから新しいタブで開くので「閉じる」。閉じられなかった時（ブラウザが許さない時）はトップページへ移る -->
-<div class="topbar"><div class="wrap"><a class="js-close" href="../index.html?v=sgtqh2">✕ このページを閉じる</a></div></div>
+<div class="topbar"><div class="wrap"><a class="js-close" href="../index.html?v=nyo7wb">✕ このページを閉じる</a></div></div>
 
 <header class="hero">
   <div class="wrap">
@@ -255,7 +256,7 @@
     <div class="cards">
       <article class="card">
         <div class="card-head">
-          <img class="card-icon" src="prism-ore/img/demo_rainbow.gif?v=sgtqh2" alt="" width="56" height="56">
+          <img class="card-icon" src="prism-ore/img/demo_rainbow.gif?v=nyo7wb" alt="" width="56" height="56">
           <div><h3>Prism Ore</h3><span class="kind">鉱石視認性向上ツール／Windows（旧 OreHighlighter）</span></div>
         </div>
         <p class="desc">ダイヤ鉱石などが<b>虹色や枠線で光って見えるリソースパック</b>を、画面の操作だけで作れます。鉱石と光り方を選ぶだけの「かんたんモード」つき。英語（English）にも対応。体力・満腹度・防具・酸素・照準アイコンのドット絵編集も。</p>
@@ -265,7 +266,7 @@
         </ul>
         <div class="links">
           <a href="prism-ore/">紹介ページ</a>
-          <a href="prism-ore/使用マニュアル.html?v=sgtqh2">使用マニュアル</a>
+          <a href="prism-ore/使用マニュアル.html?v=nyo7wb">使用マニュアル</a>
           <a href="prism-ore/en/" lang="en" hreflang="en">🌐 English page</a>
         </div>
       </article>
@@ -278,9 +279,9 @@
     <p class="cat-lead">自分のマイクラに入れて使います。<b>Fabric Loader</b> が必要です（入れ方は<a href="#howto">下の「導入のしかた」</a>）。ServerTalk は <b>NeoForge</b> 版もあります。<br>遊んでいるマイクラのバージョンに合ったものを選んでください。</p>
     <div class="cards">
 
-      <article class="card">
+      <article class="card" id="servertalk-mod">
         <div class="card-head">
-          <img class="card-icon" src="img/servertalk.png?v=sgtqh2" alt="" width="56" height="56">
+          <img class="card-icon" src="img/servertalk.png?v=nyo7wb" alt="" width="56" height="56">
           <div><h3>ServerTalk</h3><span class="kind">MOD（Fabric・NeoForge）</span></div>
         </div>
         <p class="desc">マルチサーバーで <b>DM・グループ・お知らせ</b>を送れる、<b>Enhanced Chat Mod（高機能チャットMOD）</b>です。ログアウトしているメンバーにもメッセージが送れて相手にも未読メッセージが有ることを分かりやすく知らせます。日本語・英語に対応。</p>
@@ -290,16 +291,17 @@
           <li><span class="mc">Minecraft <b>26.4</b>　v1.3.4（NeoForge）<span class="beta">ベータ版</span></span>
             <a class="dl" href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/download/servertalk-v1.3.4/servertalk-neoforge-1.3.4.jar">⬇ jar</a></li>
         </ul>
+        <p class="desc" style="font-size:14px; margin-top:-6px;">サーバーが Paper・Purpur のときは → <a href="#servertalk-plugin">サーバー用プラグインはこちら</a></p>
         <p class="desc" style="font-size:14px; margin-top:-6px;">前提MOD：Fabric 版は Fabric Loader ／ Fabric API（Mod Menu は任意）<br>サーバーにも ServerTalk（MOD かプラグイン）が必要です。版の最初の2つの数字（1.3）をサーバーとそろえてください。</p>
         <div class="links">
-          <a class="doc" href="docs/servertalk-manual.html?v=sgtqh2" target="_blank" rel="noopener">使用説明書</a>
-          <a class="doc" href="docs/servertalk-manual-en.html?v=sgtqh2" target="_blank" rel="noopener" lang="en" hreflang="en">English manual</a>
+          <a class="doc" href="docs/servertalk-manual.html?v=nyo7wb" target="_blank" rel="noopener">使用説明書</a>
+          <a class="doc" href="docs/servertalk-manual-en.html?v=nyo7wb" target="_blank" rel="noopener" lang="en" hreflang="en">English manual</a>
         </div>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <img class="card-icon" src="img/headfirework.png?v=sgtqh2" alt="" width="56" height="56">
+          <img class="card-icon" src="img/headfirework.png?v=nyo7wb" alt="" width="56" height="56">
           <div><h3>HeadFirework</h3><span class="kind">MOD（Fabric）</span></div>
         </div>
         <p class="desc">火薬＋染料＋<b>プレイヤーの頭</b>で専用の花火を作れます。打ち上げると、爆発の瞬間にその人の顔が夜空に浮かびます。マルチでも動きます。</p>
@@ -313,14 +315,14 @@
         </ul>
         <div class="links">
           <a href="https://modrinth.com/project/headfirework-mod" target="_blank" rel="noopener noreferrer">Modrinth でも配布中</a>
-          <a class="doc" href="docs/headfirework-manual.html?v=sgtqh2" target="_blank" rel="noopener">使用説明書</a>
-          <a class="doc" href="docs/headfirework-recipes.html?v=sgtqh2" target="_blank" rel="noopener">クラフトレシピ集</a>
+          <a class="doc" href="docs/headfirework-manual.html?v=nyo7wb" target="_blank" rel="noopener">使用説明書</a>
+          <a class="doc" href="docs/headfirework-recipes.html?v=nyo7wb" target="_blank" rel="noopener">クラフトレシピ集</a>
         </div>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <img class="card-icon" src="img/malilibime.png?v=sgtqh2" alt="" width="56" height="56">
+          <img class="card-icon" src="img/malilibime.png?v=nyo7wb" alt="" width="56" height="56">
           <div><h3>MaLiLib IME</h3><span class="kind">MOD（Fabric）／MaLiLibのアドオン</span></div>
         </div>
         <p class="desc">Litematica・MiniHUD・Tweakeroo など<b>MaLiLib系MODの入力欄で日本語入力</b>ができるようにします。「日本語に切り替わらない」「変換中の文字が見えない」を解消します。</p>
@@ -333,7 +335,7 @@
         <p class="desc" style="font-size:14px; margin-top:-6px;">前提MOD：Fabric Loader ／ MaLiLib</p>
         <div class="links">
           <a href="https://modrinth.com/project/malilib-ime" target="_blank" rel="noopener noreferrer">Modrinth でも配布中</a>
-          <a class="doc" href="docs/malilibime-manual.html?v=sgtqh2" target="_blank" rel="noopener">使用説明書</a>
+          <a class="doc" href="docs/malilibime-manual.html?v=nyo7wb" target="_blank" rel="noopener">使用説明書</a>
         </div>
       </article>
 
@@ -346,9 +348,9 @@
     <p class="cat-lead">サーバーの管理者向けです。サーバーに入れれば、<b>参加する人は何も入れなくても</b>使えます。</p>
     <div class="cards">
 
-      <article class="card">
+      <article class="card" id="servertalk-plugin">
         <div class="card-head">
-          <img class="card-icon" src="img/servertalk.png?v=sgtqh2" alt="" width="56" height="56">
+          <img class="card-icon" src="img/servertalk.png?v=nyo7wb" alt="" width="56" height="56">
           <div><h3>ServerTalk</h3><span class="kind">プラグイン（Paper・Purpur）</span></div>
         </div>
         <p class="desc">ServerTalk のサーバー版。DM・グループ・お知らせを、MOD を入れていない人も<b>コマンド（/dm・/all・/inbox・/announce）</b>で使えます。MOD を入れた人は Y キーの画面で使えます。<b>DiscordSRV</b> があれば Discord ともつながります。</p>
@@ -356,16 +358,17 @@
           <li><span class="mc">Minecraft <b>26.4</b>　v1.3.4</span>
             <a class="dl" href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/download/servertalk-v1.3.4/servertalk-paper-1.3.4.jar">⬇ jar</a></li>
         </ul>
+        <p class="desc" style="font-size:14px; margin-top:-6px;">Y キーの画面を使いたい人は → <a href="#servertalk-mod">参加する人用の MOD はこちら</a></p>
         <p class="desc" style="font-size:14px; margin-top:-6px;">DiscordSRV は任意です。参加する人の MOD は、版の最初の2つの数字（1.3）をこのプラグインとそろえてください。</p>
         <div class="links">
-          <a class="doc" href="docs/servertalk-manual.html?v=sgtqh2" target="_blank" rel="noopener">使用説明書</a>
-          <a class="doc" href="docs/servertalk-manual-en.html?v=sgtqh2" target="_blank" rel="noopener" lang="en" hreflang="en">English manual</a>
+          <a class="doc" href="docs/servertalk-manual.html?v=nyo7wb" target="_blank" rel="noopener">使用説明書</a>
+          <a class="doc" href="docs/servertalk-manual-en.html?v=nyo7wb" target="_blank" rel="noopener" lang="en" hreflang="en">English manual</a>
         </div>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <img class="card-icon" src="img/headfirework.png?v=sgtqh2" alt="" width="56" height="56">
+          <img class="card-icon" src="img/headfirework.png?v=nyo7wb" alt="" width="56" height="56">
           <div><h3>HeadFirework Paper</h3><span class="kind">プラグイン（Paper・Purpur）</span></div>
         </div>
         <p class="desc">HeadFirework のサーバー版。顔が浮かぶ花火を、サーバーに入れるだけで全員が楽しめます。画面の言葉は参加者のゲームの言語（日本語／英語）に自動で合わせます。</p>
@@ -375,8 +378,8 @@
         </ul>
         <div class="links">
           <a href="https://modrinth.com/project/headfirework-paper" target="_blank" rel="noopener noreferrer">Modrinth でも配布中</a>
-          <a class="doc" href="docs/headfirework-paper-manual.html?v=sgtqh2" target="_blank" rel="noopener">使用説明書</a>
-          <a class="doc" href="docs/headfirework-paper-recipes.html?v=sgtqh2" target="_blank" rel="noopener">クラフトレシピ集</a>
+          <a class="doc" href="docs/headfirework-paper-manual.html?v=nyo7wb" target="_blank" rel="noopener">使用説明書</a>
+          <a class="doc" href="docs/headfirework-paper-recipes.html?v=nyo7wb" target="_blank" rel="noopener">クラフトレシピ集</a>
         </div>
       </article>
 
@@ -391,7 +394,7 @@
             <a class="dl" href="https://github.com/SHUN-CHACHA/minecraft-tools/releases/download/efp-v1.0.0/efp-1.0.0.jar">⬇ jar</a></li>
         </ul>
         <div class="links">
-          <a class="doc" href="docs/efp-manual.html?v=sgtqh2" target="_blank" rel="noopener">使用説明書</a>
+          <a class="doc" href="docs/efp-manual.html?v=nyo7wb" target="_blank" rel="noopener">使用説明書</a>
         </div>
       </article>
 
@@ -426,7 +429,7 @@
 
 <footer>
   <div class="wrap">
-    <a class="home js-close" href="../index.html?v=sgtqh2">✕ このページを閉じる</a><br>
+    <a class="home js-close" href="../index.html?v=nyo7wb">✕ このページを閉じる</a><br>
     すべて MIT License（改変・再配布は自由です。著作権表示は残してください）<br>
     開発者の方へ：<a href="https://github.com/SHUN-CHACHA/minecraft-tools" target="_blank" rel="noopener noreferrer">ソースコード（GitHub）</a>
   </div>
@@ -441,8 +444,8 @@ document.querySelectorAll('.js-close').forEach(a => a.addEventListener('click', 
     setTimeout(() => { if (!window.closed) location.href = href; }, 300);
 }));
 </script>
-<script src="../js/stats-owner.js?v=sgtqh2"></script>
+<script src="../js/stats-owner.js?v=nyo7wb"></script>
 <!-- 📊 このページが開かれた回数を数える（js/pageview.js） -->
-<script src="../js/pageview.js?v=sgtqh2" data-page="tools"></script>
+<script src="../js/pageview.js?v=nyo7wb" data-page="tools"></script>
 </body>
 </html>
